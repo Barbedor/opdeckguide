@@ -2680,6 +2680,50 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/m4MgKM",
 		price: "$0.85",
 	},
+	"OP18-041": {
+		affiliateUrl: "https://partner.tcgplayer.com/X4MdqM",
+		price: "$0.17",
+	},
+	"OP18-046": {
+		affiliateUrl: "https://partner.tcgplayer.com/5kvAEo",
+		price: "$4.80",
+	},
+	"OP18-047": {
+		affiliateUrl: "https://partner.tcgplayer.com/bkMGe6",
+		price: "$0.17",
+	},
+	"OP18-048": {
+		affiliateUrl: "https://partner.tcgplayer.com/k4rzEv",
+		price: "$1.43",
+	},
+	"OP18-049": {
+		affiliateUrl: "https://partner.tcgplayer.com/WOM4an",
+		price: "$0.25",
+	},
+	"OP18-050": {
+		affiliateUrl: "https://partner.tcgplayer.com/4avJ0G",
+		price: "$0.26",
+	},
+	"OP18-051": {
+		affiliateUrl: "https://partner.tcgplayer.com/yZXy3y",
+		price: "$0.23",
+	},
+	"OP18-052": {
+		affiliateUrl: "https://partner.tcgplayer.com/m4PzqZ",
+		price: "$0.15",
+	},
+	"OP18-053": {
+		affiliateUrl: "https://partner.tcgplayer.com/DWvQgq",
+		price: "$0.14",
+	},
+	"OP18-054": {
+		affiliateUrl: "https://partner.tcgplayer.com/enLqMZ",
+		price: "$0.13",
+	},
+	"OP18-059": {
+		affiliateUrl: "https://partner.tcgplayer.com/1Gv1B6",
+		price: "$0.25",
+	},
 	"OP18-075": {
 		affiliateUrl: "https://partner.tcgplayer.com/B5gXM9",
 		price: "$0.22",
