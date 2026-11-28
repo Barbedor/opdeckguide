@@ -1948,6 +1948,14 @@ const getCardsForOp18 = (files, smallByBase, metadataIndex) => {
 			};
 		})
 		.sort((a, b) => {
+			const aIsOp18_049Edition = a.code === "OP18-049" && a.edition === "ENGLISH TR";
+			const bIsOp18_049Edition = b.code === "OP18-049" && b.edition === "ENGLISH TR";
+			const aIsVariant = Boolean(a.edition) && !aIsOp18_049Edition;
+			const bIsVariant = Boolean(b.edition) && !bIsOp18_049Edition;
+			if (aIsVariant !== bIsVariant) return aIsVariant ? 1 : -1;
+			if (a.code === "OP18-049" && b.code === "OP18-049" && a.edition !== b.edition) {
+				return aIsOp18_049Edition ? 1 : -1;
+			}
 			if (a.code === "OP17-119") return 1;
 			if (b.code === "OP17-119") return -1;
 			return a.code.localeCompare(b.code, "en");

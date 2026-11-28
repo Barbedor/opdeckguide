@@ -138,6 +138,7 @@ const isOp17RogerSpecial = (card) =>
 const shouldShowAffiliateLink = (card) => {
 	if (card.code === "OP16-098") return isOp17YamatoSpecial(card);
 	if (isOp17GoldLuffySpecial(card) || isOp17ZoroSpecial(card) || isOp17GarpSpecial(card) || isOp17RayleighSpecial(card) || isOp17RogerSpecial(card)) return true;
+	if (extension.toUpperCase() === "OP18" && card.code === "OP17-119" && card.edition === "ALT") return false;
 	if (extension.toUpperCase() !== "OP17") return true;
 	const allowedEditions = op17AffiliateEditionsByCode[card.code];
 	if (allowedEditions) return allowedEditions.includes(card.edition ?? "");
@@ -3380,7 +3381,7 @@ const getLeakDisplaySortCode = (card) => {
 	return getLeakSortCode(card.code);
 };
 
-const leakCards = isLeakPage
+const leakCards = isLeakPage || isEb05GridPage
 	? cards
 			.map((card) => {
 				const isOp18Sp = extension.toUpperCase() === "OP18" && card.edition === "SP";
@@ -3782,6 +3783,7 @@ const description = isLeakPage
 		cardsListAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListAffiliateCards,
 		cardsListOnlyAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListOnlyAffiliateCards,
 		cardsListVariantAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListVariantAffiliateCards,
+		extension,
 		isLeakPage,
 		isEb05GridPage,
 		op17AffiliateEditionsByCode,
@@ -3887,14 +3889,16 @@ const description = isLeakPage
 								? cardsListOnlyAffiliateCards["OP17-SP-RAYLEIGH"]
 								: isOp17RogerSpecial(card)
 									? cardsListOnlyAffiliateCards["OP17-SP-ROGER"]
-					: (card.edition ? cardsListVariantAffiliateCards[`${card.code}::${card.edition}`] : null) ??
-						cardsListAffiliateCards[card.code]
+					: card.edition
+						? cardsListVariantAffiliateCards[`${card.code}::${card.edition}`]
+						: cardsListAffiliateCards[card.code]
 				: null;
 			const hasUnsupportedAffiliateEdition =
 				op17AffiliateEditions[card.code] &&
 				!op17AffiliateEditions[card.code].includes(card.edition ?? "");
 			const isSuppressedOp17AffiliateCard =
-				!isOp17GoldLuffySpecial(card) &&
+				(extension.toUpperCase() === "OP18" && card.code === "OP17-119" && card.edition === "ALT") ||
+				(!isOp17GoldLuffySpecial(card) &&
 				!isOp17ZoroSpecial(card) &&
 				!isOp17GarpSpecial(card) &&
 				!isOp17RayleighSpecial(card) &&
@@ -3902,7 +3906,7 @@ const description = isLeakPage
 				card.fullUrl &&
 				(/\/Cards\/OP17\/Charlottte Linlin op17-099\.png$/i.test(card.fullUrl) ||
 					/^\/Cards\/OP17\/SP /i.test(card.fullUrl) ||
-					/\/Cards\/OP17\/Gold Luffy\./i.test(card.fullUrl));
+					/\/Cards\/OP17\/Gold Luffy\./i.test(card.fullUrl)));
 			const shouldShowAffiliateLink =
 				affiliateCard &&
 				(card.code !== "OP16-098" || isOp17YamatoSpecial(card)) &&
