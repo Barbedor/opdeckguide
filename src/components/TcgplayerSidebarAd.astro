@@ -1,0 +1,76 @@
+<aside class="tcgplayer-sidebar-ad" aria-label="TCGplayer advertisement">
+	<a
+		href="https://partner.tcgplayer.com/c/7403905/4128204/21018"
+		target="_top"
+		id="4128204"
+		rel="sponsored"
+		aria-label="Visit TCGplayer through OPDeckGuide"
+	>
+		<img
+			data-tcgplayer-ad-src="https://a.impactradius-go.com/display-ad/21018-4128204"
+			width="320"
+			height="1200"
+			alt=""
+		/>
+	</a>
+	<img
+		class="tcgplayer-ad-tracking-pixel"
+		data-tcgplayer-pixel-src="https://imp.pxf.io/i/7403905/4128204/21018"
+		width="0"
+		height="0"
+		alt=""
+		aria-hidden="true"
+	/>
+</aside>
+
+<script is:inline>
+	const tcgplayerDesktopQuery = window.matchMedia("(min-width: 1800px)");
+	const syncTcgplayerAd = () => {
+		document.querySelectorAll(".tcgplayer-sidebar-ad").forEach((ad) => {
+			const banner = ad.querySelector("[data-tcgplayer-ad-src]");
+			const pixel = ad.querySelector("[data-tcgplayer-pixel-src]");
+			if (tcgplayerDesktopQuery.matches) {
+				if (banner && !banner.hasAttribute("src")) banner.src = banner.dataset.tcgplayerAdSrc;
+				if (pixel && !pixel.hasAttribute("src")) pixel.src = pixel.dataset.tcgplayerPixelSrc;
+			} else {
+				banner?.removeAttribute("src");
+				pixel?.removeAttribute("src");
+			}
+		});
+	};
+	syncTcgplayerAd();
+	tcgplayerDesktopQuery.addEventListener("change", syncTcgplayerAd);
+</script>
+
+<style>
+	.tcgplayer-sidebar-ad {
+		display: none;
+	}
+
+	.tcgplayer-sidebar-ad > a,
+	.tcgplayer-sidebar-ad > a > img {
+		display: block;
+		width: 320px;
+		height: 1200px;
+		max-width: none;
+	}
+
+	.tcgplayer-ad-tracking-pixel {
+		position: absolute;
+		width: 0;
+		height: 0;
+		visibility: hidden;
+	}
+
+	@media (min-width: 1888px) {
+		.tcgplayer-sidebar-ad {
+			position: absolute;
+			top: 610px;
+			right: calc((100vw - 1120px) / 2 - 384px);
+			z-index: 1;
+			display: block;
+			width: 320px;
+			height: 1200px;
+		}
+	}
+</style>

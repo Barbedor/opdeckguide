@@ -2012,6 +2012,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/Jko002",
 		price: "$0.17",
 	},
+	"OP13-012": {
+		affiliateUrl: "https://partner.tcgplayer.com/rEmDNG",
+		price: "$0.26",
+	},
 	"OP13-004": {
 		affiliateUrl: "https://partner.tcgplayer.com/aN4kRY",
 		price: "$0.15",
@@ -2723,6 +2727,26 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 	"OP18-034": {
 		affiliateUrl: "https://partner.tcgplayer.com/m4MgKM",
 		price: "$0.85",
+	},
+	"OP18-001": {
+		affiliateUrl: "https://partner.tcgplayer.com/qWax6n",
+		price: "$0.12",
+	},
+	"OP18-004": {
+		affiliateUrl: "https://partner.tcgplayer.com/vDJj6A",
+		price: "$0.21",
+	},
+	"OP18-009": {
+		affiliateUrl: "https://partner.tcgplayer.com/qWaxXO",
+		price: "$0.20",
+	},
+	"OP18-011": {
+		affiliateUrl: "https://partner.tcgplayer.com/0GvjK",
+		price: "$1.16",
+	},
+	"OP18-015": {
+		affiliateUrl: "https://partner.tcgplayer.com/PzMVd6",
+		price: "$0.10",
 	},
 	"OP18-041": {
 		affiliateUrl: "https://partner.tcgplayer.com/X4MdqM",

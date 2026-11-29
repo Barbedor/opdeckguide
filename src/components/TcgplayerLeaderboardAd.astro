@@ -1,0 +1,82 @@
+---
+const { decklistTarget, mobileOnly = false } = Astro.props;
+---
+
+<aside
+	class:list={[
+		"tcgplayer-leaderboard-ad",
+		{ "tcgplayer-decklist-ad": decklistTarget, "tcgplayer-mobile-only-ad": mobileOnly },
+	]}
+	data-decklist-target={decklistTarget}
+	aria-label="TCGplayer advertisement"
+>
+	<a
+		href="https://partner.tcgplayer.com/c/7403905/4171631/21018"
+		target="_top"
+		id="4171631"
+		rel="sponsored"
+		aria-label="Visit TCGplayer through OPDeckGuide"
+	>
+		<img
+			src="https://a.impactradius-go.com/display-ad/21018-4171631"
+			width="1456"
+			height="180"
+			alt="TCGplayer Cyber Weekend: earn 10% store credit"
+		/>
+	</a>
+	<img
+		class="tcgplayer-leaderboard-tracking-pixel"
+		src="https://imp.pxf.io/i/7403905/4171631/21018"
+		width="0"
+		height="0"
+		alt=""
+		aria-hidden="true"
+	/>
+</aside>
+
+{decklistTarget && (
+	<script is:inline>
+		document.querySelectorAll(".tcgplayer-decklist-ad[data-decklist-target]").forEach((ad) => {
+			const target = document.querySelector(ad.dataset.decklistTarget);
+			if (target) target.before(ad);
+			else ad.remove();
+		});
+	</script>
+)}
+
+<style>
+	.tcgplayer-leaderboard-ad {
+		position: relative;
+		box-sizing: border-box;
+		width: min(100% - 32px, 1456px);
+		margin: 16px auto;
+	}
+
+	.tcgplayer-leaderboard-ad > a,
+	.tcgplayer-leaderboard-ad > a > img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.tcgplayer-leaderboard-tracking-pixel {
+		position: absolute;
+		width: 0;
+		height: 0;
+		visibility: hidden;
+	}
+
+	.tcgplayer-decklist-ad {
+		margin: 0 auto 1rem;
+	}
+
+	.tcgplayer-mobile-only-ad {
+		display: none;
+	}
+
+	@media (max-width: 760px) {
+		.tcgplayer-mobile-only-ad {
+			display: block;
+		}
+	}
+</style>

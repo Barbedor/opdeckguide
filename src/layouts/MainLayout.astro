@@ -1,6 +1,8 @@
 ﻿---
 import { affiliateCards } from "../lib/affiliateCards";
 import { siteUrl } from "../lib/site";
+import TcgplayerSidebarAd from "../components/TcgplayerSidebarAd.astro";
+import TcgplayerLeaderboardAd from "../components/TcgplayerLeaderboardAd.astro";
 
 const { title: pageTitle, description, canonical, noindex = false, structuredData } = Astro.props;
 const metaTitle = pageTitle ? `${pageTitle} | OPDeckGuide` : 'OPDeckGuide | One Piece Card Game Deck Guides & Meta Analysis';
@@ -11,6 +13,21 @@ const pathname = Astro.url.pathname;
 const isHomePage = pathname === "/";
 const isArticlePage = /^\/(deck-guides|meta-analysis|beginner-guides)\/[^/]+\/?$/.test(pathname);
 const isDeckGuidePage = /^\/deck-guides\/[^/]+\/?$/.test(pathname);
+const isTournamentDecklistPage = /^\/tournaments-decklists\/[^/]+\/[^/]+\/?$/.test(pathname);
+const showTcgplayerSidebarAd = isTournamentDecklistPage || isDeckGuidePage;
+const showTcgplayerDecklistAd = isTournamentDecklistPage || isDeckGuidePage;
+const mainAdPaths = new Set([
+	"/",
+	"/tournaments-decklists/",
+	"/meta-analysis/",
+	"/deck-guides/",
+	"/cards-list/",
+	"/products/",
+	"/beginner-guides/",
+	"/banlist/",
+]);
+const showTcgplayerLeaderboardAd =
+	mainAdPaths.has(pathname) || pathname.startsWith("/cards-list/") || pathname.startsWith("/products/");
 const isNicoRobinEb05Guide = pathname === "/deck-guides/nico-robin-eb05/";
 const op17FormatGuidePaths = new Set([
 	"/deck-guides/luffy-ace-st30/",
@@ -154,10 +171,18 @@ const structuredDataPayload = [defaultStructuredData, ...extraStructuredData];
 				</div>
 			</div>
 		</header>
+		{showTcgplayerLeaderboardAd && <TcgplayerLeaderboardAd />}
 
 		<main id="content">
 			<slot />
 		</main>
+		{showTcgplayerDecklistAd && (
+			<TcgplayerLeaderboardAd
+				decklistTarget={isDeckGuidePage ? "#decklist" : ".detail-decklist"}
+				mobileOnly={true}
+			/>
+		)}
+		{showTcgplayerSidebarAd && <TcgplayerSidebarAd />}
 
 		{
 			isDeckGuidePage && (
