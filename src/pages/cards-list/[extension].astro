@@ -3541,6 +3541,22 @@ const eb05GridCards = isEb05GridPage
 	: [];
 const initialEb05GridCards = eb05GridCards.slice(0, initialBatch);
 const remainingEb05GridCards = eb05GridCards.slice(initialBatch);
+const isOp18GridPage = extension.toUpperCase() === "OP18";
+const op18GridCards = isOp18GridPage
+	? cards.flatMap((card) => [
+			{ ...card, variants: [] },
+			...(card.variants ?? [])
+				.filter((variant) => variant.fullUrl && variant.smallUrl)
+				.map((variant) => ({
+					...card,
+					...variant,
+					edition: variant.label,
+					variants: [],
+				})),
+		])
+	: [];
+const initialOp18GridCards = op18GridCards.slice(0, initialBatch);
+const remainingOp18GridCards = op18GridCards.slice(initialBatch);
 
 const title = isLeakPage
 	? revealPageConfig.title
@@ -3578,6 +3594,8 @@ const description = isLeakPage
 							? `${leakCount} officially revealed cards currently available on this page.`
 							: isEb05GridPage
 								? `${eb05GridCards.length} cards available in this extension.`
+								: isOp18GridPage
+									? `${op18GridCards.length} cards available in this extension.`
 							: `${cards.length} cards available in this extension.`}
 					</p>
 				</div>
@@ -3680,7 +3698,11 @@ const description = isLeakPage
 						class:list={["cards-grid", { "cards-grid-expanded-mobile": useExpandedMobileCardGrid }]}
 						data-card-grid
 					>
-						{(isEb05GridPage ? initialEb05GridCards : initialCards).map((card) => {
+						{(isEb05GridPage
+							? initialEb05GridCards
+							: isOp18GridPage
+								? initialOp18GridCards
+								: initialCards).map((card) => {
 			const affiliateCard = isEb05GridPage
 				? card.edition || /\/(?:SP|ALT|MANGA)\s/i.test(card.fullUrl ?? "")
 					? null
@@ -3725,10 +3747,18 @@ const description = isLeakPage
 							);
 						})}
 					</div>
-					{(isEb05GridPage ? remainingEb05GridCards : remainingCards).length > 0 && (
+					{(isEb05GridPage
+						? remainingEb05GridCards
+						: isOp18GridPage
+							? remainingOp18GridCards
+							: remainingCards).length > 0 && (
 						<div class="load-more">
 							<button type="button" class="btn btn-secondary" data-load-more>Load more cards</button>
-							<p>{(isEb05GridPage ? remainingEb05GridCards : remainingCards).length} more cards available</p>
+							<p>{(isEb05GridPage
+								? remainingEb05GridCards
+								: isOp18GridPage
+									? remainingOp18GridCards
+									: remainingCards).length} more cards available</p>
 						</div>
 					)}
 				</>
@@ -3779,7 +3809,13 @@ const description = isLeakPage
 	define:vars={{
 		// Revealed-card pages render their whole card list on the server, so they
 		// never need the large client-side affiliate maps or a load-more payload.
-		remainingCards: isLeakPage && !isEb05GridPage ? [] : isEb05GridPage ? remainingEb05GridCards : remainingCards,
+		remainingCards: isLeakPage && !isEb05GridPage
+			? []
+			: isEb05GridPage
+				? remainingEb05GridCards
+				: isOp18GridPage
+					? remainingOp18GridCards
+					: remainingCards,
 		cardsListAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListAffiliateCards,
 		cardsListOnlyAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListOnlyAffiliateCards,
 		cardsListVariantAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListVariantAffiliateCards,

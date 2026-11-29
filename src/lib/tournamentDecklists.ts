@@ -56,6 +56,7 @@ import { eb05WestNov04Nov07DeckTemplates, eb05WestNov04Nov07EntrySeeds } from ".
 import { eb05WestNov08Nov12DeckTemplates, eb05WestNov08Nov12EntrySeeds } from "./eb05WestNov08Nov12";
 import { eb05WestNov13Nov15DeckTemplates, eb05WestNov13Nov15EntrySeeds } from "./eb05WestNov13Nov15";
 import { cardNames, registerDeckCardNames } from "./cardNames";
+import { eb05EastNov25Nov28DeckTemplates, eb05EastNov25Nov28EntrySeeds } from "./eb05EastNov25Nov28";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
 import { eb05EastNov23Nov24DeckTemplates, eb05EastNov23Nov24EntrySeeds, eb05EastNov23Nov24Leaders } from "./eb05EastNov23Nov24";
@@ -878,6 +879,7 @@ const leaderIndex = {
 };
 
 const deckTemplates = {
+ ...eb05EastNov25Nov28DeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
  ...eb05EastNov23Nov24DeckTemplates,
@@ -15698,6 +15700,7 @@ const deckTemplates = {
 };
 
 const entrySeeds = [
+ ...eb05EastNov25Nov28EntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
  ...eb05EastNov23Nov24EntrySeeds,

@@ -1893,6 +1893,7 @@ const getCardsForOp18 = (files, smallByBase, metadataIndex) => {
 
 	for (const file of files) {
 		if (!/\.(png|jpg|jpeg|webp|jfif)$/i.test(file) || /_small\.(png|jpg|jpeg|webp|jfif)$/i.test(file)) continue;
+		if (/\.jfif$/i.test(file) && files.includes(file.replace(/\.jfif$/i, ".jpg"))) continue;
 		const base = file.replace(/\.(png|jpg|jpeg|webp|jfif)$/i, "");
 		const canonicalBase = stripOp18VariantPrefix(base);
 		const variant = getOp18VariantLabel(base);

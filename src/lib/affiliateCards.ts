@@ -148,6 +148,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/rEmDMD",
 		price: "$17.54",
 	},
+	"EB05-012": {
+		affiliateUrl: "https://partner.tcgplayer.com/6kYdvK",
+		price: "$0.15",
+	},
 	"EB04-003": {
 		affiliateUrl: "https://partner.tcgplayer.com/1GORYz",
 		price: "$0.20",
@@ -495,6 +499,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 	"OP06-090": {
 		affiliateUrl: "https://partner.tcgplayer.com/1GMEg6",
 		price: "$0.26",
+	},
+	"OP07-036": {
+		affiliateUrl: "https://partner.tcgplayer.com/9V7zmy",
+		price: "$0.20",
 	},
 	"OP07-059": {
 		affiliateUrl: "https://partner.tcgplayer.com/Pzk1ZQ",
@@ -2716,6 +2724,26 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/7XPmqg",
 		price: "$0.25",
 	},
+	"OP18-022": {
+		affiliateUrl: "https://partner.tcgplayer.com/n45EO6",
+		price: "$0.11",
+	},
+	"OP18-025": {
+		affiliateUrl: "https://partner.tcgplayer.com/2Rv5Pz",
+		price: "$0.06",
+	},
+	"OP18-026": {
+		affiliateUrl: "https://partner.tcgplayer.com/dyMVXM",
+		price: "$0.17",
+	},
+	"OP18-027": {
+		affiliateUrl: "https://partner.tcgplayer.com/vDJjXd",
+		price: "$0.23",
+	},
+	"OP18-028": {
+		affiliateUrl: "https://partner.tcgplayer.com/m4PE6e",
+		price: "$0.07",
+	},
 	"OP18-070": {
 		affiliateUrl: "https://partner.tcgplayer.com/jRbW0P",
 		price: "$0.18",
@@ -2735,6 +2763,18 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 	"OP18-034": {
 		affiliateUrl: "https://partner.tcgplayer.com/m4MgKM",
 		price: "$0.85",
+	},
+	"OP18-036": {
+		affiliateUrl: "https://partner.tcgplayer.com/PzMVoz",
+		price: "$0.10",
+	},
+	"OP18-038": {
+		affiliateUrl: "https://partner.tcgplayer.com/MKMBZJ",
+		price: "$0.18",
+	},
+	"OP18-039": {
+		affiliateUrl: "https://partner.tcgplayer.com/qWax15",
+		price: "$0.11",
 	},
 	"OP18-001": {
 		affiliateUrl: "https://partner.tcgplayer.com/qWax6n",
@@ -2838,7 +2878,7 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 	},
 	"OP18-118": {
 		affiliateUrl: "https://partner.tcgplayer.com/GbWjNE",
-		price: "$12.66",
+		price: "$20.48",
 	},
 };
 

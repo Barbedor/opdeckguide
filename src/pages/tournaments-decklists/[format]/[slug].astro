@@ -63,7 +63,9 @@ const leaderSlugsWithoutMatchingGuide = new Set([
 	"edward-newgate-op02",
 	"up-luffy-op11",
 ]);
-const deckGuideHref = isOp17LuffyAce
+const deckGuideHref = entry.leader.code === "OP18-001"
+	? "/deck-guides/karoo-op18/"
+	: isOp17LuffyAce
 	? "/deck-guides/luffy-ace-st30/"
 	: isOp17BoaHancock
 		? "/deck-guides/boa-hancock-op14-format-op17/"
