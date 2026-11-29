@@ -1,5 +1,8 @@
 ---
 const { decklistTarget, mobileOnly = false } = Astro.props;
+const adId = decklistTarget ? "4171632" : "4171631";
+const adWidth = decklistTarget ? 1200 : 1456;
+const adHeight = decklistTarget ? 600 : 180;
 ---
 
 <aside
@@ -11,22 +14,22 @@ const { decklistTarget, mobileOnly = false } = Astro.props;
 	aria-label="TCGplayer advertisement"
 >
 	<a
-		href="https://partner.tcgplayer.com/c/7403905/4171631/21018"
+		href={`https://partner.tcgplayer.com/c/7403905/${adId}/21018`}
 		target="_top"
-		id="4171631"
+		id={adId}
 		rel="sponsored"
 		aria-label="Visit TCGplayer through OPDeckGuide"
 	>
 		<img
-			src="https://a.impactradius-go.com/display-ad/21018-4171631"
-			width="1456"
-			height="180"
+			src={`https://a.impactradius-go.com/display-ad/21018-${adId}`}
+			width={adWidth}
+			height={adHeight}
 			alt="TCGplayer Cyber Weekend: earn 10% store credit"
 		/>
 	</a>
 	<img
 		class="tcgplayer-leaderboard-tracking-pixel"
-		src="https://imp.pxf.io/i/7403905/4171631/21018"
+		src={`https://imp.pxf.io/i/7403905/${adId}/21018`}
 		width="0"
 		height="0"
 		alt=""

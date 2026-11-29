@@ -144,6 +144,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/9VQO6E",
 		price: "$0.21",
 	},
+	"EB03-024": {
+		affiliateUrl: "https://partner.tcgplayer.com/rEmDMD",
+		price: "$17.54",
+	},
 	"EB04-003": {
 		affiliateUrl: "https://partner.tcgplayer.com/1GORYz",
 		price: "$0.20",
@@ -2148,6 +2152,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/9VQvP5",
 		price: "$15.97",
 	},
+	"EB02-001": {
+		affiliateUrl: "https://partner.tcgplayer.com/m4PEd7",
+		price: "$1.80",
+	},
 	"EB02-030": {
 		affiliateUrl: "https://partner.tcgplayer.com/en5dgg",
 		price: "$0.97",
@@ -2732,17 +2740,33 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/qWax6n",
 		price: "$0.12",
 	},
+	"OP18-003": {
+		affiliateUrl: "https://partner.tcgplayer.com/DWvex5",
+		price: "$0.09",
+	},
 	"OP18-004": {
 		affiliateUrl: "https://partner.tcgplayer.com/vDJj6A",
 		price: "$0.21",
+	},
+	"OP18-008": {
+		affiliateUrl: "https://partner.tcgplayer.com/jR9ydM",
+		price: "$0.15",
 	},
 	"OP18-009": {
 		affiliateUrl: "https://partner.tcgplayer.com/qWaxXO",
 		price: "$0.20",
 	},
+	"OP18-010": {
+		affiliateUrl: "https://partner.tcgplayer.com/dyMVdW",
+		price: "$0.15",
+	},
 	"OP18-011": {
-		affiliateUrl: "https://partner.tcgplayer.com/0GvjK",
-		price: "$1.16",
+		affiliateUrl: "https://partner.tcgplayer.com/0GvjK3",
+		price: "$1.14",
+	},
+	"OP18-013": {
+		affiliateUrl: "https://partner.tcgplayer.com/enLEz1",
+		price: "$0.17",
 	},
 	"OP18-015": {
 		affiliateUrl: "https://partner.tcgplayer.com/PzMVd6",
@@ -2751,6 +2775,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 	"OP18-041": {
 		affiliateUrl: "https://partner.tcgplayer.com/X4MdqM",
 		price: "$0.17",
+	},
+	"OP18-043": {
+		affiliateUrl: "https://partner.tcgplayer.com/DWveob",
+		price: "$0.06",
 	},
 	"OP18-046": {
 		affiliateUrl: "https://partner.tcgplayer.com/5kvAEo",
