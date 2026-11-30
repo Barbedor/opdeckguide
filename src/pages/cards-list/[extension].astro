@@ -22,6 +22,24 @@ const initialBatch = 96;
 const initialCards = cards.slice(0, initialBatch);
 const remainingCards = cards.slice(initialBatch);
 const revealPageConfigs = {
+	EB06: {
+		badgeLabel: "EB-06",
+		displayLabel: "EB-06 East Blue",
+		title: "EB-06 East Blue Card List & Reveals | One Piece Card Game",
+		description:
+			"EB-06 East Blue card list for One Piece Card Game, featuring reveals from Luffy's first saga ahead of the English release on January 29, 2027.",
+		intro:
+			"EB-06 – EAST BLUE celebrates the very first saga of One Piece, following the start of Luffy's adventure and the formation of his crew. English release: January 29, 2027.",
+		faqIntro: "Quick answers about the EB-06 East Blue card reveals.",
+		faqCards:
+			"This page collects EB-06 East Blue cards revealed so far and will be updated as additional card details become available.",
+		faqSecondaryTitle: "When does EB-06 East Blue release in English?",
+		faqSecondaryAnswer:
+			"The English release is scheduled for January 29, 2027.",
+		faqTertiaryTitle: "Which story arcs and characters does EB-06 East Blue feature?",
+		faqTertiaryAnswer:
+			"EB-06 East Blue focuses on the first saga of One Piece, following the beginning of Luffy's voyage and the formation of his crew. Its themes range across Romance Dawn (Luffy, Shanks, and Zoro), Orange Town (Buggy), Syrup Village (Usopp and Kuro), Baratie (Sanji, Zeff, Don Krieg, and Mihawk), Arlong Park (Nami and Arlong), and Loguetown (Smoker, Tashigi, and Dragon).",
+	},
 	EB05: {
 		badgeLabel: "EB05",
 		displayLabel: "EB05 Heroines Edition vol.2",
@@ -160,6 +178,28 @@ const eb05Card019Details = {
 	],
 };
 const leakCardDetails = {
+	"EB06-001": {
+		rarity: "Leader Card",
+		stats: "Red / Black / Life 4 / Strike / Power 5000",
+		traits: "East Blue / Straw Hat Crew",
+		effectLines: [
+			[
+				keyword("activate-main", "Activate: Main"),
+				" You may rest 1 of your DON!! cards: If you have 5 Characters with both the {East Blue} and {Straw Hat Crew} types and different card names, all of your Characters' base power becomes the same as your opponent's Leader's power during this turn.",
+			],
+		],
+	},
+	"EB06-007": {
+		stats: "Red Character / Cost 3 / Ranged / Power 4000",
+		traits: "East Blue / Red-Haired Pirates",
+		counter: "+1000",
+		effectLines: [
+			[
+				keyword("on-play", "On Play"),
+				" If your Leader has the {Red-Haired Pirates} type, look at 5 cards from the top of your deck; reveal up to 2 {Red-Haired Pirates} type cards and add them to your hand. Then, place the rest at the bottom of your deck in any order.",
+			],
+		],
+	},
 	"ST37-007": {
 		rarity: "Super Rare",
 		stats: "Red / Cost 7 / Strike / Power 9000",
@@ -268,6 +308,67 @@ const leakCardDetails = {
 			[
 				keyword("counter", "Counter"),
 				" If you have 10 or more cards in your trash, up to 1 of your Leader or Character cards gains +4000 power during this battle.",
+			],
+		],
+	},
+	"ST37-013": {
+		rarity: "Super Rare",
+		stats: "Blue Character / Cost 3 / Power 0",
+		traits: "Animal / Alabasta",
+		counter: "+1000",
+		effectLines: [
+			[
+				keyword("on-ko", "On K.O."),
+				" Play up to 1 Character card with a cost of 5 or less from your hand.",
+			],
+			[
+				keyword("activate-main", "Activate: Main"),
+				" ",
+				keyword("once-per-turn", "Once Per Turn"),
+				" You may trash 1 card from your hand: Give up to 1 rested DON!! card to 1 of your Leader or Characters. Then, if your opponent has 5 or more cards in their hand, your opponent trashes 1 card from their hand.",
+			],
+		],
+	},
+	"ST37-005": {
+		rarity: "Common",
+		stats: "Red Character / Cost 1 / Power 1000",
+		traits: "Alabasta / Straw Hat Crew",
+		counter: "+2000",
+		effectLines: [
+			[
+				keyword("activate-main", "Activate: Main"),
+				" You may trash this Character: If your Leader has the {Alabasta} type, give up to 1 of your opponent's Characters -2000 power during this turn.",
+			],
+		],
+	},
+	"ST38-003": {
+		rarity: "Super Rare",
+		stats: "Blue Character / Cost 5 / Strike / Power 6000",
+		traits: "Baroque Works",
+		effectLines: [
+			[
+				keyword("on-play", "On Play"),
+				" Your opponent trashes 1 card from their hand.",
+			],
+			[
+				keyword("on-ko", "On K.O."),
+				' Play up to 1 Character card with a type including "Baroque Works" and a cost of 5 or less other than [Ms. All Sunday] from your hand. Then, give up to 1 of your opponent\'s Characters -2000 power during this turn.',
+			],
+		],
+	},
+	"ST38-011": {
+		rarity: "Common",
+		stats: "Black Character / Cost 3 / Special / Power 2000",
+		traits: "Baroque Works",
+		counter: "+2000",
+		effectLines: [
+			[
+				keyword("on-play", "On Play"),
+				" Draw 1 card and trash 1 card from your hand.",
+			],
+			[
+				keyword("on-ko", "On K.O."),
+				" K.O. up to 1 of your opponent's Characters with a cost of 2 or less.",
 			],
 		],
 	},
@@ -3793,6 +3894,12 @@ const description = isLeakPage
 						)}
 					</p>
 				</article>
+				{isLeakPage && revealPageConfig.faqTertiaryTitle && (
+					<article class="faq-card">
+						<h3>{revealPageConfig.faqTertiaryTitle}</h3>
+						<p>{revealPageConfig.faqTertiaryAnswer}</p>
+					</article>
+				)}
 			</div>
 		</div>
 	</section>

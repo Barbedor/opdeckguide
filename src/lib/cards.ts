@@ -5,12 +5,18 @@ const cardsRoot = path.join(process.cwd(), "public", "Cards");
 const hiddenExtensions = new Set(["back_cards", "don"]);
 const variantPriority = ["base", "ALT BAKI", "ALT", "SUPER ALT", "MANGA", "PIRATE CREW SUPER ALT MANGA", "ALT GOLD", "TREASURE RARE"];
 const manualCardOverrides = {
+	EB06: {
+		"eb06-001 monkey.d.luffy": { code: "EB06-001", name: "Monkey.D.Luffy", color: "Red / Black" },
+		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
+	},
 	ST37: {
 		"st37-001 monkey.d.luffy": { code: "ST37-001", name: "Monkey.D.Luffy", color: "Red / Blue" },
 		"st37-006 portgas.d.ace": { code: "ST37-006", name: "Portgas.D.Ace", color: "Red", fullUrl: "/Cards/ST37/card-images/ST37-006 Portgas.D.Ace.jpg", smallUrl: "/Cards/ST37/card-images/ST37-006 Portgas.D.Ace_small.webp" },
 		"st37-007 monkey.d.luffy": { code: "ST37-007", name: "Monkey.D.Luffy", color: "Red" },
 		"st37-015 oh yeah! you're the one who's minow!!": { code: "ST37-015", name: "Oh Yeah! You're The One Who's Minow!!", color: "Red" },
 		"st37-01x i'm gonna defeat you !": { code: "ST37-01X", name: "I'm Gonna Defeat You!", color: "Red" },
+		"st37-013 nefertari vivi and karoo": { code: "ST37-013", name: "Nefertari Vivi and Karoo", color: "Blue" },
+		"st37-005 nami": { code: "ST37-005", name: "Nami", color: "Red" },
 	},
 	ST38: {
 		"st38-001 mr. 0 (crocodile)": { code: "ST38-001", name: "Mr. 0 (Crocodile)", color: "Blue / Black" },
@@ -18,6 +24,8 @@ const manualCardOverrides = {
 		"st38-008 mr 0 (crocodile)": { code: "ST38-008", name: "Mr. 0 (Crocodile)", color: "Black" },
 		"st38-015 don't be so full of yourself fishbait": { code: "ST38-015", name: "Don't Be so Full of Yourself Fishbait", color: "Blue" },
 		"st38-01x do you realize who i am": { code: "ST38-01X", name: "Do You Realize Who I Am?", color: "Black" },
+		"st38-003 ms. all sunday": { code: "ST38-003", name: "Ms. All Sunday", color: "Blue" },
+		"st38-011 mr.3 (galdino)": { code: "ST38-011", name: "Mr. 3 (Galdino)", color: "Black" },
 	},
 	OP17: {
 		"op17-001 edward newgate": {
@@ -2038,30 +2046,33 @@ export const getExtensions = () => {
 		if (prefix.startsWith("PR")) prefix = "PR";
 		return { prefix, num: Number.isNaN(num) ? -1 : num };
 	};
-	return fs
+	const extensions = fs
 		.readdirSync(cardsRoot, { withFileTypes: true })
 		.filter((entry) => entry.isDirectory())
 		.filter((entry) => !hiddenExtensions.has(entry.name.toLowerCase()))
-		.map((entry) => entry.name)
-		.sort((a, b) => {
-			const featuredOrder = { OP18: 0, ST37: 1, ST38: 2 };
-			const aFeatured = featuredOrder[a.toUpperCase()];
-			const bFeatured = featuredOrder[b.toUpperCase()];
-			if (aFeatured !== undefined || bFeatured !== undefined) {
-				if (aFeatured === undefined) return 1;
-				if (bFeatured === undefined) return -1;
-				return aFeatured - bFeatured;
-			}
-			const aInfo = parse(a);
-			const bInfo = parse(b);
-			const aGroup = prefixOrder.indexOf(aInfo.prefix);
-			const bGroup = prefixOrder.indexOf(bInfo.prefix);
-			const aRank = aGroup === -1 ? prefixOrder.length : aGroup;
-			const bRank = bGroup === -1 ? prefixOrder.length : bGroup;
-			if (aRank !== bRank) return aRank - bRank;
-			if (aInfo.num !== bInfo.num) return bInfo.num - aInfo.num;
-			return a.localeCompare(b, "en");
-		});
+		.map((entry) => entry.name);
+	if (!extensions.some((extension) => extension.toUpperCase() === "EB06")) {
+		extensions.push("EB06");
+	}
+	return extensions.sort((a, b) => {
+		const featuredOrder = { EB06: 0, ST37: 1, ST38: 2 };
+		const aFeatured = featuredOrder[a.toUpperCase()];
+		const bFeatured = featuredOrder[b.toUpperCase()];
+		if (aFeatured !== undefined || bFeatured !== undefined) {
+			if (aFeatured === undefined) return 1;
+			if (bFeatured === undefined) return -1;
+			return aFeatured - bFeatured;
+		}
+		const aInfo = parse(a);
+		const bInfo = parse(b);
+		const aGroup = prefixOrder.indexOf(aInfo.prefix);
+		const bGroup = prefixOrder.indexOf(bInfo.prefix);
+		const aRank = aGroup === -1 ? prefixOrder.length : aGroup;
+		const bRank = bGroup === -1 ? prefixOrder.length : bGroup;
+		if (aRank !== bRank) return aRank - bRank;
+		if (aInfo.num !== bInfo.num) return bInfo.num - aInfo.num;
+		return a.localeCompare(b, "en");
+	});
 };
 
 export const getCardsForExtension = (extension) => {

@@ -10,10 +10,9 @@ const description =
 
 const metadataAvailable = hasMetadata();
 const featuredExtensionOrder = new Map([
-	["OP18", 0],
-	["ST37", 2],
-	["ST38", 3],
-	["OP17", 4],
+	["EB06", 0],
+	["ST37", 1],
+	["ST38", 2],
 ]);
 const extensionSummaries = getExtensionSummaries().sort((a, b) => {
 	const aFeatured = featuredExtensionOrder.get(a.extension);
@@ -27,9 +26,8 @@ const extensionSummaries = getExtensionSummaries().sort((a, b) => {
 });
 const groupForExtension = (value) => {
 	const upper = value.toUpperCase();
-	if (upper === "OP17") return "OP";
-	if (featuredExtensionOrder.has(upper)) return "Featured";
-	if (upper.startsWith("OP")) return "OP";
+	if (featuredExtensionOrder.has(upper)) return "Extensions Being Revealed";
+	if (upper.startsWith("OP")) return "Released Extensions";
 	if (upper.startsWith("EB")) return "EB";
 	if (upper.startsWith("PRB")) return "PRB";
 	if (upper.startsWith("ST")) return "ST";
@@ -41,7 +39,7 @@ const groupedExtensions = [];
 let lastGroup = null;
 for (const item of extensionSummaries) {
 	const group = groupForExtension(item.extension);
-	if (lastGroup && group !== lastGroup) {
+	if (group !== lastGroup && (lastGroup || group === "Extensions Being Revealed")) {
 		groupedExtensions.push({ type: "separator", group });
 	}
 	groupedExtensions.push({ type: "extension", item, group });
@@ -50,6 +48,7 @@ for (const item of extensionSummaries) {
 
 const extensionLabel = (value) => {
 	if (value === "P") return "Promo";
+	if (value.toUpperCase() === "EB06") return "EB-06 East Blue";
 	if (value.toUpperCase() === "EB05") return "EB05 Heroines Edition vol.2";
 	if (value.toUpperCase() === "OP18") return "OP18 God’s Dominion";
 	return value;
@@ -92,12 +91,16 @@ const extensionLabel = (value) => {
 						<a class="extension-card" href={`/cards-list/${entry.item.extension}/`}>
 							<div class="extension-card-header">
 								<h3>{extensionLabel(entry.item.extension)}</h3>
-								<span>{entry.item.count} cards</span>
+								<span>{entry.item.count > 0 ? `${entry.item.count} cards` : "Revealing"}</span>
 							</div>
 							<div class="extension-previews">
-								{entry.item.previews.map((card) => (
-									<img loading="lazy" decoding="async" fetchpriority="low" src={card.smallUrl} alt={`${card.code} card`} />
-								))}
+								{entry.item.previews.length > 0 ? (
+									entry.item.previews.map((card) => (
+										<img loading="lazy" decoding="async" fetchpriority="low" src={card.smallUrl} alt={`${card.code} card`} />
+									))
+								) : (
+									<p class="extension-preview-empty">New card reveals will be added here.</p>
+								)}
 							</div>
 							<span class="extension-link">Browse extension</span>
 						</a>
@@ -790,6 +793,16 @@ const extensionLabel = (value) => {
 		border-radius: 8px;
 		border: none;
 		background: transparent;
+	}
+
+	.extension-preview-empty {
+		grid-column: 1 / -1;
+		min-height: 7rem;
+		display: flex;
+		align-items: center;
+		margin: 0;
+		color: var(--text-300);
+		font-size: 0.9rem;
 	}
 
 	.extension-link {
