@@ -24,7 +24,10 @@ const displayTitle = entry.title.replace(
 	(_, code, pairedFormat = "") => ` (Format ${forcedFormatCode ?? `${code}${pairedFormat.replace(/\s+/g, " ")}`}) `,
 );
 const title = `${displayTitle} - ${entry.eventName}`;
-const description = `${displayTitle} tournament decklist page with event metadata and full card grid.`;
+const description =
+	entry.slug === "nami-eb05-west-lgs-nov07-jibo" || entry.slug === "nami-eb05-west-lgs-nov11-kahn"
+		? `${displayTitle} decklist by ${entry.author}, ${entry.placement} at ${entry.eventName} on ${entry.formattedDate}. View the full card list.`
+		: `${displayTitle} tournament decklist page with event metadata and full card grid.`;
 const leaderFormat = entry.leader.code.split("-")[0];
 const locationNames: Record<string, string> = {
 	BR: "Brazil",

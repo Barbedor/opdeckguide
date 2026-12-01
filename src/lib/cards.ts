@@ -8,6 +8,7 @@ const manualCardOverrides = {
 	EB06: {
 		"eb06-001 monkey.d.luffy": { code: "EB06-001", name: "Monkey.D.Luffy", color: "Red / Black" },
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
+		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
 	},
 	ST37: {
 		"st37-001 monkey.d.luffy": { code: "ST37-001", name: "Monkey.D.Luffy", color: "Red / Blue" },
@@ -17,6 +18,7 @@ const manualCardOverrides = {
 		"st37-01x i'm gonna defeat you !": { code: "ST37-01X", name: "I'm Gonna Defeat You!", color: "Red" },
 		"st37-013 nefertari vivi and karoo": { code: "ST37-013", name: "Nefertari Vivi and Karoo", color: "Blue" },
 		"st37-005 nami": { code: "ST37-005", name: "Nami", color: "Red" },
+		"st37-014 you still don't get it": { code: "ST37-014", name: "You Still Don't Get It", color: "Red" },
 	},
 	ST38: {
 		"st38-001 mr. 0 (crocodile)": { code: "ST38-001", name: "Mr. 0 (Crocodile)", color: "Blue / Black" },
@@ -24,6 +26,7 @@ const manualCardOverrides = {
 		"st38-008 mr 0 (crocodile)": { code: "ST38-008", name: "Mr. 0 (Crocodile)", color: "Black" },
 		"st38-015 don't be so full of yourself fishbait": { code: "ST38-015", name: "Don't Be so Full of Yourself Fishbait", color: "Blue" },
 		"st38-01x do you realize who i am": { code: "ST38-01X", name: "Do You Realize Who I Am?", color: "Black" },
+		"st38-01x i've won, soon the poison will start to take effect": { code: "ST38-01X", name: "I've Won, Soon The Poison Will Start To Take Effect", color: "Black" },
 		"st38-003 ms. all sunday": { code: "ST38-003", name: "Ms. All Sunday", color: "Blue" },
 		"st38-011 mr.3 (galdino)": { code: "ST38-011", name: "Mr. 3 (Galdino)", color: "Black" },
 	},
