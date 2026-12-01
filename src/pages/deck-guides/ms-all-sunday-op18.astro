@@ -9,65 +9,283 @@ const card = (code, name, file, count = null, role = "Character") => ({ code, na
 
 const leader = card("OP18-041", "Ms. All Sunday", "OP18/OP18-041 Ms. All Sunday.jpg", 1, "Leader");
 const mr3Search = card("OP09-056", "Mr.3 (Galdino)", "OP09/OP09-056.jpg", 4);
+const mr1Impel = card("OP16-054", "Mr.1 (Daz.Bonez)", "OP16/OP16-054.jpg", 3);
+const mr2Impel = card("OP16-055", "Mr.2 Bon Kurei (Bentham)", "OP16/OP16-055.jpg", 3);
 const mr1 = card("OP18-047", "Mr.1 (Daz.Bonez)", "OP18/OP18-047 Mr.1 (Daz.Bonez).jpg", 2);
-const mr4 = card("OP18-051", "Mr.4 & Miss MerryChristmas", "OP18/OP18-051 Mr4 and Miss.MerryChristmas.jpg", 4);
-const mr7 = card("OP18-053", "Mr.7 & Miss Father's Day", "OP18/OP18-053 Mr. 7 and Ms. Fathersday.jpg", 4);
+const mr4 = card("OP18-051", "Mr.4 & Miss MerryChristmas", "OP18/OP18-051 Mr4 and Miss.MerryChristmas.jpg", 2);
+const mr7 = card("OP18-053", "Mr.7 & Miss Father's Day", "OP18/OP18-053 Mr. 7 and Ms. Fathersday.jpg", null);
 const mr8 = card("OP18-054", "Mr.8 & Ms. Monday", "OP18/OP18-054 Mr.8 and Ms. Monday .jpg", 4);
-const beans = card("OP18-044", "Mr.Beans & Miss.Catherina", "OP18/OP18-044 Mr.Beans and Miss.Katherina.jpg", 4);
-const mr3Delay = card("OP16-056", "Mr.3 (Galdino)", "OP16/OP16-056.jpg", 4);
+const boa = card("EB05-028", "Boa Hancock", "EB05/EB05-028 Boa Hancock.jpg", 2);
+const crocodile = card("OP16-045", "Crocodile", "OP16/OP16-045.jpg", 4);
+const mr3Delay = card("OP16-056", "Mr.3 (Galdino)", "OP16/OP16-056.jpg", 3);
 const bonKurei = card("OP18-049", "Mr.2 Bon Kurei (Bentham)", "OP18/OP18-049 Mr. 2 Bon Kurei (Bentham).jpg", 4);
 const goldenweek = card("OP18-050", "Mr.3 & Miss Goldenweek", "OP18/OP18-050 Mr. 3 and Ms. Goldenweek .jpg", 4);
 const mr5 = card("OP18-052", "Mr.5 & Miss Valentine", "OP18/OP18-052 Mr.5 and Miss.Valentine.jpg", 4);
 const doublefinger = card("OP18-048", "Mr.1 & Miss Doublefinger", "OP18/OP18-048 Mr.1 and Ms Doublefinger.jpg", 4);
 const mr0 = card("OP18-046", "Mr.0 & Ms. All Sunday", "OP18/OP18-046 Mr. 0 and Ms All Sunday.jpg", 4);
-const event = card("OP18-059", "I Pray For Your Success!", "OP18/OP18-059 I Pray For Your Success !.jpg", 4, "Event");
+const event = card("OP18-059", "I Pray For Your Success!", "OP18/OP18-059 I Pray For Your Success !.jpg", 3, "Event");
+const crocodileAlt = card("OP09-046", "Crocodile", "OP09/OP09-046.jpg", null);
+const slaveArrow = card("OP07-056", "Slave Arrow", "OP07/OP07-056.png", null, "Event");
+const beans = card("OP18-044", "Mr.Beans & Miss.Catherina", "OP18/OP18-044 Mr.Beans and Miss.Katherina.jpg", null);
+const mr13 = card("OP18-056", "Mr.13 & Ms.Friday", "OP18/OP18-056 Mr.13 and Ms. Friday.jpg", null);
 const karooLeader = card("OP18-001", "Karoo", "OP18/OP18-001 Karoo .jpg", null, "Leader");
 const gunkoLeader = card("OP18-060", "Saint Gunko", "OP18/OP18-060 Saint Gunko.jpg", null, "Leader");
 const buggyLeader = card("OP09-042", "Buggy", "OP09/OP09-042.jpg", null, "Leader");
-const decklist = [leader, mr3Search, mr1, mr4, mr7, mr8, beans, mr3Delay, bonKurei, goldenweek, mr5, doublefinger, mr0, event];
+const frankyLeader = card("OP18-021", "Franky OP18", "OP18/OP18-021 Franky.jpg", null, "Leader");
+const robinLeader = card("EB05-010", "Nico Robin EB05", "EB05/EB05-010 Nico Robin .jpg", null, "Leader");
+const rocksLeader = card("OP17-039", "Rocks D. Xebec OP17", "OP17/New OP17/OP17-039.jpg", null, "Leader");
+const kaidoLeader = card("OP17-058", "Kaido OP17", "OP17/New OP17/OP17-058.jpg", null, "Leader");
+const luffySt10Leader = card("ST10-002", "Monkey D. Luffy ST10", "ST10/ST10-002.png", null, "Leader");
+const luffyOp18Leader = card("OP18-022", "Monkey D. Luffy OP18", "OP18/OP18-022 Monkey.D.Luffy.jpg", null, "Leader");
+const enelLeader = card("OP15-058", "Purple Enel OP15", "OP15/OP15-058.jpg", null, "Leader");
+const luffyOp13Leader = card("OP13-001", "Monkey D. Luffy OP13", "OP13/OP13-001.jpg", null, "Leader");
+const spandamLeader = card("OP18-079", "Spandam OP18", "OP18/OP18-079 Spandam.jpg", null, "Leader");
+const lawLeader = card("OP14-001", "Trafalgar Law OP14", "OP14/OP14-001.jpg", null, "Leader");
+const saboLeader = card("OP13-004", "Sabo OP13", "OP13/OP13-004.jpg", null, "Leader");
+const luffyAceLeader = card("ST30-001", "Luffy & Ace ST30", "ST30/ST30-001.jpg", null, "Leader");
+const decklist = [leader, mr3Search, mr1Impel, mr2Impel, mr1, mr4, mr8, boa, crocodile, mr3Delay, bonKurei, goldenweek, mr5, doublefinger, mr0, event];
 const simDeckCode = decklist.flatMap((entry) => {
   const lines = []; let remaining = entry.count;
   while (remaining > 4) { lines.push(`4x${entry.code}`); remaining -= 4; }
   if (remaining > 0) lines.push(`${remaining}x${entry.code}`);
   return lines;
 }).join("\n");
-const mulligan = [
-  { title: "Build Your Board Early", cards: [], paragraphs: ["You want to set up consistent board development from the first turns. Ms. All Sunday relies on multiplying Baroque Works Characters to make the most of OP18-046 Mr. 0 & Ms. All Sunday in the late game.", "You should therefore prioritize a hand with a Searcher, Characters for your early game, and development options for your mid game."] },
-  { title: "OP09-056 Mr.3 (Galdino)", cards: [mr3Search], paragraphs: ["Mr.3 (Galdino) is your main card to look for.", "This Searcher helps you find the pieces needed to complete your curve. If your hand is short on Characters to play in the early or mid game, prioritize those when searching.", "Conversely, if you already have good development options, you can pick up OP18-046 Mr. 0 & Ms. All Sunday to secure your late game."] },
-  { title: "OP18-044 Mr.Beans & Miss.Catherina", cards: [beans], paragraphs: ["Mr.Beans & Miss.Catherina is an excellent option for your early game.", "Its effect lets you draw a card and then discard one, helping you refresh your hand.", "With its 1000 Power bonus when a DON!! is attached, it is also an interesting attacker for later turns. This lets you start putting pressure on your opponent without investing much DON!! in your attacks."] },
-  { title: "OP18-052 Mr.5 & Miss Valentine", cards: [mr5], paragraphs: ["Mr.5 & Miss Valentine is especially interesting if you already have a 3-Cost Character to play with it.", "It lets you play two Characters during the same turn, including Mr.Beans & Miss.Catherina so you can also benefit from its draw effect.", "However, Mr.5 & Miss Valentine has a 2000 Counter. If your hand already has enough development options, you can keep it in hand to defend your Leader instead of always playing it."] },
-  { title: "OP18-048 Mr.1 & Miss Doublefinger", cards: [doublefinger], paragraphs: ["Mr.1 & Miss Doublefinger is one of your best mid-game options, especially when you go second.", "With its Rush effect and ability to play an additional Character, it lets you develop your board while continuing to pressure your opponent.", "A particularly interesting combination is to play OP18-050 Mr. 3 & Miss Goldenweek with it. You get an additional Blocker while preventing an opposing Character with a Cost of 7 or less from attacking during their next turn.", "This sequence is especially useful when your opponent starts developing dangerous Characters and you need to slow their pressure before your late game."] },
-  { title: "OP18-046 Mr. 0 & Ms. All Sunday", cards: [mr0], paragraphs: ["Mr. 0 & Ms. All Sunday is your main late-game card.", "Its effect lets you draw two cards and attach two DON!! to your Leader and each of your other Characters. It turns your board into a series of powerful attacks while letting you strengthen your Leader to 7000 Power during your opponent's turn.", "You can keep one copy in your opening hand if you already have enough cards to ensure your development.", "However, avoid keeping multiple copies at the expense of your early- and mid-game cards. Without enough Characters on the board, you will not be able to make full use of its effect."] },
-  { title: "OP18-059 I Pray For Your Success!", cards: [event], paragraphs: ["This Event can also help when your hand is missing an important piece.", "By using its draw effect for 1 DON!!, you can discard a Baroque Works card from your hand to draw two cards and look for a Character you need for your next turn.", "However, it is still better to start with a hand that can naturally follow your curve rather than depend on this Event to find your development cards."] },
+const mulliganIntro = "With Ms. All Sunday, your priority is to have Searchers and Characters with draw effects. These cards let you develop your board in the early game while gradually finding the resources you need for the midgame and late game.";
+const mulliganPriority = [
+  { title: "OP09-056 Mr.3 (Galdino)", cards: [mr3Search], paragraphs: [
+    "Your main early-game Searcher. For 1 DON!!, it lets you look at the top four cards of your deck and add a Cross Guild card or a card whose type includes Baroque Works, except cards named Mr.3 (Galdino).",
+    "It is an excellent option for preparing your next turns, especially when you are going first."
+  ]},
+  { title: "OP16-054 Mr.1 (Daz.Bonez) and OP16-055 Mr.2 Bon Kurei (Bentham)", cards: [mr1Impel, mr2Impel], paragraphs: [
+    "These two 2-DON!! Characters are your main early-game draw options. Their On Play effects let you draw a card while developing your board.",
+    "They are also interesting attackers for a low DON!! investment:"
+  ], bullets: [
+    "Mr.1 can reach 6000 Power with 1 DON!! attached if you have at least five cards in hand.",
+    "Mr.2 can reach 6000 Power with 1 DON!! attached against an opposing 5000-Power Leader, or even more against a Leader with higher Power.",
+    "Their Base Power is below 3000, so their K.O. does not trigger your Leader's effect. However, this decklist prioritizes their draw ability, especially because of their synergy with Crocodile."
+  ]},
+  { title: "OP16-045 Crocodile", cards: [crocodile], paragraphs: [
+    "Crocodile is an excellent card to keep when your hand already has Mr.1 or Mr.2.",
+    "Its On Play effect lets you return a Character with a Cost of 2 or more to your hand, then play a Character with the Impel Down type and a Cost of 2 or less from your hand.",
+    "This lets you reuse Mr.1's and Mr.2's draw effects while developing a 6000-Power Blocker.",
+    "You are not required to replay the Character you returned to your hand."
+  ]}
+];
+const mulliganSituational = [
+  { title: "OP18-049 Mr.2 Bon Kurei (Bentham)", cards: [bonKurei], paragraphs: [
+    "This 5-DON!! version of Mr.2 is an additional search option to prepare for the late game.",
+    "You can consider keeping it when your hand already has your main early-game Searchers and draw options."
+  ]},
+  { title: "EB05-028 Boa Hancock", cards: [boa], paragraphs: [
+    "Boa Hancock is a situational option that is especially interesting against Rocks.",
+    "Its On Play effect makes your opponent discard four cards of their choice if they have at least nine cards in hand.",
+    "It is also particularly effective against Buggy, since both decks have substantial draw power."
+  ]}
+];
+const mulliganTurns = [
+  { title: "Going First", paragraphs: [
+    "Prioritize OP09-056 Mr.3 for your first turn, followed by OP16-054 Mr.1 or OP16-055 Mr.2 for your 3-DON!! turn.",
+    "Crocodile is then an excellent option for reusing their draw effects."
+  ]},
+  { title: "Going Second", paragraphs: [
+    "OP16-054 Mr.1 and OP16-055 Mr.2 are excellent options for your first turn at 2 DON!!.",
+    "Crocodile lets you continue your draw engine on your 4-DON!! turn.",
+    "Whether you go first or second, your priority is to find your Searchers and Characters with draw effects. They will gradually help you find the cards you need for your upcoming sequences."
+  ]}
 ];
 
 const curveFirst = [
-  { title: "1 DON!! — Mr.3 (Galdino)", cards: [mr3Search], paragraphs: ["Ideally, start with OP09-056 Mr.3 (Galdino) to search for the missing pieces in your hand.", "If you already have your early-game Characters, you can pick up OP18-046 Mr. 0 & Ms. All Sunday directly. Otherwise, prioritize a card that will let you follow your curve next turn."] },
-  { title: "3 DON!! — Mr.Beans & Miss.Catherina", cards: [beans], paragraphs: ["OP18-044 Mr.Beans & Miss.Catherina is an excellent option at this point in the game.", "You start building your board while refreshing your hand with its draw effect. This Character can then join your attacks with a limited DON!! investment thanks to its Power bonus."] },
-  { title: "5 DON!! — Mr.5 & Miss Valentine", cards: [mr5, beans, goldenweek, mr3Delay], connectors: ["+", "OR", "OR"], paragraphs: ["OP18-052 Mr.5 & Miss Valentine lets you accelerate your development by playing an additional 3-Cost Character from your hand.", "You can play Mr.Beans & Miss.Catherina with it to benefit from its draw effect and, in doing so, add two Characters to your board during the same turn.", "If your opponent already has a major threat, you can also use OP18-050 Mr. 3 & Miss Goldenweek to play a Blocker while preventing an opposing Character with a Cost of 7 or less from attacking.", "OP16-056 Mr.3 (Galdino) is another option if you want to prepare a delay effect for the next turns."] },
-  { title: "7 DON!! — Develop or Remove", cards: [doublefinger, goldenweek, mr4], connectors: ["+", "OR"], paragraphs: ["At 7 DON!!, you have two main options depending on the state of your opponent's board.", "**OP18-048 Mr.1 & Miss Doublefinger → OP18-050 Mr. 3 & Miss Goldenweek**", "This combination lets you play two Characters, get an additional attack from Mr.1 & Miss Doublefinger's Rush, and temporarily neutralize an opposing threat.", "It is an excellent option for completing your board before your next turn.", "**OP18-051 Mr.4 & Miss MerryChristmas**", "If your opponent has several problematic Characters, you can play Mr.4 & Miss MerryChristmas and pay an additional 5 DON!! for its effect to Bottom Deck a Character with a Cost of 6 or less and a Character with a Cost of 5 or less.", "This considerably slows your opponent's development while adding a Character to your own board, unlike a standard Removal Event."] },
-  { title: "9 DON!! — Mr. 0 & Ms. All Sunday", cards: [mr0], paragraphs: ["OP18-046 Mr. 0 & Ms. All Sunday is your main late-game turn.", "Its effect lets you draw two cards and attach two DON!! to your Leader and each of your other Characters.", "With the Power bonuses your Baroque Works Characters get when a DON!! is attached, you can make a series of attacks at 6000, 7000, or 8000 Power without investing your DON!! individually.", "It also strengthens your Leader to 7000 Power during your opponent's turn, forcing your opponent to invest more resources in their attacks.", "Try to keep as many Characters capable of attacking as possible to make full use of this turn."] },
+  { title: "1 DON!! — Search", cards: [mr3Search], paragraphs: [
+    "Play OP09-056 Mr.3 (Galdino) to find the cards you need for your upcoming turns."
+  ]},
+  { title: "3 DON!! — Draw and Develop", cards: [mr1Impel, mr2Impel], connectors: ["OR"], paragraphs: [
+    "Play OP16-054 Mr.1 (Daz.Bonez) or OP16-055 Mr.2 Bon Kurei (Bentham) to develop your board and draw a card.",
+    "These Characters are also excellent targets for Crocodile's On Play effect on your next turn."
+  ]},
+  { title: "5 DON!! — Reuse Your Draw Effects or Search", cards: [crocodile, bonKurei], connectors: ["OR"], paragraphs: [
+    "Play OP16-045 Crocodile to return Mr.1 or Mr.2 to your hand, then play an Impel Down Character with a Cost of 2 or less to use a draw effect again. This also develops a 6000-Power Blocker.",
+    "Alternatively, play OP18-049 Mr.2 Bon Kurei (Bentham) to look at the top five cards of your deck, add a card whose type includes Baroque Works, and attach a rested DON!! to your Leader or one of your Characters.",
+    "You can use this additional DON!! to strengthen an attack from your Leader or one of the Characters you played on an earlier turn."
+  ]},
+  { title: "7 DON!! — Develop Three Characters", cards: [doublefinger, mr5, mr8], connectors: ["+", "+"], paragraphs: [
+    "Your main development line is to play three Characters with this sequence:"
+  ], bullets: [
+    "Play OP18-048 Mr.1 & Miss Doublefinger.",
+    "Use its On Play effect to play OP18-052 Mr.5 & Miss Valentine from your hand.",
+    "Then use Mr.5 & Miss Valentine's On Play effect to play OP18-054 Mr.8 & Ms. Monday from your hand."
+  ], after: [
+    "This sequence costs only 6 DON!!, develops three Characters, and leaves 1 DON!! available.",
+    "Mr.1 & Miss Doublefinger immediately adds pressure with Rush, while Mr.8 & Ms. Monday protects your board from opposing Removal effects.",
+    "Once per turn, you can discard a card from your hand to prevent one of your Characters whose type includes Baroque Works from being removed from the board by an opposing effect.",
+    "This prepares your next turn at 9 DON!! with several attackers available."
+  ]},
+  { title: "7 DON!! — Remove Two Threats", cards: [mr4], paragraphs: [
+    "If the opposing board is too threatening, you can choose this control option instead.",
+    "Play OP18-051 Mr.4 & Miss MerryChristmas, then pay 5 additional DON!! to place up to one opposing Character with a Cost of 6 or less and up to one with a Cost of 5 or less at the bottom of your opponent's deck.",
+    "For a total investment of 7 DON!!, you can remove two opposing Characters while developing your own board."
+  ]},
+  { title: "9 DON!! — Play Mr.0 & Ms. All Sunday", cards: [mr0], paragraphs: [
+    "Your priority is to play OP18-046 Mr.0 & Ms. All Sunday.",
+    "Its On Play effect lets you draw two cards, then attach up to two rested DON!! to your Leader and each of your Characters, up to the number of rested DON!! available.",
+    "If you developed the three Characters on your previous turn, you can make these attacks by attaching two DON!! to each attacker:"
+  ], bullets: [
+    "Leader: 7000 Power.",
+    "Mr.1 & Miss Doublefinger: 8000 Power.",
+    "Mr.5 & Miss Valentine: 7000 Power.",
+    "Mr.8 & Ms. Monday: 6000 Power."
+  ], after: [
+    "In addition to this offensive pressure, during your opponent's turn Mr.0 & Ms. All Sunday lets you discard a card from your hand to make your Leader's Base Power 7000 for the turn.",
+    "This effect is especially effective against decks that can make many attacks, since it reduces the amount of Counter needed to defend your Leader.",
+    "When the situation allows, it is therefore best to play Mr.0 & Ms. All Sunday on your 9-DON!! turn."
+  ]},
+  { title: "10 DON!! and Later Turns — Develop or Control", cards: [mr0], paragraphs: [
+    "You can continue developing your board by playing a second OP18-046 Mr.0 & Ms. All Sunday.",
+    "This gives you two additional cards, another distribution of rested DON!!, and a new 10000-Power attacker.",
+    "Keep in mind that the defensive effects of multiple Mr.0 & Ms. All Sunday do not stack, so they cannot make your Leader's Base Power 9000.",
+    "If your priority is to control the opposing board and limit its attacks, you can instead use the following sequence:"
+  ], bullets: [
+    "Play OP16-056 Mr.3 (Galdino) and use its effect by placing it in the Trash to draw two cards and prevent an opposing Character with a Cost of 9 or less from attacking.",
+    "Play OP18-050 Mr.3 & Miss Goldenweek to prevent an opposing Character with a Cost of 7 or less from attacking and develop a 6000-Power Blocker."
+  ], after: [
+    "For a total investment of 9 DON!!, you can neutralize two opposing attackers for their next turn, draw two cards, and develop an additional Blocker.",
+    "This option lets you slow your opponent while continuing to apply pressure with the Characters already on your board."
+  ]}
 ];
 const curveSecond = [
-  { title: "2 DON!! — Search", cards: [mr3Search, mr7], connectors: ["OR"], paragraphs: ["As when going first, use OP09-056 Mr.3 (Galdino) to prepare your curve.", "You can also play Mr. 7 & Miss. Father's Day to rearrange the cards in your deck if you do not have a Searcher in hand."] },
-  { title: "4 DON!! — Prepare Your Mid Game", cards: [mr3Delay], paragraphs: ["This turn lets you start developing your board before playing Mr.1 & Miss Doublefinger.", "OP16-056 Mr.3 (Galdino) is an interesting option. You can play it now so you have its delay and draw effect available when your opponent starts playing their big threats.", "You can also keep playing your small Characters or search for the pieces you need for your next turn."] },
-  { title: "6 DON!! — Mr.1 & Miss Doublefinger", cards: [doublefinger, goldenweek], connectors: ["+"], paragraphs: ["This is one of the main advantages of going second.", "OP18-048 Mr.1 & Miss Doublefinger lets you play multiple Characters while adding an attack with its Rush.", "You can play OP18-050 Mr. 3 & Miss Goldenweek with it to get an additional Blocker and prevent an opposing Character from attacking.", "This combination lets you start applying offensive pressure while limiting your opponent's options."] },
-  { title: "8 DON!! — Complete Your Board", cards: [doublefinger, mr4], connectors: ["OR"], paragraphs: ["You cannot play Mr. 0 & Ms. All Sunday yet, but this turn lets you prepare even more for its arrival.", "You can use Mr.1 & Miss Doublefinger to keep playing multiple Characters or Mr.4 & Miss MerryChristmas if you need to manage your opponent's board.", "If your board is already sufficiently full, prioritize actions that let you keep your Characters and prepare as many attacks as possible for the next turn."] },
-  { title: "10 DON!! — Mr. 0 & Ms. All Sunday", cards: [mr0], paragraphs: ["You can finally play your 9-Cost card while keeping one additional DON!! available.", "If you have not found OP18-046 Mr. 0 & Ms. All Sunday yet, you can use OP09-056 Mr.3 (Galdino) before playing it.", "The DON!! used for your Searcher can then be reused with Mr. 0 & Ms. All Sunday's effect, which attaches DON!! in Rested state.", "If your board is complete, you can strengthen your Leader and your other Characters at the same time to apply significant pressure."] },
+  { title: "2 DON!! — Draw", cards: [mr1Impel, mr2Impel], connectors: ["OR"], paragraphs: [
+    "Play OP16-054 Mr.1 (Daz.Bonez) or OP16-055 Mr.2 Bon Kurei (Bentham) to develop your board immediately and draw a card."
+  ]},
+  { title: "4 DON!! — Reuse Your Draw Effects", cards: [crocodile, mr1Impel, mr2Impel], connectors: ["OR", "+"], paragraphs: [
+    "You have two main options:"
+  ], bullets: [
+    "Play OP16-045 Crocodile to return the Character you developed on your previous turn to your hand, then play Mr.1 or Mr.2 to use a draw effect again.",
+    "Play two Characters among OP16-054 Mr.1 and OP16-055 Mr.2 to develop your board further and draw two cards."
+  ], after: [
+    "Both options replenish your hand while preparing your next attacks."
+  ]},
+  { title: "6 DON!! — Rush and Search", cards: [doublefinger, bonKurei], connectors: ["+"], paragraphs: [
+    "Play OP18-048 Mr.1 & Miss Doublefinger, then use its On Play effect to play OP18-049 Mr.2 Bon Kurei (Bentham) from your hand.",
+    "This sequence develops two 6000-Power Characters for only 6 DON!!.",
+    "Mr.2's On Play effect lets you search for a card whose type includes Baroque Works and attach a rested DON!! to your Leader or one of your Characters.",
+    "You can apply immediate pressure with Rush while searching for the cards you need for upcoming turns."
+  ]},
+  { title: "8 DON!! — Option 1: Develop Your Board", cards: [doublefinger, mr5, mr8], connectors: ["+", "+"], paragraphs: [
+    "Unlike when going first, you have to wait one more turn before you can play OP18-046 Mr.0 & Ms. All Sunday.",
+    "One option is to develop your board in preparation for that play:"
+  ], bullets: [
+    "Play OP18-048 Mr.1 & Miss Doublefinger.",
+    "Use its On Play effect to play OP18-052 Mr.5 & Miss Valentine.",
+    "Then use Mr.5 & Miss Valentine's On Play effect to play OP18-054 Mr.8 & Ms. Monday."
+  ], after: [
+    "This sequence costs only 6 DON!!, develops three Characters, and leaves 2 DON!! available. Your board is ready to make use of Mr.0 & Ms. All Sunday's effect on your next turn."
+  ]},
+  { title: "8 DON!! — Option 2: Disrupt Your Opponent's Hand", cards: [boa, crocodile], connectors: ["+"], paragraphs: [
+    "Play EB05-028 Boa Hancock if your opponent has at least nine cards in hand to make them discard four cards of their choice.",
+    "Use your remaining 4 DON!! to play OP16-045 Crocodile and reuse Mr.1's or Mr.2's draw effects.",
+    "This option is especially interesting against Rocks and Buggy, which have substantial draw power. It reduces your opponent's resources while replenishing your own hand."
+  ]},
+  { title: "8 DON!! — Option 3: Control the Board", cards: [mr4], paragraphs: [
+    "Play OP18-051 Mr.4 & Miss MerryChristmas, then pay 5 additional DON!! to place up to one opposing Character with a Cost of 6 or less and up to one with a Cost of 5 or less at the bottom of your opponent's deck.",
+    "This sequence costs 7 DON!! and leaves 1 DON!! available. Choose it when the opposing board is too threatening."
+  ]},
+  { title: "10 DON!! — Play Mr.0 & Ms. All Sunday", cards: [mr0], paragraphs: [
+    "Your priority is to play OP18-046 Mr.0 & Ms. All Sunday.",
+    "This lets you draw two cards and strengthen your Leader and Characters by attaching up to two rested DON!! to each of them, up to the number of rested DON!! available.",
+    "You also have one more Active DON!! than on the going-first curve. The more developed your board is, the more effectively you can use this On Play effect.",
+    "During your opponent's turn, you can also discard a card from your hand to make your Leader's Base Power 7000 for the turn."
+  ]},
+  { title: "10 DON!! — Later Turns", cards: [mr0, mr3Delay, goldenweek], connectors: ["OR", "+"], paragraphs: [
+    "As when going first, adapt your strategy to the state of the game."
+  ], bullets: [
+    "Play another OP18-046 Mr.0 & Ms. All Sunday to draw two cards, strengthen your attacks, and develop a new 10000-Power attacker.",
+    "Combine OP16-056 Mr.3 (Galdino) and OP18-050 Mr.3 & Miss Goldenweek to draw two cards, neutralize two opposing attackers, and develop an additional Blocker."
+  ], after: [
+    "Ms. All Sunday's strength is her ability to adapt her play style to the opponent. You can prioritize developing your board to make more attacks, reduce your opponent's resources, or neutralize their Characters to extend the game.",
+    "You do not have to follow an offensive curve every time. Adapt your sequences to opposing threats and the state of your board."
+  ]}
 ];
 
+const techIntro = [
+  "Most Baroque Works cards introduced in OP18 form the core of this decklist, leaving relatively little room for alternatives.",
+  "Some Tech Cards can still be added to improve consistency, strengthen your defense, or diversify your board-development options."
+];
 const techCards = [
-  { card: mr1, title: "OP18-047 Mr.1 (Daz.Bonez) — Unblockable", paragraphs: ["Mr.1 lets you make one of your Leader's attacks Unblockable, which is an excellent way to finish the game against decks with many Blockers.", "This card lets you get around your opponent's defense. Even if your opponent still has several Active Blockers, they will have to use Counters to survive your Leader's attack.", "When your opponent is at 0 Life, start by attacking with your other Characters to reduce the defensive resources in their hand, then finish with a big Unblockable attack from your Leader.", "Mr.1 also has a 2000 Counter, but it is sometimes better to keep it in hand rather than use it to defend, especially if you think you can finish the game next turn."] },
-  { card: event, title: "OP18-059 I Pray For Your Success! — Counter & Card Draw", paragraphs: ["This Event gives you interesting flexibility through its two uses.", "**Main:** By using 1 DON!! and discarding a card from your hand, you can draw two cards.", "**Counter:** For 0 DON!!, you can discard a card from your hand to get a 3000 Power bonus during a battle.", "The first effect is especially interesting when you absolutely need to find a missing piece for your next turn.", "For example, if you have not found OP18-048 Mr.1 & Miss Doublefinger or OP18-046 Mr. 0 & Ms. All Sunday yet, you can use this Event to refresh your hand.", "Remember to keep enough cards in hand to pay its discard costs. This Event's value comes more from its flexibility and ability to refresh your resources than from a true card advantage."] },
-  { card: mr3Delay, title: "OP16-056 Mr.3 (Galdino) — Delay", paragraphs: ["Unlike OP18-050 Mr. 3 & Miss Goldenweek, you can play this Mr.3 before your opponent plays their main threat.", "You can then wait for the right moment to use its effect, draw two cards, and prevent an opposing Character with a Cost of 9 or less from attacking during their next turn.", "This lets you anticipate your opponent's big development turns.", "Its effect is also useful when your board starts running out of space: you can free up a slot while refreshing your hand and slowing your opponent down."] },
-  { card: mr4, title: "OP18-051 Mr.4 & Miss MerryChristmas — Situational Removal", paragraphs: ["One of the main benefits of Mr.4 & Miss MerryChristmas is using it against Characters whose On K.O. effects you want to avoid.", "By sending them to the bottom of the deck instead of K.O.'ing them, you can get around those effects. This is especially valuable against strategies that benefit from their own Characters being K.O.'d.", "However, this card is much less useful against decks that mainly play high-Cost Characters or have protection against Removal.", "Against Buggy, for example, the big Characters played with its Leader and the protection from ST25-003 Crocodile & Mihawk can considerably limit your Removal options.", "In this situation, feel free to use Mr.4 & Miss MerryChristmas as a 1000 Counter rather than keep it while waiting for an opportunity that may never come."] },
+  { cards: [mr7], title: "OP18-053 Mr.7 & Miss Father's Day", paragraphs: [
+    "Mr.7 & Miss Father's Day is a 2-cost Character with 3000 Base Power and 2000 Counter.",
+    "Its On Play effect lets you look at the top three cards of your deck, rearrange them in any order, then put them on top of or on the bottom of your deck.",
+    "This lets you improve the quality of your upcoming draws. For example, play Mr.7 & Miss Father's Day to arrange the cards on top of your deck, then play OP16-054 Mr.1 (Daz.Bonez) or OP16-055 Mr.2 Bon Kurei (Bentham) to draw the card you placed on top.",
+    "With its DON!! x1 effect, this Character also gains 1000 Power, letting it attack at 5000 Power with 1 DON!! attached.",
+    "It is mainly a flexible option to increase the number of 2000 Counters while slightly improving deck consistency."
+  ]},
+  { cards: [crocodileAlt], title: "OP09-046 Crocodile", paragraphs: [
+    "This version of Crocodile is an alternative to OP18-048 Mr.1 & Miss Doublefinger for developing multiple Characters during one turn.",
+    "Its On Play effect lets you play from your hand a Character with a Cost of 5 or less that is Cross Guild or whose type includes Baroque Works.",
+    "Compared with Mr.1 & Miss Doublefinger, Crocodile has these differences:"
+  ], bullets: [
+    "7000 Base Power instead of 6000 for Mr.1 & Miss Doublefinger.",
+    "1000 Counter.",
+    "Costs 7 DON!! instead of 6 for Mr.1 & Miss Doublefinger.",
+    "Does not have Rush."
+  ], after: [
+    "You get a Character with higher Base Power that can also be used as Counter from your hand. However, its higher Cost and lack of Rush reduce your ability to apply immediate pressure."
+  ]},
+  { cards: [slaveArrow], title: "OP07-056 Slave Arrow", paragraphs: [
+    "Slave Arrow is a 1-cost defensive Event.",
+    "Its Counter effect lets you return one of your Characters with a Cost of 2 or more to your hand to give your Leader or one of your Characters +4000 Power for the battle.",
+    "This card has particularly good synergy with OP16-054 Mr.1 (Daz.Bonez) and OP16-055 Mr.2 Bon Kurei (Bentham).",
+    "You can return one of these Characters to your hand during your opponent's turn, then replay it on your next turn to use its On Play effect again and draw a card.",
+    "Slave Arrow therefore strengthens your defense while letting you reuse your draw engine."
+  ]},
+  { cards: [beans], title: "OP18-044 Mr.Beans & Miss.Catherina", paragraphs: [
+    "Mr.Beans & Miss.Catherina is a 3-cost Character with 4000 Base Power.",
+    "Its On Play effect lets you draw a card, then discard a card from your hand. It is an option for cycling through your resources.",
+    "With its DON!! x1 effect, it can also reach 6000 Power with 1 DON!! attached.",
+    "Unlike the Impel Down versions of Mr.1 and Mr.2, its Base Power lets it trigger your Leader's effect when it is K.O.'d. You can draw a card while making your opponent discard a card from their hand.",
+    "However, its On Play effect only cycles a card in your hand, unlike Mr.1 and Mr.2, which let you draw a card directly."
+  ]},
+  { cards: [mr13], title: "OP18-056 Mr.13 & Ms.Friday", paragraphs: [
+    "Mr.13 & Ms.Friday is a 2-cost Character with 3000 Base Power.",
+    "Its On Play effect lets you place another of your Characters whose type includes Baroque Works on the bottom of your deck to make your opponent discard a card from their hand.",
+    "With its DON!! x1 effect, it can reach 5000 Power with 1 DON!! attached.",
+    "Its Base Power also lets it trigger Ms. All Sunday's effect when it is K.O.'d.",
+    "Its main drawback is lower offensive pressure than the Impel Down versions of Mr.1 and Mr.2, which can generally reach 6000 Power with the same DON!! investment."
+  ]},
+  { cards: [mr1Impel, mr2Impel, crocodile], title: "Why Choose the Impel Down Engine?", paragraphs: [
+    "Although Mr.Beans & Miss.Catherina and Mr.13 & Ms.Friday can trigger your Leader's effect when they are K.O.'d, this decklist prioritizes OP16-054 Mr.1 (Daz.Bonez) and OP16-055 Mr.2 Bon Kurei (Bentham).",
+    "Their ability to draw a card directly, offensive potential, and synergy with OP16-045 Crocodile justify this choice despite their Base Power of only 2000.",
+    "The deck therefore prioritizes generating resources over triggering Ms. All Sunday's discard effect more often.",
+    "These cards also encourage your opponent to K.O. them in the early game, drawing pressure away from your Leader. By contrast, against a version made entirely of Baroque Works Characters, your opponent may ignore your board to avoid triggering your Leader's effect and focus attacks on your Life. This can be especially difficult against Leaders that apply strong offensive pressure, such as OP14 Law or OP18 Karoo."
+  ]}
 ];
 
 const matchups = [
   { title: "OP18 Karoo", leader: karooLeader, intro: "Karoo can apply significant pressure with its Characters that have Rush and Banish. Ms. All Sunday, however, has several tools to slow its attacks and prepare for the late game.", bullets: ["Neutralize Characters with Banish. Use OP16-056 Mr.3 (Galdino) or OP18-050 Mr. 3 & Miss Goldenweek to prevent opposing threats from attacking. This way, you avoid losing Life to Banish attacks that would trash those cards instead of adding them to your hand.", "Adjust your attack Power to opposing Blockers. Avoid 5000-Power attacks if your opponent has a 6000-Power Blocker that can stop them for free. Investing a few additional DON!! may force them to use Counter.", "Make use of your Leader at 7000 Power. Once Mr. 0 & Ms. All Sunday is on the board, opposing attacks become much less threatening. Karoo has to invest more DON!! to get its Rush or Banish attacks through.", "Save Mr.1 (Daz.Bonez) to finish the game. Karoo may have several Blockers, including Vivi. Your Unblockable attack lets you get around this defense when your opponent is at 0 Life."] },
-  { title: "OP18 Gunko", leader: gunkoLeader, rating: "Slightly Favorable", ratingTone: "slightly-favorable", intro: "This matchup has an interesting feature: both Leaders make K.O.'ing their Characters unfavorable for the opponent. Gunko can recover some of its Characters, while Ms. All Sunday forces the opponent to discard a card when they K.O. your Characters.", bullets: ["Prioritize delaying big threats. Mr. 3 & Miss Goldenweek lets you prevent Killingham from attacking without having to K.O. it.", "Avoid focusing your attacks unnecessarily on Shamrock. Its ability to return to the board makes destroying it less worthwhile. You can instead use your attacks to pressure the opposing Leader.", "Protect your Characters when it costs you very little Counter. Even though your Leader rewards you when your Characters are K.O.'d, keeping your attackers is still essential to make use of your Mr. 0 & Ms. All Sunday play.", "Watch out for Killingham's effects. Its ability to prevent some of your Characters from attacking can considerably reduce the effectiveness of your 9- or 10-DON!! turn. Before playing Mr. 0 & Ms. All Sunday, check how many of your Characters will actually be able to benefit from its DON!! attachments."] },
+  { title: "OP18 Gunko", leader: gunkoLeader, rating: "Favorable", ratingTone: "favorable", intro: "OP18-051 Mr.4 & Miss MerryChristmas is one of your best options in this matchup.", paragraphs: [
+    "Prioritize placing opposing Characters at the bottom of the deck to remove the ones Gunko could otherwise play from the Trash. Removing two Characters this way reduces pressure while limiting the opponent's ability to reuse resources.",
+    "Watch out for Warcury, which can gain protection from opposing effects when its conditions are met.",
+    "OP18-054 Mr.8 & Ms. Monday is especially useful for protecting your board from Sommers's removal effects.",
+    "Your control effects let you temporarily neutralize most threatening Characters, especially Shamrock, without investing multiple attacks to remove them.",
+    "Once your board is developed, OP18-046 Mr.0 & Ms. All Sunday lets you make multiple attacks while giving your Leader 7000 Base Power during your opponent's turn. This forces Gunko to invest more DON!! in its attacks, while K.O.'d Baroque Works Characters make your opponent discard cards through your Leader effect."
+  ] },
+  { title: "OP15 Purple Enel", leader: enelLeader, rating: "Even", ratingTone: "even", intro: "Purple Enel has many ways to remove your Characters early in the game. When a Baroque Works Character with at least 3000 Base Power is K.O.'d, your Leader lets you draw a card and make your opponent discard one.", paragraphs: [
+    "Develop several Characters in the same turn to make it harder for Enel to answer your entire board.",
+    "OP18-048 Mr.1 & Miss Doublefinger can develop OP18-052 Mr.5 & Miss Valentine, which can then play OP18-054 Mr.8 & Ms. Monday. This builds a three-Character board and gives you protection from opposing removal.",
+    "Use OP16-056 Mr.3 (Galdino) and OP18-050 Mr.3 & Miss Goldenweek to temporarily stop large threats from attacking.",
+    "When an opposing Character is rested, OP18-051 Mr.4 & Miss MerryChristmas can remove both Saint Killingham and Señor Pink at once if they meet its Cost limits. Señor Pink is also a useful attack target, since some of the opponent's Counter Events only protect Enel.",
+    "In the late game, Mr.0 & Ms. All Sunday lets you take the initiative with its On Play effect and gives your Leader 7000 Base Power during your opponent's turn. If your Characters are prevented from attacking, consider using control effects first so more of them can benefit from Mr.0's DON!! attachments."
+  ] },
+  { title: "OP17 Rocks D. Xebec", leader: rocksLeader, rating: "Unfavorable", ratingTone: "unfavorable", intro: "Rocks is one of your most difficult matchups because it can build a large hand.", paragraphs: [
+    "EB05-028 Boa Hancock is crucial. Try to keep one in your opening hand: when your opponent has at least nine cards, Boa can make them discard four cards of their choice.",
+    "Early in the game, attack with OP16-054 Mr.1 and OP16-055 Mr.2 at 6000 Power with only 1 DON!! attached. They remain useful later, when their attacks can make Shiki use resources less efficiently.",
+    "OP18-054 Mr.8 & Ms. Monday can protect your board from removal effects such as Gloriosa.",
+    "Later, use OP16-056 Mr.3 and OP18-050 Mr.3 & Miss Goldenweek to temporarily stop Shiki or Linlin, depending on their Cost. Then use Mr.0 & Ms. All Sunday to apply pressure while giving your Leader 7000 Base Power, limiting your opponent's ability to set up lethal attacks."
+  ] },
+  { title: "Fast Aggro: Red Trafalgar Law, Sabo & Luffy and Ace", leaders: [lawLeader, saboLeader, luffyAceLeader], rating: "Unfavorable", ratingTone: "unfavorable", intro: "Red Trafalgar Law OP14, Sabo OP13, and Luffy & Ace ST30 can all apply pressure quickly.", paragraphs: [
+    "Focus on applying pressure early. These matchups give you less time to develop your board and prepare your defensive options."
+  ] },
   { title: "OP09 Buggy", leader: buggyLeader, rating: "Unfavorable", ratingTone: "unfavorable", intro: "Buggy has particularly powerful board development and several big Characters that are difficult to manage. Its Bottom Deck effects are also a major threat to Ms. All Sunday.", bullets: ["Do not rely too much on Mr.4 & Miss MerryChristmas. The big Characters played with Buggy's Leader often exceed its Cost restrictions. In addition, ST25-003 Crocodile & Mihawk can protect its Characters from your Removal. You can therefore prioritize using it as a 1000 Counter.", "Attack the Characters needed for OP09-051 Buggy. If your opponent has exactly four Characters with a Cost of 5 or more, removing one can prevent them from playing their 10-Cost Buggy in good conditions. Even if your attack does not go through, you can force them to use Counters to keep their board.", "Anticipate the Bottom Deck effect on Mr. 0 & Ms. All Sunday. OP09-051 Buggy can remove your 9-Cost card before your opponent even starts attacking, preventing you from strengthening your Leader to 7000 Power. Unlike a K.O., Bottom Decking does not trigger your Ms. All Sunday Leader effect.", "Use Unblockable to get around Buggy's many Blockers. Between Dracule Mihawk and the other Cross Guild Blockers, your opponent may have significant defense even at 0 Life. Start by attacking with your Characters to use up their Counters, then use OP18-047 Mr.1 (Daz.Bonez) to finish with a big attack from your Leader."] },
 ];
+const getMatchupLeaders = (item) => item.leaders ?? [item.leader];
 
 const matchupSummaryLeaders = {
   rocks: card("OP17-039", "Rocks D. Xebec OP17", "OP17/New OP17/OP17-039.jpg", null, "Leader"),
@@ -76,7 +294,15 @@ const matchupSummaryLeaders = {
   luffyOp13: card("OP13-001", "Monkey D. Luffy OP13", "OP13/OP13-001.jpg", null, "Leader"),
   spandam: card("OP18-079", "Spandam OP18", "OP18/OP18-079 Spandam.jpg", null, "Leader"),
   kaido: card("OP17-058", "Kaido OP17", "OP17/New OP17/OP17-058.jpg", null, "Leader"),
-  sabo: card("OP13-004", "Sabo OP13", "OP13/OP13-004.jpg", null, "Leader")
+  sabo: saboLeader,
+  gunko: gunkoLeader,
+  franky: frankyLeader,
+  kaido: kaidoLeader,
+  luffySt10: luffySt10Leader,
+  enel: enelLeader,
+  buggy: buggyLeader,
+  law: lawLeader,
+  luffyAce: luffyAceLeader
 };
 const matchupSummaryIcons = {
   "OP17-039": "/assets/guides/Rocks.DXebec op17.png",
@@ -85,19 +311,63 @@ const matchupSummaryIcons = {
   "OP13-001": "/assets/guides/monkey-d-luffy-op13.png",
   "OP18-079": "/assets/guides/Spandam OP18.png",
   "OP17-058": "/assets/guides/Kaido op17.png",
-  "OP13-004": "/assets/guides/Sabo OP13-004.png"
+  "OP13-004": "/assets/guides/Sabo OP13-004.png",
+  "OP18-060": "/assets/guides/Gunko OP18.png",
+  "OP18-021": "/assets/guides/Franky op18.png",
+  "OP18-001": "/assets/guides/Karoo OP18.png",
+  "ST10-002": "/assets/guides/Luffy ST10-002.png",
+  "OP15-058": "/assets/guides/enel-op15.png",
+  "OP09-042": "/assets/guides/BuggY OP09.png",
+  "OP14-001": "/assets/guides/trafalgar-law-op14.png",
+  "ST30-001": "/assets/guides/Luffy-st30.png"
 };
 const matchupSummaryGroups = [
-  { label: "Favorable", tone: "favorable", icon: "↑", cards: [matchupSummaryLeaders.robin] },
-  { label: "Unfavorable", tone: "unfavorable", icon: "↓", cards: [matchupSummaryLeaders.rocks, matchupSummaryLeaders.luffyOp18, matchupSummaryLeaders.luffyOp13, matchupSummaryLeaders.spandam, matchupSummaryLeaders.kaido, matchupSummaryLeaders.sabo] }
+  { label: "Favorable", tone: "favorable", icon: "↑", cards: [matchupSummaryLeaders.gunko, matchupSummaryLeaders.franky, matchupSummaryLeaders.robin, matchupSummaryLeaders.kaido] },
+  { label: "Even", tone: "even", icon: "↔", cards: [matchupSummaryLeaders.luffySt10, matchupSummaryLeaders.luffyOp18, matchupSummaryLeaders.enel] },
+  { label: "Unfavorable", tone: "unfavorable", icon: "↓", cards: [matchupSummaryLeaders.rocks, matchupSummaryLeaders.buggy, matchupSummaryLeaders.luffyOp13, matchupSummaryLeaders.spandam, matchupSummaryLeaders.law, matchupSummaryLeaders.sabo, matchupSummaryLeaders.luffyAce] }
 ];
 const tips = [
-  { cards: [leader, mr0], text: "Your Leader effect lets you draw a card while forcing your opponent to discard one when your Characters are K.O.'d. It is therefore not always necessary to use a lot of Counter to save a small Character. You can accept losing it if that lets you keep your defensive resources. Conversely, if you are preparing a turn with Mr. 0 & Ms. All Sunday, protecting your Characters becomes more valuable so you keep as many attackers as possible." },
-  { cards: [beans, mr7, mr8], text: "Several of your Characters get a 1000 Power bonus when a DON!! is attached. Take advantage of this to make multiple 5000- or 6000-Power attacks without investing too much DON!!. This lets you apply constant pressure to your opponent while keeping enough resources to develop your board." },
-  { cards: [leader], text: "Your Leader rewards you when your Characters are K.O.'d, but not when an opposing effect sends them directly to the bottom of the deck or to the Trash. Against decks with this kind of Removal, your opponent can reduce your board without suffering the consequences of your Leader effect. It is especially important to make use of your Characters to attack before they are removed." },
-  { cards: [mr0], text: "Avoid playing your 9-Cost card onto a board that is too undeveloped. Its offensive potential depends directly on how many Characters can attack during that turn. Also consider opposing effects that prevent your Characters from attacking. A full board does not guarantee a good offensive turn if several of your Characters are neutralized." },
-  { cards: [mr3Delay, goldenweek], text: "You do not need to remove every opposing Character to gain the advantage. Use your different Mr.3 cards to prevent big opposing Characters from attacking while you continue developing your board. This can buy you the time needed to prepare a decisive offensive turn without investing all your resources in Removal." },
-  { cards: [mr1, doublefinger], text: "Even if your opponent still has several Blockers, you can finish the game with Mr.1 (Daz.Bonez) and its Unblockable attack. Also remember Mr.1 & Miss Doublefinger's Rush when calculating your available attacks. Your opponent may think they are sufficiently protected against your current board without anticipating this additional attack." },
+  { title: "Adapt Your Game Plan to Your Opponent", cards: [mr0, mr4, mr3Delay], paragraphs: [
+    "Ms. All Sunday's strength is her ability to switch between developing an aggressive board, controlling the opponent with stun and bottom-deck effects, and defending with Blockers or Mr.0 & Ms. All Sunday.",
+    "Do not follow the same curve every game. Adjust your plan to your opponent's board, resources, and Leader's weaknesses."
+  ]},
+  { title: "Do Not Confuse Base Power with Power", cards: [leader, mr1Impel, mr2Impel, crocodile], paragraphs: [
+    "Your Leader's effect triggers when a Baroque Works Character with at least 3000 Base Power is K.O.'d.",
+    "OP16-054 Mr.1 and OP16-055 Mr.2 have only 2000 Base Power, so they do not trigger your Leader's effect even if their Power has been increased to 6000.",
+    "OP16-045 Crocodile still qualifies because it has the Former Baroque Works type. Returning a Character to hand or placing it at the bottom of a deck does not count as a K.O."
+  ]},
+  { title: "Attack Before Reusing Characters with Crocodile", cards: [crocodile, mr1Impel, mr2Impel], paragraphs: [
+    "Attack with your Character before using Crocodile to return it to your hand and play it again. This lets you keep applying pressure before you reuse its On Play effect to draw another card."
+  ]},
+  { title: "Choose Characters to Protect Carefully", cards: [mr8, mr4, crocodile], paragraphs: [
+    "You do not need to protect every Character from attacks. If an eligible Baroque Works Character is K.O.'d, your Leader draws a card and makes your opponent discard one. Sometimes it is better to accept the K.O. than to spend Counter; you can also defend with Crocodile or Mr.3 & Miss Goldenweek.",
+    "Mr.8 & Ms. Monday can protect a Baroque Works Character from an opposing removal effect once per turn by discarding a card. Choose the Character you need to keep before using Mr.0 & Ms. All Sunday's effect."
+  ]},
+  { title: "Optimize Your Rested DON!! Distribution", cards: [mr0], paragraphs: [
+    "Mr.0 & Ms. All Sunday can attach up to two rested DON!! to your Leader and each of your Characters, up to the number of rested DON!! available.",
+    "Choose which attackers need the additional Power to reach important thresholds. Do not assign DON!! to Characters that cannot attack because of an opposing effect. If several Characters are stopped, consider delaying Mr.0 and developing or controlling the board first."
+  ]},
+  { title: "Combine Stun Effects to Buy Time", cards: [mr3Delay, goldenweek], paragraphs: [
+    "At 9 DON!!, combine OP16-056 Mr.3 (Galdino) with OP18-050 Mr.3 & Miss Goldenweek. You can draw two cards, prevent an opposing Character with a Cost of 9 or less and one with a Cost of 7 or less from attacking, and develop a 6000-Power Blocker.",
+    "This is an alternative to playing Mr.0 & Ms. All Sunday when the opposing board is too dangerous. It can reduce incoming attacks without removing the Characters."
+  ]},
+  { title: "Use Cards Without Counter", cards: [event], paragraphs: [
+    "The decklist includes 18 cards without Counter. I Pray For Your Success! can still be used defensively: discard it to give your Leader or one of your Characters +3000 Power for the battle without spending DON!!.",
+    "Its Main effect costs 1 DON!! and discards a Baroque Works card to draw two cards. At 10 DON!!, you can use it to look for Mr.0 while keeping 9 DON!! available to play Mr.0 on the same turn."
+  ]},
+  { title: "Watch Your Opponent's Hand Size", cards: [boa, rocksLeader, buggyLeader], paragraphs: [
+    "Boa Hancock is especially useful against Rocks and Buggy. Her On Play effect requires your opponent to have at least nine cards in hand to make them discard four.",
+    "Keep track of their hand size and choose the right moment to play her. Your opponent chooses which cards to discard."
+  ]},
+  { title: "Remember Mr.1's Unblockable Effect", cards: [mr1], paragraphs: [
+    "OP18-047 Mr.1 (Daz.Bonez) has a 2000 Counter and can also make your Leader's attack Unblockable. This can help you close out the game through opposing Blockers.",
+    "The effect applies to your Leader, not to your Characters. Before using Mr.1 as Counter, consider whether you may need it to make a decisive attack Unblockable later."
+  ]},
+  { title: "Anticipate Lethal Even with 7000 Base Power", cards: [mr0], paragraphs: [
+    "Discarding a card with Mr.0 & Ms. All Sunday's effect makes your Leader's Base Power 7000 during your opponent's turn, but it does not guarantee that you will survive.",
+    "Before attacking with your entire board, count your opponent's possible attacks and available DON!!, then check your own Counter, Blockers, and Life. Keep a card to discard for Mr.0's defensive effect.",
+    "Multiple Mr.0 & Ms. All Sunday defensive effects do not stack. A second copy is still useful for drawing two cards, distributing rested DON!! again, and adding a 10000-Power attacker."
+  ]}
 ];
 const renderText = (text) => text.split(/(\*\*.*?\*\*)/g);
 ---
@@ -106,12 +376,16 @@ const renderText = (text) => text.split(/(\*\*.*?\*\*)/g);
   <section class="hero guide-hero"><div class="container hero-grid"><div class="hero-copy"><div class="hero-tags"><span class="hero-chip">Deck Guide</span><span class="hero-chip hero-chip-accent">OP18 Format</span></div><h1>Ms. All Sunday OP18 Deck Guide</h1><p class="hero-intro">You want to set up consistent board development from the first turns. Ms. All Sunday relies on multiplying Baroque Works Characters to make the most of OP18-046 Mr. 0 &amp; Ms. All Sunday in the late game.</p><div class="hero-actions"><a class="btn btn-primary" href="#curve">Game Plan &amp; Curve</a><a class="btn btn-secondary" href="#matchups">Matchups</a><a class="btn btn-secondary btn-card-list" href="/cards-list/OP18/">Card List OP18</a></div></div><div class="guide-icon"><img src={guideIcon} alt="Ms. All Sunday OP18 deck guide icon" loading="eager" /></div></div></section>
   <div class="container article-stack">
     <section id="decklist" class="glow-block"><div class="decklist-title-row"><h2>Decklist</h2><button class="btn btn-primary copy-sim-button" type="button" data-copy-sim={simDeckCode}>Copy for Sim</button></div><div class="deck-grid">{decklist.map((entry) => <button class="deck-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/><div class="deck-info"><b class="deck-count">{entry.count}x</b><span>{entry.name}<small class="deck-code">{entry.code}</small><small class="deck-role">{entry.role}</small></span></div></button>)}</div></section>
-    <section id="mulligan" class="glow-block"><h2>Mulligan</h2><p>You want to set up consistent board development from the first turns. Ms. All Sunday relies on multiplying Baroque Works Characters to make the most of OP18-046 Mr. 0 &amp; Ms. All Sunday in the late game.</p><p>You should therefore prioritize a hand with a Searcher, Characters for your early game, and development options for your mid game.</p><div class="content-list">{mulligan.slice(1).map((item) => <article class="content-item has-cards"><h3>{item.title}</h3><div class="card-row">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="paragraphs">{item.paragraphs.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}</div></article>)}</div></section>
-    <section id="curve" class="glow-block"><h2>Game Plan &amp; Curve</h2><p>Ms. All Sunday has several development options depending on whether you go first or second. Going first lets you play Mr. 0 &amp; Ms. All Sunday on your 9 DON!! turn, while going second lets you play Mr.1 &amp; Miss Doublefinger on your 6 DON!! turn.</p>{[["Going First", curveFirst], ["Going Second", curveSecond]].map(([heading, curve]) => <div class="curve-block"><h3>{heading}</h3>{curve.map((item) => <article class="curve-item"><strong>{item.title}</strong><div class="curve-content">{item.cards.length === 4 ? <div class="four-card-lines"><div class="four-card-line"><button class="mini-card" type="button" data-card-preview data-full={item.cards[0].img} data-name={`${item.cards[0].code} ${item.cards[0].name}`}><img src={getCardThumbnail(item.cards[0].img)} alt={`${item.cards[0].code} ${item.cards[0].name}`} loading="lazy"/></button><span class="connector">{item.connectors?.[0]}</span><button class="mini-card" type="button" data-card-preview data-full={item.cards[1].img} data-name={`${item.cards[1].code} ${item.cards[1].name}`}><img src={getCardThumbnail(item.cards[1].img)} alt={`${item.cards[1].code} ${item.cards[1].name}`} loading="lazy"/></button></div><div class="four-card-line"><span class="connector">{item.connectors?.[1]}</span><button class="mini-card" type="button" data-card-preview data-full={item.cards[2].img} data-name={`${item.cards[2].code} ${item.cards[2].name}`}><img src={getCardThumbnail(item.cards[2].img)} alt={`${item.cards[2].code} ${item.cards[2].name}`} loading="lazy"/></button><span class="connector">{item.connectors?.[2]}</span><button class="mini-card" type="button" data-card-preview data-full={item.cards[3].img} data-name={`${item.cards[3].code} ${item.cards[3].name}`}><img src={getCardThumbnail(item.cards[3].img)} alt={`${item.cards[3].code} ${item.cards[3].name}`} loading="lazy"/></button></div></div> : <div class={`card-set ${item.connectors?.length ? "connected" : ""}`}>{item.cards.map((entry, index) => <>{index > 0 && item.connectors?.[index - 1] && <span class="connector">{item.connectors[index - 1]}</span>}<button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button></>)}</div>}<div class="curve-note">{item.paragraphs.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}</div></div></article>)}</div>)}<p>Going First or Going Second? Both curves have advantages. Going first gives you access to your 9-Cost card sooner, while going second lets you play Mr.1 &amp; Miss Doublefinger at 6 DON!! and gives you an extra turn to complete your board before your late game. At this point, neither option is clearly better.</p></section>
-    <section id="tech-cards" class="glow-block"><h2>Tech Cards</h2><div class="content-list">{techCards.map((item) => <article class="tech-card"><button class="mini-card tech-card-image" type="button" data-card-preview data-full={item.card.img} data-name={`${item.card.code} ${item.card.name}`}><img src={getCardThumbnail(item.card.img)} alt={`${item.card.code} ${item.card.name}`} loading="lazy"/></button><h3>{item.title}</h3><div class="paragraphs">{item.paragraphs.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}</div></article>)}</div></section>
-    <section id="matchups" class="glow-block"><h2>Matchup Analysis</h2><div class="content-list">{matchups.map((item) => <article class="content-item matchup-card"><div class="matchup-heading"><button class="mini-card matchup-leader-card" type="button" data-card-preview data-full={item.leader.img} data-name={`${item.leader.code} ${item.leader.name}`}><img src={getCardThumbnail(item.leader.img)} alt={`${item.leader.code} ${item.leader.name} Leader`} loading="lazy"/></button><div class="matchup-title-stack"><h3>{item.title}</h3>{item.rating && <span class={`matchup-rating-badge rating-${item.ratingTone}`}>{item.rating}</span>}</div></div><p>{item.intro}</p><ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul></article>)}</div></section>
-    <section id="matchup-ratings" class="glow-block matchup-overview"><div class="section-header"><div><h2>Matchups</h2><p>Quick OP18 matchup spread for Ms. All Sunday.</p></div></div><div class="matchup-overview-grid">{matchupSummaryGroups.map((group) => <div class="matchup-overview-group"><div class={`matchup-overview-badge overview-badge-${group.tone}`}><span class="matchup-overview-icon">{group.icon}</span><span>{group.label}</span></div><div class="matchup-overview-list">{group.cards.map((entry) => <button class="matchup-overview-entry" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`} data-code={entry.code}><img src={getCardThumbnail(matchupSummaryIcons[entry.code] ?? entry.img)} alt={`${entry.name} Leader`} loading="lazy"/><span>{entry.name}</span></button>)}</div></div>)}</div></section>
-    <section id="tips" class="glow-block"><h2>Tips</h2><div class="content-list">{tips.map((item) => <article class="tip-card"><div class="tip-card-images">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><p>{item.text}</p></article>)}</div></section>
+    <section id="mulligan" class="glow-block"><h2>Mulligan</h2><p>{mulliganIntro}</p>
+      <h3>Priority Cards</h3><div class="content-list">{mulliganPriority.map((item) => <article class={`content-item has-cards ${item.cards.length > 1 ? "multiple-cards cards-above" : ""}`}><h3>{item.title}</h3><div class="card-row">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="paragraphs">{item.paragraphs.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}{item.bullets?.length > 0 && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}</div></article>)}</div>
+      <h3>Secondary and Situational Cards</h3><div class="content-list">{mulliganSituational.map((item) => <article class={`content-item has-cards ${item.cards.length > 1 ? "multiple-cards" : ""}`}><h3>{item.title}</h3><div class="card-row">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="paragraphs">{item.paragraphs.map((text) => <p>{text}</p>)}</div></article>)}</div>
+      <div class="mulligan-turns">{mulliganTurns.map((item) => <article class="content-item"><h3>{item.title}</h3>{item.paragraphs.map((text) => <p>{text}</p>)}</article>)}</div>
+    </section>
+    <section id="curve" class="glow-block"><h2>Game Plan &amp; Curve</h2><p>Ms. All Sunday has a flexible curve that can switch between developing your board and applying pressure or controlling the opponent.</p><p>Use your early turns to search and draw, then develop several Characters with Mr.1 &amp; Miss Doublefinger before using Mr.0 &amp; Ms. All Sunday to strengthen your offensive and defensive plan.</p>{[["Going First", curveFirst], ["Going Second", curveSecond]].map(([heading, curve]) => <div class="curve-block"><h3>{heading}</h3>{curve.map((item) => <article class="curve-item"><strong>{item.title}</strong><div class="curve-content">{item.cards.length === 4 ? <div class="four-card-lines"><div class="four-card-line"><button class="mini-card" type="button" data-card-preview data-full={item.cards[0].img} data-name={`${item.cards[0].code} ${item.cards[0].name}`}><img src={getCardThumbnail(item.cards[0].img)} alt={`${item.cards[0].code} ${item.cards[0].name}`} loading="lazy"/></button><span class="connector">{item.connectors?.[0]}</span><button class="mini-card" type="button" data-card-preview data-full={item.cards[1].img} data-name={`${item.cards[1].code} ${item.cards[1].name}`}><img src={getCardThumbnail(item.cards[1].img)} alt={`${item.cards[1].code} ${item.cards[1].name}`} loading="lazy"/></button></div><div class="four-card-line"><span class="connector">{item.connectors?.[1]}</span><button class="mini-card" type="button" data-card-preview data-full={item.cards[2].img} data-name={`${item.cards[2].code} ${item.cards[2].name}`}><img src={getCardThumbnail(item.cards[2].img)} alt={`${item.cards[2].code} ${item.cards[2].name}`} loading="lazy"/></button><span class="connector">{item.connectors?.[2]}</span><button class="mini-card" type="button" data-card-preview data-full={item.cards[3].img} data-name={`${item.cards[3].code} ${item.cards[3].name}`}><img src={getCardThumbnail(item.cards[3].img)} alt={`${item.cards[3].code} ${item.cards[3].name}`} loading="lazy"/></button></div></div> : <div class={`card-set ${item.connectors?.length ? "connected" : ""} ${item.cards.length === 3 ? "three-card-line" : ""}`}>{item.cards.map((entry, index) => <>{index > 0 && item.connectors?.[index - 1] && <span class="connector">{item.connectors[index - 1]}</span>}<button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button></>)}</div>}<div class="curve-note">{item.paragraphs?.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}{item.bullets?.length > 0 && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div></div></article>)}</div>)}</section>
+    <section id="tech-cards" class="glow-block"><h2>Tech Cards</h2>{techIntro.map((text) => <p>{text}</p>)}<div class="content-list">{techCards.map((item) => <article class={`tech-card ${item.cards.length > 1 ? "tech-card-multiple" : "tech-card-single"}`}><h3>{item.title}</h3><div class="card-row">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="paragraphs">{item.paragraphs?.map((text) => <p>{text}</p>)}{item.bullets?.length > 0 && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div></article>)}</div></section>
+    <section id="matchups" class="glow-block"><h2>Matchup Analysis</h2><div class="content-list">{matchups.map((item) => <article class={`content-item matchup-card ${item.title === "OP09 Buggy" ? "matchup-buggy" : ""} ${item.leaders?.length > 1 ? "matchup-multiple-leaders" : ""}`}><div class="matchup-heading"><div class="matchup-leader-cards">{getMatchupLeaders(item).map((entry) => <button class="mini-card matchup-leader-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name} Leader`} loading="lazy"/></button>)}</div><div class="matchup-title-stack"><h3>{item.title}</h3>{item.rating && <span class={`matchup-rating-badge rating-${item.ratingTone}`}>{item.rating}</span>}</div></div>{item.intro && <p>{item.intro}</p>}{item.paragraphs?.map((text) => <p>{text}</p>)}{item.bullets?.length > 0 && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}</article>)}</div></section>
+    <section id="matchup-ratings" class="glow-block matchup-overview"><div class="section-header"><div><h2>Matchups</h2><p>Quick OP18 matchup spread for Ms. All Sunday.</p></div></div><div class="matchup-overview-grid">{matchupSummaryGroups.map((group) => <div class="matchup-overview-group"><div class={`matchup-overview-badge overview-badge-${group.tone}`}><span class="matchup-overview-icon">{group.icon}</span><span>{group.label}</span></div><div class="matchup-overview-list">{group.cards.map((entry) => <button class="matchup-overview-entry" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`} data-code={entry.code} aria-label={`${entry.name} Leader`}><img src={getCardThumbnail(matchupSummaryIcons[entry.code] ?? entry.img)} alt={`${entry.name} Leader`} loading="lazy"/></button>)}</div></div>)}</div></section>
+    <section id="tips" class="glow-block"><h2>Tips</h2><div class="content-list">{tips.map((item) => <article class="tip-card"><div class={`tip-card-head ${item.cards.length === 1 ? "single-image" : ""}`}><h3>{item.title}</h3><div class={`tip-card-images ${item.cards.length === 3 ? "three-images" : ""}`}>{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div></div>{item.paragraphs?.map((text) => <p>{text}</p>)}{item.bullets?.length > 0 && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}</article>)}</div></section>
   </div>
   <div class="card-modal" data-modal aria-hidden="true"><div class="card-modal-inner" role="dialog" aria-modal="true" aria-label="Card preview"><button class="modal-close" type="button" data-close>Close</button><img src="" alt="" data-modal-image/></div></div>
 </MainLayout>
@@ -131,6 +405,24 @@ const renderText = (text) => text.split(/(\*\*.*?\*\*)/g);
   @media(min-width:761px){.content-item.cards-above.has-cards{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1.25rem}.content-item.cards-above.has-cards>h3{grid-column:1/-1;grid-row:1}.content-item.cards-above.has-cards>.card-row{grid-column:1;grid-row:2;margin-bottom:0}.content-item.cards-above.has-cards>.paragraphs{grid-column:2;grid-row:2}.tech-card{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1.25rem}.tech-card-image{grid-column:1;grid-row:1/span 2}.tech-card>h3{grid-column:2;grid-row:1}.tech-card>.paragraphs{grid-column:2;grid-row:2}.tech-card>.paragraphs p:last-child{margin-bottom:0}#mulligan .content-item.has-cards{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:1.25rem}#mulligan .content-item.has-cards>h3{grid-column:2;grid-row:1;margin-bottom:.4rem}#mulligan .content-item.has-cards>.card-row{grid-column:1;grid-row:1/span 2;margin:0}#mulligan .content-item.has-cards>.paragraphs{grid-column:2;grid-row:2}#mulligan .mini-card img{width:120px}.tech-card{grid-template-columns:120px minmax(0,1fr)}.tech-card-image img{width:120px}.matchup-card{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center;column-gap:1.25rem}.matchup-heading{display:contents}.matchup-leader-card{grid-column:1;grid-row:1/span 3;align-self:center}.matchup-leader-card img{width:120px}.matchup-heading h3{grid-column:2;grid-row:1;align-self:end}.matchup-card>p{grid-column:2;grid-row:2}.matchup-card>ul{grid-column:2;grid-row:3;margin-bottom:0}.tip-card{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:1.25rem}.tip-card-images{grid-column:1;grid-row:1;flex-wrap:nowrap;margin:0}.tip-card-images .mini-card img{width:120px}.tip-card>p{grid-column:2;grid-row:1;margin-bottom:0}}
   .matchup-title-stack{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}.matchup-rating-badge{display:inline-flex;flex:0 0 auto;align-items:center;gap:.35rem;padding:.35rem .75rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}.matchup-rating-badge::before{font-size:1rem;line-height:1}.rating-favorable{color:#51e79b;background:rgba(15,106,69,.3)}.rating-favorable::before{content:"↑"}.rating-unfavorable{color:#ff7777;background:rgba(118,38,48,.3)}.rating-unfavorable::before{content:"↓"}.rating-slightly-favorable{color:#9aebbd;background:rgba(15,106,69,.2)}.rating-slightly-favorable::before{content:"↗"}
   .matchup-overview{margin-top:1rem}.matchup-overview-grid{display:grid;grid-template-columns:1fr;gap:1rem}.matchup-overview-group{display:grid;gap:.9rem;align-content:start;padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:16px;background:rgba(0,0,0,.2)}.matchup-overview-badge{display:inline-flex;width:fit-content;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:999px;font-weight:700}.matchup-overview-icon{font-size:1.1rem;font-weight:900}.overview-badge-favorable{color:#51e79b;background:rgba(15,106,69,.3)}.overview-badge-unfavorable{color:#ff7777;background:rgba(118,38,48,.3)}.matchup-overview-list{display:flex;flex-wrap:nowrap;gap:.75rem;justify-content:flex-start;width:100%;overflow-x:auto}.matchup-overview-entry{flex:0 0 105px;display:grid;gap:.4rem;justify-items:center;padding:.45rem;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(12,17,30,.72);color:var(--text-100);cursor:pointer;text-align:center}.matchup-overview-entry:hover,.matchup-overview-entry:focus-visible{border-color:#ff6b35;transform:translateY(-2px)}.matchup-overview-entry img{width:100%;max-width:96px;border-radius:10px}.matchup-overview-entry span{font-size:.78rem;line-height:1.2}
+  .rating-even{color:#ffd27a;background:rgba(120,87,20,.28)}.rating-even::before{content:"↔"}.overview-badge-even{color:#ffd27a;background:rgba(120,87,20,.28)}.tech-card{display:block!important}.tech-card .card-row{margin:.5rem 0 1rem}.tip-card{display:block!important}.tip-card h3{margin:0 0 .75rem}.tip-card-images{margin:0 0 .9rem}.tip-card>p{margin-bottom:1rem}.tip-card>p:last-child{margin-bottom:0}.tip-card ul{padding-left:1.25rem}.curve-note ul{padding-left:1.25rem;line-height:1.55}.curve-content .card-set.connected{flex-wrap:wrap}.curve-content .card-set.connected .mini-card img{width:88px}.matchup-leader-cards{display:flex;flex-direction:column;gap:.5rem}
+  @media(min-width:761px){.matchup-card{display:block}.matchup-heading{display:flex;align-items:center;gap:1rem;margin-bottom:.85rem}.matchup-leader-cards{flex-direction:row;align-items:center}.matchup-leader-card img{width:120px}.matchup-title-stack{grid-column:auto;grid-row:auto}.matchup-card>p,.matchup-card>ul{grid-column:auto;grid-row:auto}.matchup-card>p{margin-bottom:.75rem}.curve-content .card-set.three-card-line{flex-wrap:nowrap;gap:.1rem}.curve-content .card-set.three-card-line .mini-card img{width:80px}.curve-content .card-set.three-card-line .connector{font-size:.78rem}}
+  @media(max-width:760px){.overview-badge-even{color:#ffd27a}.matchup-overview-entry span{display:none}.matchup-overview-list{grid-template-columns:repeat(3,minmax(0,1fr))}.matchup-leader-cards{flex-direction:row;flex-wrap:wrap;gap:.4rem}.matchup-leader-card img{width:70px}.matchup-heading{align-items:flex-start}.tech-card .card-row{margin:.4rem 0 .8rem}.tip-card-images{flex-wrap:nowrap;overflow-x:auto}.tip-card-images .mini-card{flex:0 0 auto}.curve-content .card-set.connected{flex-wrap:wrap;gap:.25rem}.curve-content .card-set.connected .mini-card img{width:88px}.curve-content .card-set.three-card-line{flex-wrap:nowrap;gap:.1rem}.curve-content .card-set.three-card-line .mini-card{flex:0 0 auto}.curve-content .card-set.three-card-line .mini-card img{width:72px}.curve-content .card-set.three-card-line .connector{font-size:.78rem}#mulligan .content-item.cards-above.has-cards{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;row-gap:.5rem}#mulligan .content-item.cards-above.has-cards>h3{grid-column:1;grid-row:1;margin:0}#mulligan .content-item.cards-above.has-cards>.card-row{grid-column:1;grid-row:2;flex-wrap:nowrap}#mulligan .content-item.cards-above.has-cards>.card-row img{width:88px}#mulligan .content-item.cards-above.has-cards>.paragraphs{grid-column:1;grid-row:3}}
   @media(max-width:760px){.matchup-overview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:.5rem}.matchup-overview-entry{min-width:0;flex-basis:auto;padding:.3rem}.matchup-overview-entry span{font-size:.68rem}}
   @media(min-width:761px){.matchup-title-stack{grid-column:2;grid-row:1;align-self:end}}
+  .tech-card.tech-card-single{display:grid!important;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1rem}.tech-card-single>h3{grid-column:2;grid-row:1;align-self:center;margin:0 0 .7rem}.tech-card-single>.card-row{grid-column:1;grid-row:1;flex-wrap:nowrap;margin:0}.tech-card-single>.paragraphs{grid-column:1/-1;grid-row:2}.tech-card.tech-card-multiple{display:block!important}.tech-card-multiple .card-row{margin:.5rem 0 1rem}.tip-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin-bottom:.9rem}.tip-card-head h3{margin:0}.tip-card-head .tip-card-images{margin:0}
+  @media(min-width:761px){.tech-card.tech-card-single{grid-template-columns:140px minmax(0,1fr)}.tech-card .card-row .mini-card img{width:140px}}
+  @media(min-width:761px){.matchup-leader-card img{width:150px}}
+  @media(max-width:760px){.matchup-leader-card img{width:96px}}
+  .matchup-multiple-leaders .matchup-heading{display:grid;grid-template-columns:1fr;gap:.75rem}.matchup-multiple-leaders .matchup-title-stack{grid-column:1;grid-row:1}.matchup-multiple-leaders .matchup-leader-cards{grid-column:1;grid-row:2;flex-direction:row;flex-wrap:nowrap;gap:.65rem}.matchup-multiple-leaders .matchup-leader-card{flex:0 0 auto}
+  @media(max-width:760px){.matchup-multiple-leaders .matchup-leader-card img{width:88px}}
+  @media(max-width:760px){.tip-card-images{display:grid;grid-template-columns:repeat(2,88px);gap:.65rem;overflow:visible}.tip-card-images .mini-card{width:88px;flex:none}.tip-card-images.three-images{grid-template-columns:repeat(3,88px)}}
+  @media(min-width:761px){.tip-card-head,.tip-card-head.single-image{display:block}.tip-card-head h3{margin:0 0 .75rem}.tip-card-head .tip-card-images{display:flex;flex-wrap:wrap;gap:.65rem;margin:0 0 .9rem}.tip-card-head .tip-card-images img{width:120px}}
+  @media(max-width:760px){.tip-card-head.single-image{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:.65rem}.tip-card-head.single-image h3{grid-column:2;grid-row:1}.tip-card-head.single-image .tip-card-images{grid-column:1;grid-row:1;grid-template-columns:88px}.tip-card-head.single-image .tip-card-images img{width:88px}}
+  .matchup-card .matchup-heading{display:grid;grid-template-columns:1fr;gap:.75rem;align-items:start}.matchup-card .matchup-title-stack{grid-column:1;grid-row:1}.matchup-card .matchup-leader-cards{grid-column:1;grid-row:2;flex-direction:row;flex-wrap:wrap;gap:.65rem}
+  @media(min-width:761px){.matchup-card.matchup-buggy .matchup-heading{grid-template-columns:150px minmax(0,1fr);align-items:center}.matchup-card.matchup-buggy .matchup-leader-cards{grid-column:1;grid-row:1}.matchup-card.matchup-buggy .matchup-title-stack{grid-column:2;grid-row:1}}
+  @media(min-width:761px){.matchup-card .matchup-heading{grid-template-columns:150px minmax(0,1fr);align-items:center}.matchup-card .matchup-leader-cards{grid-column:1;grid-row:1;flex-direction:row;align-items:center}.matchup-card .matchup-title-stack{grid-column:2;grid-row:1;align-self:center;justify-self:center;align-items:center;text-align:center}}
+  @media(min-width:761px){.matchup-card:not(.matchup-multiple-leaders) .matchup-heading{grid-template-columns:150px minmax(0,1fr);justify-content:start;column-gap:1rem}.matchup-card:not(.matchup-multiple-leaders) .matchup-title-stack{justify-self:start;align-items:flex-start;text-align:left}.matchup-card.matchup-multiple-leaders .matchup-heading{grid-template-columns:1fr;gap:.75rem}.matchup-card.matchup-multiple-leaders .matchup-title-stack{grid-column:1;grid-row:1;justify-self:start;align-self:start;align-items:flex-start;text-align:left}.matchup-card.matchup-multiple-leaders .matchup-leader-cards{grid-column:1;grid-row:2;display:flex;flex-direction:row;flex-wrap:nowrap;gap:.65rem}.matchup-card.matchup-multiple-leaders .matchup-leader-card{flex:0 0 auto}.matchup-card.matchup-multiple-leaders .matchup-leader-card img{width:120px}}
+  @media(max-width:760px){.matchup-card:not(.matchup-multiple-leaders) .matchup-heading{grid-template-columns:88px minmax(0,1fr);align-items:center;gap:.75rem}.matchup-card:not(.matchup-multiple-leaders) .matchup-leader-cards{grid-column:1;grid-row:1;flex-direction:row;flex-wrap:nowrap}.matchup-card:not(.matchup-multiple-leaders) .matchup-title-stack{grid-column:2;grid-row:1;align-self:center;align-items:flex-start;text-align:left}}
+  @media(max-width:760px){.matchup-card.matchup-multiple-leaders .matchup-leader-card img{width:88px}}
 </style>
