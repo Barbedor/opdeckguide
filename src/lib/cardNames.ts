@@ -410,7 +410,7 @@ const baseCardNames: Record<string, string> = {
 	"OP07-057": "Perfume Femur",
 	"OP07-076": "Noro Noro Beam Sword",
 	"OP08-077": "Hakai Ocean Sovereignty",
-	"OP09-097": "Black Vortex",
+	"OP09-097": "Black Spiral",
 	"OP11-041": "Nami",
 	"OP11-054": "Nami",
 	"OP11-106": "Zeus",
