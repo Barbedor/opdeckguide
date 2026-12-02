@@ -9,6 +9,7 @@ const manualCardOverrides = {
 		"eb06-001 monkey.d.luffy": { code: "EB06-001", name: "Monkey.D.Luffy", color: "Red / Black" },
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
+		"eb06-024 buggy": { code: "EB06-024", name: "Buggy", color: "Blue" },
 	},
 	ST37: {
 		"st37-001 monkey.d.luffy": { code: "ST37-001", name: "Monkey.D.Luffy", color: "Red / Blue" },
