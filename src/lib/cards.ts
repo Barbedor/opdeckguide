@@ -10,6 +10,7 @@ const manualCardOverrides = {
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
 		"eb06-024 buggy": { code: "EB06-024", name: "Buggy", color: "Blue" },
+		"eb06-033 kaya and merry": { code: "EB06-033", name: "Kaya and Merry", color: "Purple" },
 	},
 	ST37: {
 		"st37-001 monkey.d.luffy": { code: "ST37-001", name: "Monkey.D.Luffy", color: "Red / Blue" },
@@ -20,6 +21,7 @@ const manualCardOverrides = {
 		"st37-013 nefertari vivi and karoo": { code: "ST37-013", name: "Nefertari Vivi and Karoo", color: "Blue" },
 		"st37-005 nami": { code: "ST37-005", name: "Nami", color: "Red" },
 		"st37-014 you still don't get it": { code: "ST37-014", name: "You Still Don't Get It", color: "Red" },
+		"st37-00x chaka and pell": { code: "ST37-00X", name: "Chaka and Pell", color: "Blue" },
 	},
 	ST38: {
 		"st38-001 mr. 0 (crocodile)": { code: "ST38-001", name: "Mr. 0 (Crocodile)", color: "Blue / Black" },
@@ -30,6 +32,7 @@ const manualCardOverrides = {
 		"st38-01x i've won, soon the poison will start to take effect": { code: "ST38-01X", name: "I've Won, Soon The Poison Will Start To Take Effect", color: "Black" },
 		"st38-003 ms. all sunday": { code: "ST38-003", name: "Ms. All Sunday", color: "Blue" },
 		"st38-011 mr.3 (galdino)": { code: "ST38-011", name: "Mr. 3 (Galdino)", color: "Black" },
+		"st38-00x mr.5 (gem)": { code: "ST38-00X", name: "Mr. 5 (Gem)", color: "Black" },
 	},
 	OP17: {
 		"op17-001 edward newgate": {
