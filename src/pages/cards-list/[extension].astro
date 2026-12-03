@@ -43,31 +43,31 @@ const revealPageConfigs = {
 	EB05: {
 		badgeLabel: "EB05",
 		displayLabel: "EB05 Heroines Edition vol.2",
-		title: "EB05 Heroines Edition Vol.2 Card List",
+		title: "EB05 Heroines Edition Vol. 2 Card List | One Piece Card Game",
 		description:
-			"Browse the officially revealed EB05 Heroines Edition vol.2 cards for the One Piece Card Game, a set centered on the female characters of One Piece. This page updates as Bandai reveals new cards while the URL stays the same.",
+			"Explore EB05 Heroines Edition Vol. 2, the One Piece Card Game expansion celebrating the heroines of One Piece, including Nico Robin and other fan-favorite characters.",
 		intro:
-			"This page tracks the currently revealed EB05 Heroines Edition vol.2 cards officially shown by Bandai for the One Piece Card Game. This set is centered on the female characters of One Piece, and new cards will be added here as they are revealed.",
-		faqIntro: "Quick answers about the current EB05 revealed cards page.",
+			"EB05 Heroines Edition Vol. 2 celebrates the women of One Piece, with cards featuring characters such as Nico Robin and other heroines from across the series.",
+		faqIntro: "About the themes and featured characters in EB05 Heroines Edition Vol. 2.",
 		faqCards:
-			"Not yet. This page currently lists only the revealed EB05 cards and will grow as more cards are officially shown by Bandai.",
-		faqSecondaryTitle: "Are these EB05 cards officially revealed?",
-		faqSecondaryAnswer: "Yes. This page only tracks cards that have been officially shown by Bandai.",
+			"EB05 Heroines Edition Vol. 2 is a One Piece Card Game Extra Booster focused on the series' heroines, bringing together cards featuring its female characters.",
+		faqSecondaryTitle: "Which characters are featured in EB05 Heroines Edition Vol. 2?",
+		faqSecondaryAnswer: "The set celebrates heroines from One Piece, including Nico Robin and other prominent female characters.",
 	},
 	OP18: {
 		badgeLabel: "OP18",
-		displayLabel: "OP18 God’s Dominion",
-		title: "OP18 God's Dominion Card List",
+		displayLabel: "OP18 The Dominance of God",
+		title: "OP18 The Dominance of God Card List | One Piece Card Game",
 		description:
-			"Browse the officially revealed OP18 God’s Dominion cards for the One Piece Card Game. OP18 is notably centered on the Holy Knights (God's Knights) and Water 7, and this page updates as Bandai reveals new cards while the URL stays the same.",
+			"Explore OP18 The Dominance of God, the One Piece Card Game booster featuring Water Seven and the Holy Knights of God, with six new Leaders including Saint Gunko.",
 		intro:
-			"This page tracks the currently revealed OP18 God’s Dominion cards officially shown by Bandai for the One Piece Card Game. OP18 is notably centered on the Holy Knights (God's Knights) and Water 7, and new cards will be added here as they are revealed.",
-		faqIntro: "Quick answers about the current OP18 revealed cards page.",
+			"OP18 The Dominance of God brings Water Seven and the Holy Knights of God into focus, with six Leaders and the debut of Saint Gunko and Saint Shamrock in the One Piece Card Game.",
+		faqIntro: "About the themes and Leaders featured in OP18 The Dominance of God.",
 		faqCards:
-			"Not yet. This page currently lists only the revealed OP18 cards and will grow as more cards are officially shown by Bandai.",
-		faqSecondaryTitle: "What is OP18 centered on?",
+			"OP18 The Dominance of God is a One Piece Card Game booster featuring Water Seven and the Holy Knights of God, including the TCG debuts of Saint Gunko and Saint Shamrock.",
+		faqSecondaryTitle: "What themes and Leaders are featured in OP18?",
 		faqSecondaryAnswer:
-			"OP18 is notably centered on the Holy Knights (God's Knights) and Water 7, based on the cards officially revealed by Bandai so far.",
+			"The set highlights Water Seven and the Holy Knights of God, and introduces six Leaders: Karoo, Monkey.D.Luffy, Ms. All Sunday, Franky, Saint Gunko, and Spandam.",
 	},
 	ST37: {
 		badgeLabel: "ST37",
@@ -76,7 +76,7 @@ const revealPageConfigs = {
 		description:
 		"Browse the ST37 Alabasta Starter Deck cards for the One Piece Card Game, centered on the Mugiwara during the Alabasta arc.",
 		intro:
-			"This page lists the ST37 Alabasta Starter Deck cards for the One Piece Card Game, centered on the Mugiwara (Straw Hat Crew) during the Alabasta arc.",
+			"The ST37 Starter Deck revisits the Alabasta saga through the Straw Hat Crew and their allies. Its cards feature characters connected to the kingdom and Luffy's journey there.",
 		faqIntro: "Quick answers about the ST37 Starter Deck cards page.",
 		faqCards: "This page lists the cards currently available from the ST37 Alabasta Starter Deck.",
 		faqSecondaryTitle: "What is the ST37 Starter Deck centered on?",
@@ -90,7 +90,7 @@ const revealPageConfigs = {
 		description:
 		"Browse the ST38 Alabasta Starter Deck cards for the One Piece Card Game, centered on Baroque Works during the Alabasta arc.",
 		intro:
-			"This page lists the ST38 Alabasta Starter Deck cards for the One Piece Card Game, centered on Baroque Works during the Alabasta arc.",
+			"The ST38 Starter Deck is themed around Baroque Works and its agents in the Alabasta saga. Its cards bring Crocodile's organization and the people caught up in its plans into focus.",
 		faqIntro: "Quick answers about the ST38 Starter Deck cards page.",
 		faqCards: "This page lists the cards currently available from the ST38 Alabasta Starter Deck.",
 		faqSecondaryTitle: "What is the ST38 Starter Deck centered on?",
@@ -98,9 +98,76 @@ const revealPageConfigs = {
 			"ST38 is centered on Baroque Works and its characters during the Alabasta arc.",
 	},
 };
+
+const extensionThemeDescriptions: Record<string, string> = {
+	OP01: "Romance Dawn opens the One Piece Card Game with Luffy's first steps toward the Grand Line, the Straw Hat crew, and familiar faces such as Shanks and Zoro. Its cards bring the series' early adventures and rival pirates to the tabletop.",
+	OP02: "Paramount War focuses on the Marines, Whitebeard Pirates, and the battle that shook Marineford. The set draws on the conflict surrounding Ace and the age of piracy.",
+	OP03: "Pillars of Strength brings major Grand Line factions into the game, including CP9 and the Big Mom Pirates. Its cards highlight powerful crews and the rivalries that shape their stories.",
+	OP04: "Kingdoms of Intrigue draws on the royal conflicts of Alabasta and Dressrosa, with Baroque Works and the Donquixote Family at the heart of the set. Expect characters tied to kingdoms, conspiracies, and rebellion.",
+	OP05: "Awakening of the New Era brings together characters and groups poised to shape the next age of piracy, including the Revolutionary Army and the world of Film Red. Its cards connect major storylines and powerful allies from across One Piece.",
+	OP06: "Wings of the Captain highlights the crews and trusted partners who stand beside their captains, with themes spanning Thriller Bark and Germa 66. The set brings together memorable allies and formidable opponents from across the Grand Line.",
+	OP07: "500 Years in the Future looks toward the Egghead Island storyline and the mysteries of the world's scientific age. Its cards feature Supernovas, the Vegapunks, and other characters connected to the future of One Piece.",
+	OP08: "Two Legends celebrates formidable pirates and crews from different generations, including the Four Emperors and their allies. The set draws on the legacies of Whitebeard, Big Mom, Kaido, and other powerful figures.",
+	OP09: "Emperors in the New World puts the Four Emperors and their crews at the center of the card pool. The set explores the rival powers competing for influence in the final sea.",
+	OP10: "Royal Blood explores the legacies and ambitions of powerful families and factions in the New World, with the Donquixote Family among its key themes. Its cards bring together characters whose influence reaches across kingdoms and pirate crews.",
+	OP11: "A Fist of Divine Speed brings high-stakes clashes and fast-moving fighters from across the One Piece world into the game. Its cards feature powerful crews and characters connected to the series' major battles.",
+	OP12: "Legacy of the Master centers on the bonds between mentors and students, from Zoro and Mihawk to Luffy and Rayleigh. Its cards explore how training, guidance, and inherited skills shape the next generation.",
+	OP13: "Carrying On His Will follows the legacies shared by Luffy, Ace, and Sabo, alongside the wider struggle over the world's future. The set connects inherited dreams, Roger's era, and the forces challenging the World Government.",
+	OP14: "The Azure Sea's Seven spotlights the Seven Warlords of the Sea and the shifting alliances around them. Mihawk, Crocodile, Boa Hancock, Doflamingo, and other influential pirates anchor this set's themes.",
+	OP15: "Adventure on Kami's Island returns to Skypiea, bringing Luffy, Enel, the Shandia, and the island's people into focus. The set also includes the OP15-EB04 cards associated with Egghead Crisis in the Western release.",
+	OP16: "The Time of Battle revisits Marineford and the Paramount War, with the Marines, Admirals, and Whitebeard Pirates at the center. Its cards capture the decisive clashes and alliances of that conflict.",
+	OP17: "The World's Strongest Warriors brings together the world's major powers and characters connected to Elbaf and recent story events. Emperors, renowned fighters, and their crews shape this expansion's theme.",
+	EB01: "Memorial Collection brings memorable characters and themes from across One Piece together in an Extra Booster. Its cards add support for established crews and story arcs while revisiting familiar moments.",
+	EB02: "Anime 25th Collection celebrates the One Piece anime anniversary with characters and moments from across the series. The set revisits fan-favorite adventures through a special collection of game cards.",
+	EB03: "Heroines Edition celebrates the women of One Piece, including Nami, Nico Robin, Boa Hancock, Uta, Perona, Reiju, Tashigi, and Vivi. The Extra Booster brings heroines from different story arcs together, with Nefertari Vivi as its new Leader.",
+	EB04: "Egghead Crisis is built around the events on Egghead Island, where the Straw Hat crew encounters Vegapunk and the forces protecting his research. Its cards draw on the island's technology, Marines, and escalating conflict.",
+	PRB01: "ONE PIECE CARD THE BEST is a premium collection of notable cards from earlier One Piece Card Game releases. It brings popular characters and strategies together with special reprints and alternate artwork.",
+	PRB02: "ONE PIECE CARD THE BEST Vol. 2 revisits cards and strategies from across earlier releases. This Premium Booster brings familiar characters back into focus through selected reprints and special artwork.",
+	ST01: "The Straw Hat Crew Starter Deck brings Luffy and his original crewmates together in a ready-to-play theme. Its cards reflect the crew's early adventures and their shared journey toward the Grand Line.",
+	ST02: "The Worst Generation Starter Deck features the rookie pirates whose ambitions disrupt the established order. Its theme centers on rival captains and crews competing to make their mark in the New World.",
+	ST03: "The Seven Warlords of the Sea Starter Deck gathers notorious pirates once recognized by the World Government. Its cards focus on the influence and rivalries of the Warlords.",
+	ST04: "The Animal Kingdom Pirates Starter Deck is built around Kaido's crew and its fearsome fighters. The theme highlights the Beast Pirates and their power in Wano.",
+	ST05: "The One Piece Film Edition Starter Deck brings characters from the One Piece films into the card game. Its theme celebrates the movie adventures and the allies and rivals Luffy meets along the way.",
+	ST06: "The Absolute Justice Starter Deck is themed around the Navy and its pursuit of order. Its cards feature Marines and the force of the World Government's military ranks.",
+	ST07: "The Big Mom Pirates Starter Deck centers on Charlotte Linlin's crew and the nations of Totto Land. Its cards reflect the family's reach, alliances, and battles for power.",
+	ST08: "The Monkey D. Luffy Starter Deck puts the Straw Hat captain at the center of its card pool. Its theme follows Luffy's leadership and the crew that supports his journey.",
+	ST09: "The Yamato Starter Deck draws on Wano and the struggle against Kaido's rule. Yamato and characters connected to the Land of Wano shape this deck's theme.",
+	ST10: "The Three Captains Ultra Deck brings Luffy, Trafalgar Law, and Eustass Kid together. Its theme follows the rival captains and shifting alliances that define their time in Wano.",
+	ST11: "The Uta Starter Deck celebrates the singer introduced in One Piece Film: Red. Its cards bring Uta and music-themed characters from the film into the game.",
+	ST12: "The Zoro & Sanji Starter Deck pairs two of the Straw Hats' strongest fighters. Its theme highlights their rivalry, combat styles, and loyalty to Luffy's crew.",
+	ST13: "The Three Brothers Ultra Deck centers on Luffy, Ace, and Sabo and the bond they share. Its cards revisit their childhood promise and the paths each brother takes as an adult.",
+	ST14: "The Monkey D. Luffy Starter Deck features the Straw Hat captain and allies from his adventures. Its theme focuses on Luffy's resolve and the crew that follows him.",
+	ST15: "The Edward.Newgate Starter Deck is built around Whitebeard and the pirate family he calls his sons. Its theme highlights the Whitebeard Pirates and their bonds across the New World.",
+	ST16: "The Uta Starter Deck returns to the world of Film Red and its music-centered cast. Uta and the characters tied to her story give this deck its distinctive theme.",
+	ST17: "The Donquixote Doflamingo Starter Deck draws on the Donquixote Pirates and their rule over Dressrosa. Its cards feature the family and allies behind Doflamingo's influence.",
+	ST18: "The Monkey D. Luffy Starter Deck brings the Straw Hat captain and his crew into a focused deck theme. Its cards showcase Luffy's determination and the allies who share his adventures.",
+	ST19: "The Smoker Starter Deck centers on the Marine officer and the pursuit of pirates. Its theme follows the Navy's role in the changing balance of power.",
+	ST20: "The Charlotte Katakuri Starter Deck focuses on one of the Big Mom Pirates' strongest fighters. Its cards draw on Katakuri's crew, family, and place in Totto Land.",
+	ST21: "The Gear 5 Starter Deck celebrates Luffy's awakened power and the freedom it represents. Its theme brings the Straw Hat captain's latest transformation into the card game.",
+	ST22: "The Ace & Newgate Starter Deck brings Portgas D. Ace together with Whitebeard and his pirate family. Its theme explores the loyalty and bonds shared by the Whitebeard Pirates.",
+	ST23: "The Shanks Starter Deck is built around the Red-Haired Pirates and their captain. Its cards highlight the crew's influence and Shanks' connection to Luffy's journey.",
+	ST24: "The Jewelry Bonney Starter Deck features the Supernova and characters tied to her story. Its theme reaches into the Egghead storyline and the secrets surrounding Bonney's past.",
+	ST25: "The Buggy Starter Deck centers on the unpredictable pirate and his crew. Its theme follows Buggy's rise through the pirate world and the allies gathered around him.",
+	ST26: "The Monkey D. Luffy Starter Deck once again puts the Straw Hat captain at the heart of the game plan. Its cards emphasize Luffy's crew and the adventures that bring them together.",
+	ST27: "The Marshall D. Teach Starter Deck is themed around the Blackbeard Pirates and their captain's ambition. Its cards reflect the crew's growing influence in the New World.",
+	ST28: "The Yamato Starter Deck returns to Wano and the struggle against Kaido. Yamato and allies connected to the samurai and the Land of Wano define its theme.",
+	ST29: "The Egghead Starter Deck is set around the futuristic island and its scientific discoveries. Its cards feature the Straw Hats, Vegapunk, and characters connected to the Egghead arc.",
+	ST30: "The Luffy & Ace Starter Deck celebrates the brothers' bond and their shared childhood dream. Its cards bring together characters connected to both brothers' journeys.",
+	ST31: "The Monkey D. Luffy Starter Deck focuses on the Straw Hat captain and the crew that shares his voyage. Its theme draws on Luffy's adventures and the bonds formed along the way.",
+	ST32: "The Roronoa Zoro Starter Deck puts the Straw Hat swordsman in the lead. Its theme highlights Zoro's combat style, ambition, and place among Luffy's crew.",
+	ST33: "The Kuzan Starter Deck features the former Marine admiral and characters connected to his story. Its theme follows shifting allegiances in the New World.",
+	ST34: "The Charlotte Katakuri Starter Deck returns to Totto Land and the Big Mom Pirates. Katakuri and the crew around him anchor this deck's theme.",
+	ST35: "The Sabo Starter Deck centers on the Revolutionary Army chief of staff and his allies. Its red-and-black theme reflects their fight against the World Government.",
+	ST36: "The Eustass Captain Kid Starter Deck features the Kid Pirates and their captain's fierce rivalry with other Supernovas. Its theme draws on the ambitions and battles of Wano's pirate generation.",
+	ST37: "The ST37 Starter Deck revisits the Alabasta saga through the Straw Hat Crew and their allies. Its cards feature characters connected to the kingdom and Luffy's journey there.",
+	ST38: "The ST38 Starter Deck is themed around Baroque Works and its agents in the Alabasta saga. Its cards bring Crocodile's organization and the people caught up in its plans into focus.",
+	P: "Promo cards bring together special releases from One Piece Card Game events, campaigns, and products. They feature characters, artwork, and game pieces distributed outside standard booster sets.",
+};
+
 const revealPageConfig = revealPageConfigs[extension.toUpperCase()] ?? null;
 const extensionLabel = revealPageConfig?.displayLabel ?? (extension === "P" ? "Promo" : extension);
 const heroBadgeLabel = revealPageConfig?.badgeLabel ?? extensionLabel;
+const heroIntro = revealPageConfig?.intro ?? extensionThemeDescriptions[extension.toUpperCase()] ?? `${extensionLabel} brings together characters and stories from One Piece in the One Piece Card Game.`;
 const isReleasedFullList = ["EB05", "OP18"].includes(extension.toUpperCase());
 const isLeakPage = Boolean(revealPageConfig) && !isReleasedFullList;
 const isEb05GridPage = extension.toUpperCase() === "EB05";
@@ -3724,10 +3791,10 @@ const remainingOp18GridCards = op18GridCards.slice(initialBatch);
 
 const title = isLeakPage
 	? revealPageConfig.title
-	: `${extensionLabel} Card List | One Piece Card Game`;
+	: revealPageConfig?.title ?? `${extensionLabel} Card List | One Piece Card Game`;
 const description = isLeakPage
 	? revealPageConfig.description
-	: `Browse the full ${extensionLabel} card list, search exact card numbers, and open full-size One Piece Card Game previews instantly.`;
+	: revealPageConfig?.description ?? `${extensionLabel} cards from the One Piece Card Game, including its Leaders, Characters, Events, and other cards.`;
 ---
 
 <MainLayout title={title} description={description}>
@@ -3735,16 +3802,7 @@ const description = isLeakPage
 		<div class="container">
 			<span class="hero-badge">{heroBadgeLabel}</span>
 			<h1>{isLeakPage ? `${extensionLabel} Revealed Cards List` : `${extensionLabel} Card List`}</h1>
-			{isLeakPage ? (
-				<>
-					<p>{revealPageConfig.intro}</p>
-				</>
-			) : (
-				<p>
-					Every {extensionLabel} card is listed on this page. Open any card for the full-size image, or
-					use search if you want to jump straight to an exact card number.
-				</p>
-			)}
+			<p>{heroIntro}</p>
 		</div>
 	</section>
 
@@ -3930,32 +3988,24 @@ const description = isLeakPage
 		</div>
 	</section>
 
-	<section class="faq-section">
+	{(isLeakPage || isReleasedFullList) && <section class="faq-section">
 		<div class="container">
 			<div class="section-header faq-header">
 				<div>
 					<h2>{extensionLabel} FAQ</h2>
-					<p>{isLeakPage ? revealPageConfig.faqIntro : "Quick answers for the most common card list questions."}</p>
+					<p>{revealPageConfig.faqIntro}</p>
 				</div>
 			</div>
 			<div class="faq-grid">
 				<article class="faq-card">
-					<h3>{isLeakPage ? `Can I browse every ${extensionLabel} card here?` : `Can I browse every ${extensionLabel} card here?`}</h3>
+					<h3>{isLeakPage ? `What is ${extensionLabel} about?` : `What is included in ${extensionLabel}?`}</h3>
 					<p>
-						{isLeakPage
-							? revealPageConfig.faqCards
-							: `Yes. This page lists the full ${extensionLabel} card pool in one place.`}
+						{revealPageConfig.faqCards}
 					</p>
 				</article>
 				<article class="faq-card">
-					<h3>{isLeakPage ? revealPageConfig.faqSecondaryTitle : "Where can I find deck context?"}</h3>
-					<p>
-						{isLeakPage ? (
-							<>{revealPageConfig.faqSecondaryAnswer}</>
-						) : (
-							<>Use <a href="/deck-guides/">Deck Guides</a> to see how cards show up in real lists.</>
-						)}
-					</p>
+					<h3>{revealPageConfig.faqSecondaryTitle}</h3>
+					<p>{revealPageConfig.faqSecondaryAnswer}</p>
 				</article>
 				{isLeakPage && revealPageConfig.faqTertiaryTitle && (
 					<article class="faq-card">
@@ -3965,7 +4015,7 @@ const description = isLeakPage
 				)}
 			</div>
 		</div>
-	</section>
+	</section>}
 
 	<div class="card-modal" data-modal aria-hidden="true">
 		<div class="card-modal-inner" role="dialog" aria-modal="true" aria-label="Card preview">
@@ -4565,6 +4615,12 @@ const description = isLeakPage
 		margin: 0;
 		color: var(--text-300);
 		font-size: 0.96rem;
+	}
+
+	.faq-card a {
+		color: var(--accent) !important;
+		font-weight: 600;
+		text-decoration: none;
 	}
 
 	@media (max-width: 600px) {

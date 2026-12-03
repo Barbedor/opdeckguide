@@ -6,7 +6,7 @@ import { guideSearchIndex } from "../../lib/guides";
 
 const title = "One Piece Card List | One Piece Card Game";
 const description =
-	"Browse One Piece Card Game cards by extension, search exact card numbers, and jump from cards to related deck guides from one global hub.";
+	"Explore One Piece Card Game cards by set, from released booster packs and starter decks to new extensions with cards being revealed.";
 
 const metadataAvailable = hasMetadata();
 const featuredExtensionOrder = new Map([
@@ -50,7 +50,7 @@ const extensionLabel = (value) => {
 	if (value === "P") return "Promo";
 	if (value.toUpperCase() === "EB06") return "EB-06 East Blue";
 	if (value.toUpperCase() === "EB05") return "EB05 Heroines Edition vol.2";
-	if (value.toUpperCase() === "OP18") return "OP18 God’s Dominion";
+	if (value.toUpperCase() === "OP18") return "OP18 The Dominance of God";
 	return value;
 };
 ---
@@ -63,11 +63,7 @@ const extensionLabel = (value) => {
 			<div class="search-results" data-search-results></div>
 			<div class="hero-text" data-hero-text>
 				<p>
-					Browse every set from one hub, open the extension you want to see in full, and use the search
-					bar only when you want to jump straight to an exact card number.
-				</p>
-				<p class="hero-links">
-					Need deck context? Head back to <a class="internal-link" href="/deck-guides/">Deck Guides</a>.
+					Explore One Piece Card Game sets, including released expansions and starter decks, alongside sets whose cards are still being revealed.
 				</p>
 			</div>
 		</div>
@@ -78,7 +74,7 @@ const extensionLabel = (value) => {
 			<div class="section-header">
 				<div>
 					<h2>Extensions</h2>
-					<p>Choose a set to browse all cards in that extension.</p>
+					<p>Booster sets and starter decks from the One Piece Card Game.</p>
 				</div>
 			</div>
 			<div class="extensions-grid">
@@ -114,12 +110,10 @@ const extensionLabel = (value) => {
 		<div class="container">
 			<h2>About the Cards List</h2>
 			<p>
-				This hub organizes every set by extension so you can open the exact card pool you want without
-				guessing where to start. If you already know a card code, the search bar gets you there faster.
+				The One Piece Card Game card pool spans booster expansions, Extra Boosters, starter decks, and promo cards. Each set brings its own Leaders, Characters, Events, and themes from the series.
 			</p>
 			<p>
-				Once you have the card or leader you want, <a class="internal-link" href="/deck-guides/">Deck Guides</a> helps you move
-				from raw card lookup to actual competitive context.
+				Newly announced sets are added as card information becomes available, while released expansions remain part of the full card catalog.
 			</p>
 		</div>
 	</section>
@@ -129,21 +123,21 @@ const extensionLabel = (value) => {
 			<div class="section-header faq-header">
 				<div>
 					<h2>Cards List FAQ</h2>
-					<p>Quick answers for the most common card search questions.</p>
+					<p>About the sets and cards in the One Piece Card Game catalog.</p>
 				</div>
 			</div>
 			<div class="faq-grid">
 				<article class="faq-card">
-					<h3>Can I search every set from one page?</h3>
-					<p>Yes. Use the global search bar to look up cards, leaders, and guides from one place.</p>
+					<h3>What kinds of One Piece Card Game sets are listed?</h3>
+					<p>The catalog includes booster expansions, Extra Boosters, starter decks, and promo cards.</p>
 				</article>
 				<article class="faq-card">
-					<h3>Can I search exact card numbers?</h3>
-					<p>Yes. Type the exact code to jump straight to the matching result.</p>
+					<h3>Are unreleased expansions included?</h3>
+					<p>Sets with ongoing card reveals appear alongside released sets, with their entries updated as new cards are revealed.</p>
 				</article>
 				<article class="faq-card">
-					<h3>Where can I find deck context?</h3>
-					<p>Open <a class="internal-link" href="/deck-guides/">Deck Guides</a> to see how those cards show up in real lists.</p>
+					<h3>What information is shown for each card?</h3>
+					<p>Card entries include their set number, name, rarity, and available game details.</p>
 				</article>
 			</div>
 		</div>

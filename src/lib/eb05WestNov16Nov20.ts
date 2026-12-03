@@ -51,4 +51,4 @@ export const eb05WestNov16Nov20Leaders = Object.fromEntries([
  ["spandam-op18", "OP18-079", "Spandam", "Black / Yellow"],
  ["saint-im-gunko-op18", "OP18-060", "Saint Gunko", "Purple / Black"],
  ["ms-all-sunday-op18", "OP18-041", "Ms. All Sunday", "Blue"],
-].map(([slug, code, name, color]) => [slug, { slug, code, name, color, format: "eb05-op18", imageSrc: code === "OP18-060" ? "/assets/guides/Gunko OP18.png" : code === "OP18-079" ? "/assets/guides/Spandam OP18.png" : "/assets/guides/Ms. All Sunday OP18.png", href: code === "OP18-060" ? "/deck-guides/saint-gunko-op18/" : code === "OP18-041" ? "/deck-guides/ms-all-sunday-op18/" : "/deck-guides/" }]));
+].map(([slug, code, name, color]) => [slug, { slug, code, name, color, format: "eb05-op18", imageSrc: code === "OP18-060" ? "/assets/guides/Gunko OP18.png" : code === "OP18-079" ? "/assets/guides/Spandam OP18.png" : "/assets/guides/Ms. All Sunday OP18.png", href: code === "OP18-060" ? "/deck-guides/saint-gunko-op18/" : code === "OP18-041" ? "/deck-guides/ms-all-sunday-op18/" : "/deck-guides/spandam-op18/" }]));

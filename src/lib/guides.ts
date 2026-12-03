@@ -1,6 +1,20 @@
 export const deckGuides = [
 	{
 		kind: "deck",
+		title: "Spandam OP18 Deck Guide",
+		leader: "Spandam",
+		code: "OP18",
+		formatLabel: "OP18 Format",
+		summary: "Decklist, mulligan priorities, first- and second-player curves, tech cards, matchups, and gameplay tips for Spandam OP18.",
+		month: "December",
+		href: "/deck-guides/spandam-op18/",
+		imageSrc: "/assets/guides/Spandam%20OP18.png",
+		imageAlt: "Spandam OP18 deck guide cover",
+		aliases: ["spandam op18", "op18 spandam", "spandam deck guide"],
+		tags: ["op18", "black yellow", "cp", "deck guide"],
+	},
+	{
+		kind: "deck",
 		title: "Monkey D. Luffy OP18 Deck Guide",
 		leader: "Monkey D. Luffy",
 		code: "OP18",
