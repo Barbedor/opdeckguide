@@ -11,6 +11,7 @@ const manualCardOverrides = {
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
 		"eb06-024 buggy": { code: "EB06-024", name: "Buggy", color: "Blue" },
 		"eb06-033 kaya and merry": { code: "EB06-033", name: "Kaya and Merry", color: "Purple" },
+		"eb06-042 usopp's pirate crew": { code: "EB06-042", name: "Usopp's Pirate Crew", color: "Black" },
 	},
 	ST37: {
 		"st37-001 monkey.d.luffy": { code: "ST37-001", name: "Monkey.D.Luffy", color: "Red / Blue" },
@@ -33,6 +34,7 @@ const manualCardOverrides = {
 		"st38-003 ms. all sunday": { code: "ST38-003", name: "Ms. All Sunday", color: "Blue" },
 		"st38-011 mr.3 (galdino)": { code: "ST38-011", name: "Mr. 3 (Galdino)", color: "Black" },
 		"st38-00x mr.5 (gem)": { code: "ST38-00X", name: "Mr. 5 (Gem)", color: "Black" },
+		"st38-005 miss doublefinger (zala)": { code: "ST38-005", name: "Miss Doublefinger (Zala)", color: "Blue", smallUrl: "/Cards/ST38/ST38-005 Miss Doublefinger (Zala)_small.webp" },
 	},
 	OP17: {
 		"op17-001 edward newgate": {
