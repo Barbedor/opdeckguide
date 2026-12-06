@@ -61,6 +61,7 @@ import { eb05EastNov29DeckTemplates, eb05EastNov29EntrySeeds, eb05EastNov29Leade
 import { eb05EastNov27Nov29MoreDeckTemplates, eb05EastNov27Nov29MoreEntrySeeds, eb05EastNov27Nov29MoreLeaders } from "./eb05EastNov27Nov29More";
 import { eb05EastNov29Nov30MoreDeckTemplates, eb05EastNov29Nov30MoreEntrySeeds } from "./eb05EastNov29Nov30More";
 import { eb05EastDec02Dec03MoreDeckTemplates, eb05EastDec02Dec03MoreEntrySeeds } from "./eb05EastDec02Dec03More";
+import { eb05EastDec05DeckTemplates, eb05EastDec05EntrySeeds, eb05EastDec05Leaders } from "./eb05EastDec05";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
 import { eb05EastNov23Nov24DeckTemplates, eb05EastNov23Nov24EntrySeeds, eb05EastNov23Nov24Leaders } from "./eb05EastNov23Nov24";
@@ -134,6 +135,7 @@ export const archivedTournamentFormats = [
 export const allTournamentFormats = [...tournamentFormats, ...archivedTournamentFormats];
 
 const leaderIndex = {
+ ...eb05EastDec05Leaders,
  ...eb05EastNov21Leaders,
  ...eb05EastNov22Leaders,
  ...eb05EastNov29Leaders,
@@ -892,6 +894,7 @@ const deckTemplates = {
  ...eb05EastNov27Nov29MoreDeckTemplates,
  ...eb05EastNov29Nov30MoreDeckTemplates,
  ...eb05EastDec02Dec03MoreDeckTemplates,
+ ...eb05EastDec05DeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
  ...eb05EastNov23Nov24DeckTemplates,
@@ -15719,6 +15722,7 @@ const entrySeeds = [
  ...eb05EastNov27Nov29MoreEntrySeeds,
  ...eb05EastNov29Nov30MoreEntrySeeds,
  ...eb05EastDec02Dec03MoreEntrySeeds,
+ ...eb05EastDec05EntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
  ...eb05EastNov23Nov24EntrySeeds,
@@ -29899,6 +29903,7 @@ const legacyEventTypeMap = {
 	Regional: "Regional",
 	"3v3": "3vs3",
 	"3V3": "3vs3",
+	TeamBattle: "3vs3",
 	"Store Trial": "Standard Battle",
 	TB: "Treasure Cup",
 	TC: "Treasure Cup",

@@ -1104,6 +1104,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 		affiliateUrl: "https://partner.tcgplayer.com/NGPeOK",
 		price: "$0.53",
 	},
+	"OP02-121": {
+		affiliateUrl: "https://partner.tcgplayer.com/MK7Y3N",
+		price: "$2.08",
+	},
 	"OP02-117": {
 		affiliateUrl: "https://partner.tcgplayer.com/AgNjvK",
 		price: "$0.15",
@@ -2167,6 +2171,10 @@ export const affiliateCards: Record<string, AffiliateCardEntry> = {
 	"EB02-030": {
 		affiliateUrl: "https://partner.tcgplayer.com/en5dgg",
 		price: "$0.97",
+	},
+	"EB02-035": {
+		affiliateUrl: "https://partner.tcgplayer.com/enYxPZ",
+		price: "$28.14",
 	},
 	"EB02-061": {
 		affiliateUrl: "https://partner.tcgplayer.com/2RDr67",
