@@ -256,6 +256,35 @@ const leakCardDetails = {
 			],
 		],
 	},
+	"EB06-003": {
+		rarity: "Super Rare",
+		stats: "Red Character / Cost 7 / Slash / Power 8000",
+		traits: "East Blue / Red-Haired Pirates",
+		effectLines: [
+			[keyword("on-play", "On Play"), ' If your Leader has the {Red-Haired Pirates} type, play up to 1 Character card with the {Red-Haired Pirates} type and 7000 power from your hand.'],
+			[keyword("on-your-opponents-attack", "On Your Opponent\'s Attack"), " You may trash 2 cards from your hand: Your Leader's base power becomes 7000 during this turn."],
+		],
+	},
+	"EB06-009": {
+		rarity: "Super Rare",
+		stats: "Red Character / Cost 2 / Slash / Power 1000",
+		traits: "East Blue / Straw Hat Crew",
+		counter: "+1000",
+		effectLines: [
+			[keyword("once-per-turn", "Once Per Turn"), " If your Character would be removed from the field by your opponent's effect, you may trash 2 cards from your hand instead."],
+			[keyword("on-play", "On Play"), " You may trash 2 Character cards with 2000 power or less from your hand: If your Leader has the {Straw Hat Crew} type, draw 4 cards."],
+		],
+	},
+	"EB06-016": {
+		rarity: "Super Rare",
+		stats: "Green Character / Cost 5 / Slash / Power 6000",
+		traits: "East Blue / Black Cat Pirates",
+		counter: "+1000",
+		effectLines: [
+			[keyword("end-of-your-turn", "End of Your Turn"), " Set up to 1 of your Characters with the {East Blue} type as active."],
+			[keyword("activate-main", "Activate: Main"), " ", keyword("once-per-turn", "Once Per Turn"), " You may give 1 of your opponent's rested DON!! cards to 1 of your opponent's Characters: Set up to 1 of your DON!! cards as active."],
+		],
+	},
 	"EB06-007": {
 		rarity: "Common",
 		stats: "Red Character / Cost 3 / Ranged / Power 4000",
@@ -278,6 +307,15 @@ const leakCardDetails = {
 				keyword("on-play", "On Play"),
 				" Rest up to 1 of your opponent's Characters with a cost of 3 or less.",
 			],
+		],
+	},
+	"EB06-022": {
+		rarity: "Super Rare",
+		stats: "Blue Character / Cost 7 / Slash / Power 8000",
+		traits: "Fish-Man / East Blue / Arlong Pirates",
+		effectLines: [
+			["If your Leader has the {Fish-Man} type, this Character gains ", keyword("rush", "Rush"), "."],
+			[keyword("on-play", "On Play"), " Draw 3 cards and play up to 1 {Fish-Man} type Character card with a cost of 1 from your hand."],
 		],
 	},
 	"EB06-024": {
@@ -317,6 +355,51 @@ const leakCardDetails = {
 				keyword("activate-main", "Activate: Main"),
 				" You may trash this Character: Play up to 1 [Usopp] with 1000 power from your trash.",
 			],
+		],
+	},
+	"EB06-037": {
+		rarity: "Super Rare",
+		stats: "Purple Character / Cost 4 / Special / Power 5000",
+		traits: "East Blue / Navy",
+		counter: "+1000",
+		effectLines: [
+			[keyword("once-per-turn", "Once Per Turn"), " If your Character would be K.O.'d by your opponent's effect, you may DON!! -1 instead."],
+			[keyword("on-play", "On Play"), " You may trash 1 {Navy} type card from your hand: Draw 2 cards and add up to 1 DON!! card from your DON!! deck and set it as active."],
+		],
+	},
+	"EB06-045": {
+		rarity: "Super Rare",
+		stats: "Black Character / Cost 5 / Wisdom / Power 1000",
+		traits: "East Blue / Straw Hat Crew",
+		counter: "+1000",
+		effectLines: [[keyword("on-play", "On Play"), " If your Leader has the {Straw Hat Crew} type, choose one of the following: Play up to 2 Characters with 1000 power, other than [Nami], from your trash; or add up to 3 Characters with a cost of 4 or less from your trash to your hand."]],
+	},
+	"EB06-052": {
+		rarity: "Common",
+		stats: "Yellow Character / Cost 4 / Wisdom / Power 5000",
+		traits: "Mink / Revolutionary Army",
+		counter: "+1000",
+		effectLines: [
+			[keyword("on-ko", "On K.O."), " Add up to 1 card from the top of your deck to the top of your Life cards."],
+			[keyword("trigger", "Trigger"), ' If your Leader has the {Revolutionary Army} type and the total number of your and your opponent\'s Life cards is 5 or less, play this card.'],
+		],
+	},
+	"EB06-055": {
+		rarity: "Super Rare",
+		stats: "Yellow Character / Cost 7 / Slash / Power 8000",
+		traits: "East Blue / The Seven Warlords of the Sea",
+		effectLines: [
+			[keyword("on-play", "On Play"), " You may reveal up to 3 cards with a ", keyword("trigger", "Trigger"), " from your hand: Draw 3 cards."],
+			[keyword("trigger", "Trigger"), ' K.O. up to 1 of your opponent\'s Characters with a cost of 7 or less and the {Slash} attribute, or up to 1 of your opponent\'s Characters with a cost of 5 or less.'],
+		],
+	},
+	"EB06-058": {
+		rarity: "Super Rare",
+		stats: "Yellow Character / Cost 9 / Special / Power 11000",
+		traits: "East Blue / Revolutionary Army",
+		effectLines: [
+			[keyword("rush", "Rush"), " (This card can attack on the turn in which it is played.)"],
+			[keyword("on-play", "On Play"), ' If your Leader is [Monkey.D.Luffy] or has the {Revolutionary Army} type, give up to 3 rested DON!! to your Leader, then trash up to 1 card from the top of your opponent\'s Life cards.'],
 		],
 	},
 	"ST37-007": {
@@ -738,6 +821,54 @@ const leakCardDetails = {
 			[keyword("when-attacking", "When Attacking"), " Draw 2 cards. Then, at the end of your turn, trash cards from your hand until you have 7 cards in your hand."],
 		],
 	},
+	"ST37-002": {
+		rarity: "Common",
+		stats: "Red / Cost 2 / Ranged / Power 1000 / Counter 1000",
+		traits: "Alabasta / Straw Hat Crew",
+		effectLines: [[keyword("on-play", "On Play"), " If your Leader has the {Alabasta} type, K.O. up to 1 of your opponent's Characters with 2000 power or less."]],
+	},
+	"ST37-003": {
+		rarity: "Common",
+		stats: "Red / Cost 2 / Strike / Power 3000 / Counter 2000",
+		traits: "Alabasta / Straw Hat Crew",
+		effectLines: [[keyword("on-play", "On Play"), " If your Leader has the {Alabasta} type, K.O. up to 1 of your opponent's Characters with 4000 base power or less."]],
+	},
+	"ST37-004": {
+		rarity: "Common",
+		stats: "Red / Cost 4 / Strike / Power 6000 / Counter 1000",
+		traits: "Animal / Alabasta / Straw Hat Crew",
+		effectLines: [],
+	},
+	"ST37-008": {
+		rarity: "Common",
+		stats: "Red / Cost 2 / Slash / Power 4000",
+		traits: "Alabasta / Straw Hat Crew",
+		effectLines: [["DON!! x1 This Character gains +1000 power."]],
+	},
+	"ST37-009": {
+		rarity: "Common",
+		stats: "Blue / Cost 1 / Ranged / Power 2000 / Counter 2000",
+		traits: "Alabasta",
+		effectLines: [["If your {Alabasta} type Character would be removed from the field by your opponent's effect, you may place this Character at the bottom of the owner's deck instead."]],
+	},
+	"ST37-010": {
+		rarity: "Common",
+		stats: "Blue / Cost 2 / Slash / Power 3000 / Counter 1000",
+		traits: "Alabasta",
+		effectLines: [[keyword("on-play", "On Play"), " Draw 1 card and trash 1 card from your hand."], [keyword("on-ko", "On K.O."), " Your opponent trashes 1 card from their hand."]],
+	},
+	"ST37-011": {
+		rarity: "Common",
+		stats: "Blue / Cost 6 / Special / Power 8000 / Counter 1000",
+		traits: "Alabasta / Navy",
+		effectLines: [],
+	},
+	"ST37-014-EYELASHES": {
+		rarity: "Common",
+		stats: "Blue / Cost 1 / Strike / Power 1000 / Counter 1000",
+		traits: "Animal / Alabasta",
+		effectLines: [["If you only have {Alabasta} type Characters, this Character gains ", keyword("blocker", "Blocker"), "."]],
+	},
 	"ST38-001": {
 		rarity: "Leader Card",
 		stats: "Blue / Black / Life 4 / Special / Power 5000",
@@ -746,6 +877,45 @@ const leakCardDetails = {
 			[keyword("when-attacking", "When Attacking"), " You may trash 1 card from your hand: Draw 1 card."],
 			[keyword("activate-main", "Activate: Main"), " ", keyword("once-per-turn", "Once Per Turn"), " You may K.O. 1 of your Characters with a type including \"Baroque Works\" and a base cost of 3 or more: Draw 1 card."],
 		],
+	},
+	"ST38-002": {
+		rarity: "Common",
+		stats: "Blue / Cost 5 / Slash / Power 6000 / Counter 2000",
+		traits: "Baroque Works",
+		effectLines: [],
+	},
+	"ST38-006": {
+		rarity: "Common",
+		stats: "Blue / Cost 4 / Strike / Power 5000 / Counter 1000",
+		traits: "Baroque Works",
+		effectLines: [[keyword("on-ko", "On K.O."), ' If your Leader\'s type includes "Baroque Works", draw 2 cards.']],
+	},
+	"ST38-007": {
+		rarity: "Common",
+		stats: "Black / Cost 3 / Slash / Power 2000 / Counter 1000",
+		traits: "Baroque Works",
+		effectLines: [
+			[keyword("blocker", "Blocker"), " (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)"],
+			[keyword("on-ko", "On K.O."), " If you have 4 or less cards in your hand, draw 1 card."],
+		],
+	},
+	"ST38-009": {
+		rarity: "Common",
+		stats: "Black / Cost 5 / Slash / Power 6000",
+		traits: "Baroque Works",
+		effectLines: [["If you have 10 or more cards in your trash, this Character gains ", keyword("rush", "Rush"), "."]],
+	},
+	"ST38-012": {
+		rarity: "Common",
+		stats: "Black / Cost 5 / Strike / Power 6000 / Counter 1000",
+		traits: "Baroque Works",
+		effectLines: [[keyword("activate-main", "Activate: Main"), " ", keyword("once-per-turn", "Once Per Turn"), ' You may place 2 cards with a type including "Baroque Works" from your trash at the bottom of your deck in any order: This Character gains +2000 power until the end of your opponent\'s next End Phase.']],
+	},
+	"ST38-014": {
+		rarity: "Common",
+		stats: "Black / Cost 4 / Strike / Power 6000 / Counter 1000",
+		traits: "Baroque Works",
+		effectLines: [],
 	},
 	"OP18-003": {
 		rarity: "Common",
@@ -3688,6 +3858,8 @@ const leakCards = isLeakPage || isEb05GridPage
 				const isOp18EnglishTR = extension.toUpperCase() === "OP18" && card.edition === "ENGLISH TR";
 				const details = isOp18Sp && card.code === "OP17-040"
 					? leakCardDetails["OP17-040-SP"]
+					: card.code === "ST37-014" && card.name === "Eyelashes"
+						? leakCardDetails["ST37-014-EYELASHES"]
 					: card.code === "EB05-019"
 						? eb05Card019Details
 						: extension.toUpperCase() === "ST38" &&

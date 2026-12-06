@@ -7,13 +7,30 @@ const variantPriority = ["base", "ALT BAKI", "ALT", "SUPER ALT", "MANGA", "PIRAT
 const manualCardOverrides = {
 	EB06: {
 		"eb06-001 monkey.d.luffy": { code: "EB06-001", name: "Monkey.D.Luffy", color: "Red / Black" },
+		"eb06-003 shanks": { code: "EB06-003", name: "Shanks", color: "Red" },
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
+		"eb06-009 roronoa zoro": { code: "EB06-009", name: "Roronoa Zoro", color: "Red" },
+		"eb06-016 kuro": { code: "EB06-016", name: "Kuro", color: "Green" },
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
+		"eb06-022 arlong": { code: "EB06-022", name: "Arlong", color: "Blue" },
 		"eb06-024 buggy": { code: "EB06-024", name: "Buggy", color: "Blue" },
 		"eb06-033 kaya and merry": { code: "EB06-033", name: "Kaya and Merry", color: "Purple" },
+		"eb06-037 smoker": { code: "EB06-037", name: "Smoker", color: "Purple" },
 		"eb06-042 usopp's pirate crew": { code: "EB06-042", name: "Usopp's Pirate Crew", color: "Black" },
+		"eb06-045 nami": { code: "EB06-045", name: "Nami", color: "Black" },
+		"eb06-052 ushiano": { code: "EB06-052", name: "Ushiano", color: "Yellow" },
+		"eb06-055 dracule mihawk": { code: "EB06-055", name: "Dracule Mihawk", color: "Yellow" },
+		"eb06-058 monkey.d.dragon": { code: "EB06-058", name: "Monkey D. Dragon", color: "Yellow" },
 	},
 	ST37: {
+		"usopp st37-002": { code: "ST37-002", name: "Usopp", color: "Red" },
+		"st37-003": { code: "ST37-003", name: "Sanji", color: "Red" },
+		"st37-004 tony tony.chopper": { code: "ST37-004", name: "Tony Tony.Chopper", color: "Red" },
+		"st37-008 roronoa zoro": { code: "ST37-008", name: "Roronoa Zoro", color: "Red" },
+		"st37-009 igaram": { code: "ST37-009", name: "Igaram", color: "Blue" },
+		"st37-010 koza": { code: "ST37-010", name: "Koza", color: "Blue" },
+		"st37-011 smoker": { code: "ST37-011", name: "Smoker", color: "Blue" },
+		"st37-014 eyelashes": { code: "ST37-014", name: "Eyelashes", color: "Blue" },
 		"st37-001 monkey.d.luffy": { code: "ST37-001", name: "Monkey.D.Luffy", color: "Red / Blue" },
 		"st37-006 portgas.d.ace": { code: "ST37-006", name: "Portgas.D.Ace", color: "Red", fullUrl: "/Cards/ST37/card-images/ST37-006 Portgas.D.Ace.jpg", smallUrl: "/Cards/ST37/card-images/ST37-006 Portgas.D.Ace_small.webp" },
 		"st37-007 monkey.d.luffy": { code: "ST37-007", name: "Monkey.D.Luffy", color: "Red" },
@@ -26,9 +43,15 @@ const manualCardOverrides = {
 	},
 	ST38: {
 		"st38-001 mr. 0 (crocodile)": { code: "ST38-001", name: "Mr. 0 (Crocodile)", color: "Blue / Black" },
+		"st38-002 ms. wednesday": { code: "ST38-002", name: "Ms. Wednesday", color: "Blue" },
 		"st38-004 miss goldenweek (marianne)": { code: "ST38-004", name: "Miss Goldenweek (Marianne)", color: "Blue" },
+		"st38-006 miss.valentine (mikita)": { code: "ST38-006", name: "Miss.Valentine (Mikita)", color: "Black" },
+		"st38-007 miss.merrychristmas(drophy)": { code: "ST38-007", name: "Miss.MerryChristmas(Drophy)", color: "Black" },
 		"st38-008 mr 0 (crocodile)": { code: "ST38-008", name: "Mr. 0 (Crocodile)", color: "Black" },
+		"st38-009 mr.1 (daz.bonez)": { code: "ST38-009", name: "Mr.1 (Daz.Bonez)", color: "Black" },
 		"st38-015 don't be so full of yourself fishbait": { code: "ST38-015", name: "Don't Be so Full of Yourself Fishbait", color: "Blue" },
+		"st38-012 mr.4(babe)": { code: "ST38-012", name: "Mr.4(Babe)", color: "Black" },
+		"st38-014 mr.9": { code: "ST38-014", name: "Mr.9", color: "Black" },
 		"st38-01x do you realize who i am": { code: "ST38-01X", name: "Do You Realize Who I Am?", color: "Black" },
 		"st38-01x i've won, soon the poison will start to take effect": { code: "ST38-01X", name: "I've Won, Soon The Poison Will Start To Take Effect", color: "Black" },
 		"st38-003 ms. all sunday": { code: "ST38-003", name: "Ms. All Sunday", color: "Blue" },
@@ -1904,6 +1927,95 @@ const stripOp18VariantPrefix = (base) => {
 	return base.trim();
 };
 
+const getCardsForSt37 = (files, smallByBase, metadataIndex) => {
+	const overrides = manualCardOverrides.ST37 ?? {};
+	const groups = new Map();
+
+	for (const file of files) {
+		if (!/\.(png|jpg|jpeg|webp|jfif)$/i.test(file) || /_small\.(png|jpg|jpeg|webp|jfif)$/i.test(file)) continue;
+		const base = file.replace(/\.(png|jpg|jpeg|webp|jfif)$/i, "");
+		const canonicalBase = stripOp18VariantPrefix(base);
+		const variant = getOp18VariantLabel(base);
+		const override = overrides[normalizeOverrideKey(base)] ?? overrides[normalizeOverrideKey(canonicalBase)] ?? {};
+		const code = override.code ?? extractCodeFromBase(canonicalBase);
+		if (!code) continue;
+		const meta = metadataIndex.get(code) ?? {};
+		const name = override.name ?? meta.name ?? fallbackNameFromBase(canonicalBase, code) ?? code;
+		const color = override.color ?? meta.color ?? "Other";
+		const fullUrl = override.fullUrl ?? `/Cards/ST37/${file}`;
+		const smallUrl = override.smallUrl ?? smallByBase.get(base) ?? fullUrl;
+		const groupKey = code === "ST37-014" && name !== "You Still Don't Get It" ? `${code}:${name}` : code;
+		const group = groups.get(groupKey) ?? [];
+		group.push({ code, name, color, fullUrl, smallUrl, variant });
+		groups.set(groupKey, group);
+	}
+
+	return [...groups.values()]
+		.map((entries) => {
+			const sortedEntries = sortByVariantPriority(entries);
+			const primary = sortedEntries[0];
+			const variants = sortedEntries.slice(1).map((entry) => ({
+				label: entry.variant,
+				fullUrl: entry.fullUrl,
+				smallUrl: entry.smallUrl,
+			})).filter((entry) => Boolean(entry.label));
+			return {
+				code: primary.code,
+				name: primary.name,
+				color: primary.color,
+				smallUrl: primary.smallUrl,
+				fullUrl: primary.fullUrl,
+				edition: primary.variant ?? null,
+				variants,
+			};
+		})
+		.sort((a, b) => a.code.localeCompare(b.code, "en"));
+};
+
+const getCardsForSt38 = (files, smallByBase, metadataIndex) => {
+	const overrides = manualCardOverrides.ST38 ?? {};
+	const groups = new Map();
+
+	for (const file of files) {
+		if (!/\.(png|jpg|jpeg|webp|jfif)$/i.test(file) || /_small\.(png|jpg|jpeg|webp|jfif)$/i.test(file)) continue;
+		const base = file.replace(/\.(png|jpg|jpeg|webp|jfif)$/i, "");
+		const canonicalBase = stripOp18VariantPrefix(base);
+		const variant = getOp18VariantLabel(base);
+		const override = overrides[normalizeOverrideKey(base)] ?? overrides[normalizeOverrideKey(canonicalBase)] ?? {};
+		const code = override.code ?? extractCodeFromBase(canonicalBase);
+		if (!code) continue;
+		const meta = metadataIndex.get(code) ?? {};
+		const name = override.name ?? meta.name ?? fallbackNameFromBase(canonicalBase, code) ?? code;
+		const color = override.color ?? meta.color ?? "Other";
+		const fullUrl = override.fullUrl ?? `/Cards/ST38/${file}`;
+		const smallUrl = override.smallUrl ?? smallByBase.get(base) ?? fullUrl;
+		const group = groups.get(code) ?? [];
+		group.push({ code, name, color, fullUrl, smallUrl, variant });
+		groups.set(code, group);
+	}
+
+	return [...groups.values()]
+		.map((entries) => {
+			const sortedEntries = sortByVariantPriority(entries);
+			const primary = sortedEntries[0];
+			const variants = sortedEntries.slice(1).map((entry) => ({
+				label: entry.variant,
+				fullUrl: entry.fullUrl,
+				smallUrl: entry.smallUrl,
+			})).filter((entry) => Boolean(entry.label));
+			return {
+				code: primary.code,
+				name: primary.name,
+				color: primary.color,
+				smallUrl: primary.smallUrl,
+				fullUrl: primary.fullUrl,
+				edition: primary.variant ?? null,
+				variants,
+			};
+		})
+		.sort((a, b) => a.code.localeCompare(b.code, "en"));
+};
+
 const getCardsForOp18 = (files, smallByBase, metadataIndex) => {
 	const overrides = manualCardOverrides.OP18 ?? {};
 	const groups = new Map();
@@ -2112,6 +2224,12 @@ export const getCardsForExtension = (extension) => {
 	}
 	if (extension.toUpperCase() === "OP18") {
 		return getCardsForOp18(files, smallByBase, metadataIndex);
+	}
+	if (extension.toUpperCase() === "ST37") {
+		return getCardsForSt37(files, smallByBase, metadataIndex);
+	}
+	if (extension.toUpperCase() === "ST38") {
+		return getCardsForSt38(files, smallByBase, metadataIndex);
 	}
 	if (extension.toUpperCase() === "EB05") {
 		return getCardsForEb05(files, smallByBase, metadataIndex);
