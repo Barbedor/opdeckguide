@@ -22,6 +22,7 @@ const eventTypeMeta = {
 	"3vs3": { short: "3V3", color: "#2f9e5b", soft: "rgba(47, 158, 91, 0.18)" },
 	"Standard Battle": { short: "SB", color: "#c9ced8", soft: "rgba(201, 206, 216, 0.18)" },
 	"Extra Grand Battle": { short: "EGB", color: "#a47aff", soft: "rgba(164, 122, 255, 0.22)" },
+	BCF: { short: "BCF", color: "#4fbaff", soft: "rgba(79, 186, 255, 0.18)" },
 	StoreCS: { short: "SCS", color: "#e0c66f", soft: "rgba(201, 206, 216, 0.20)", storeCs: true },
 	"Shop Event": { short: "SE", color: "#6f7788", soft: "rgba(111, 119, 136, 0.18)" },
 	"Heroine Battle": { short: "HB", color: "#f178bd", soft: "rgba(241, 120, 189, 0.2)" },
@@ -36,12 +37,20 @@ const eventTypeMeta = {
 };
 
 const flameEventTypes = ["Flame-Flame Phase1", "Flame-Flame FC", "Flame-Flame+LCQ", "FlameFlame"];
+const heroineEventTypes = ["Heroine Battle", "Heroines Battle"];
 const eventOptions = [
 	...Object.keys(eventTypeMeta)
-		.filter((eventType) => !flameEventTypes.includes(eventType) && entries.some((entry) => entry.eventType === eventType))
+		.filter(
+			(eventType) =>
+				!flameEventTypes.includes(eventType) &&
+				eventType !== "Heroine Battle" &&
+				(eventType === "Heroines Battle"
+					? entries.some((entry) => heroineEventTypes.includes(entry.eventType))
+					: entries.some((entry) => entry.eventType === eventType)),
+		)
 		.map((eventType) => ({
-			name: eventType,
-			eventTypes: [eventType],
+			name: eventType === "BCF" ? "Bandai Card Games Fest" : eventType,
+			eventTypes: eventType === "Heroines Battle" ? heroineEventTypes : [eventType],
 			...(eventTypeMeta[eventType] ?? {
 				short: eventType.slice(0, 2).toUpperCase(),
 				color: "#9aa4c7",

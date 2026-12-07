@@ -32,6 +32,7 @@ const baseCardNames: Record<string, string> = {
 	"EB03-021": "Alvida",
 	"EB03-052": "Shirahoshi",
 	"EB01-048": "Laboon",
+	"EB01-020": "Shambles",
 	"EB01-001": "Kouzuki Oden",
 	"EB02-006": "Yamato",
 	"EB04-011": "Scaled Neptunian",
