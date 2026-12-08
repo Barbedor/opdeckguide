@@ -1,0 +1,400 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCardThumbnail } from "../../lib/assets";
+
+const title = "Franky OP18 Deck Guide";
+const description = "Franky OP18 deck guide with decklist, mulligan priorities, game plan and curve, tech cards, matchups, and gameplay tips.";
+const guideIcon = "/assets/guides/Franky op18.png";
+const card = (code, name, file, count = null, role = "Character") => ({ code, name, img: `/Cards/${file}`, count, role });
+
+const leader = card("OP18-021", "Franky", "OP18/OP18-021 Franky.jpg", 1, "Leader");
+const nami = card("EB02-017", "Nami", "EB02/EB02-017.jpg", 4);
+const law = card("OP09-069", "Trafalgar Law", "OP09/OP09-069.jpg", 4);
+const iceburg = card("OP18-061", "Iceburg", "OP18/OP18-061 Iceburg.jpg", 4);
+const sanjiPudding = card("EB02-035", "Sanji & Pudding", "EB02/EB02-035.jpg", 4);
+const zoroSogeking = card("OP18-027", "Zoro & Sogeking", "OP18/OP18-027 Zoro and Sogeking.jpg", 4);
+const frankyFamily = card("OP18-072", "The Franky Family", "OP18/OP18-072 Franky Family.jpg", 4);
+const franky = card("OP18-034", "Franky", "OP18/OP18-034 Franky.jpg", 4);
+const luffy = card("OP18-118", "Monkey.D.Luffy", "OP18/OP18-118 Monkey D Luffy.jpg", 2);
+const gumGumGiant = card("OP09-078", "Gum-Gum Giant", "OP09/OP09-078.jpg", 4, "Event");
+const gammaKnife = card("OP05-077", "Gamma Knife", "OP05/OP05-077.png", 2, "Event");
+const sunny = card("OP18-075", "Thousand Sunny", "OP18/OP18-075 Thousand Sunny.jpg", 4, "Stage");
+const shark = card("OP18-076", "Shark Submerge 3", "OP18/OP18-076 Shark Submerge 3.jpg", 4, "Stage");
+const hobbyHorse = card("OP18-077", "White Hobby Horse 1", "OP18/OP18-077 White Hobby Horse.jpg", 3, "Stage");
+const miniMerry = card("OP18-078", "Mini-Merry", "OP18/OP18-078 Mini-Merry.jpg", 3, "Stage");
+const tom = card("OP18-070", "Tom", "OP18/OP18-070 Tom.jpg", null);
+const pudding = card("OP08-067", "Charlotte Pudding", "OP08/OP08-067.png", null);
+const shootDown = card("OP18-038", "Shoot Down That Flag", "OP18/OP18-038 Shoot Down That Flag.jpg", null, "Event");
+const zoroJuurou = card("ST18-004", "Zoro-Juurou", "ST18/ST18-004.png", null);
+const robin = card("OP18-031", "Nico Robin", "OP18/OP18-031 Nico Robin.jpg", null);
+const zambai = card("OP18-066", "Zambai", "OP18/OP18-066 Zambai.jpg", null);
+const brook = card("OP15-032", "Brook", "OP15/OP15-032.jpg", null);
+const mamaragan = card("OP15-078", "Mamaragan", "OP15/OP15-078.jpg", null, "Event");
+const luffyAlt = card("EB02-061", "Monkey.D.Luffy", "EB02/EB02-061.jpg", null);
+const luffyPrb = card("PRB02-005", "Monkey.D.Luffy", "PRB02/PRB02-005.jpg", null);
+const spandam = card("OP18-079", "Spandam", "OP18/OP18-079 Spandam.jpg", null, "Leader");
+const buggy = card("OP09-042", "Buggy", "OP09/OP09-042.jpg", null, "Leader");
+const redLaw = card("OP14-001", "Red Trafalgar Law", "OP14/OP14-001.jpg", null, "Leader");
+const gunko = card("OP18-060", "Saint Gunko", "OP18/OP18-060 Saint Gunko.jpg", null, "Leader");
+const rocks = card("OP17-039", "Rocks D. Xebec", "OP17/New OP17/OP17-039.jpg", null, "Leader");
+const redGreenLuffy = card("OP13-001", "Monkey D. Luffy", "OP13/OP13-001.jpg", null, "Leader");
+const robinLeader = card("EB05-010", "Nico Robin", "EB05/EB05-010 Nico Robin .jpg", null, "Leader");
+const sabo = card("OP13-004", "Sabo", "OP13/OP13-004.jpg", null, "Leader");
+const blackTeach = card("OP09-081", "Black Teach", "OP09/OP09-081.jpg", null, "Leader");
+const enel = card("OP15-058", "Enel", "OP15/OP15-058.jpg", null, "Leader");
+const luffySt10 = card("ST10-001", "Monkey D. Luffy", "ST10/ST10-001.png", null, "Leader");
+const decklist = [leader, nami, law, iceburg, sanjiPudding, zoroSogeking, frankyFamily, franky, luffy, gumGumGiant, gammaKnife, sunny, shark, hobbyHorse, miniMerry];
+const simDeckCode = decklist.flatMap((entry) => { const lines = []; let remaining = entry.count; while (remaining > 4) { lines.push(`4x${entry.code}`); remaining -= 4; } if (remaining > 0) lines.push(`${remaining}x${entry.code}`); return lines; }).join("\n");
+
+const mulliganIntro = [
+  "With Franky, prioritize an opening hand with multiple Searchers so you can find the Combo Pieces needed for your midgame Board Control.",
+  "With 12 Searchers and your Leader effect, which gives every Stage in your hand 3000 Counter, you can quickly build a hand that supports both offense and defense."
+];
+const mulligan = [
+  { title: "OP18-061 Iceburg", cards: [iceburg], paragraphs: [
+    "Your best Searcher for Card Advantage. For 2 DON!!, Iceburg lets you search the top five cards of your deck for up to two Stages or Water Seven cards.",
+    "You can find, among other cards:",
+    "OP18-034 Franky.", "OP18-027 Zoro & Sogeking.", "OP18-072 The Franky Family.", "Your different Stages.",
+    "Finding two Stages also adds the equivalent of 6000 Counter to your hand.",
+    "Iceburg is therefore an excellent option for preparing your midgame while strengthening your defensive resources."
+  ]},
+  { title: "EB02-017 Nami and OP09-069 Trafalgar Law", cards: [nami, law], titleAboveCards: true, paragraphs: [
+    "Your two 1-DON!! Searchers let you find your Combo Pieces in the early game.",
+    "Nami lets you search the top five cards of your deck for a Straw Hat Crew card other than Nami.",
+    "Trafalgar Law lets you search the top four cards of your deck for a Straw Hat Crew or Heart Pirates card with a Cost of 2 or more. One advantage is that it can find OP05-077 Gamma Knife.",
+    "These two Searchers can also find a Stage worth 3000 Counter for only 1 DON!! invested."
+  ]},
+  { title: "OP18-034 Franky", cards: [franky], paragraphs: [
+    "The centerpiece of your midgame Board Control.",
+    "For 6 DON!!, Franky lets you develop a 7000-Power Character while playing a The Franky Family or Straw Hat Crew card with a Cost of 5 or less from your hand for free.",
+    "If you then have a Stage with a Cost of 5 or more, you can also Rest an opposing Character with a Cost of 6 or less.",
+    "Your main goal is to combine Franky with Zoro & Sogeking or The Franky Family to develop your board while controlling your opponent's."
+  ]},
+  { title: "OP18-027 Zoro & Sogeking", cards: [zoroSogeking], paragraphs: [
+    "One of your main midgame Combo Pieces.",
+    "Its On Play effect sets up to two DON!! Active, which you can use to play your Searchers or OP05-077 Gamma Knife.",
+    "It can also Stun an opposing Character with a Cost of 6 or less, preventing it from becoming Rested until the end of your opponent's next turn.",
+    "This can stop an opposing Character from attacking or using its Blocker effect."
+  ]},
+  { title: "OP18-072 The Franky Family", cards: [frankyFamily], paragraphs: [
+    "An alternative to Zoro & Sogeking for your combos with Franky.",
+    "This 6000-Power Blocker lets you give an opposing Character −3000 Power during the turn it is played by K.O.'ing one of your Stages with a Cost of 5 or less.",
+    "Its synergy with Franky lets you Rest an opposing Character, then reduce its Power to make it easier to remove with your attacks."
+  ]},
+  { title: "Which Stages Should You Keep?", cards: [shark, miniMerry, sunny], titleAboveCards: true, paragraphs: [
+    "OP18-076 Shark Submerge 3 is your default defensive option when you are not searching for a Stage specific to the matchup. When your opponent attacks, its effect gives your Leader +1000 Power, if it has 5000 Power or less, and up to two of your Characters +1000 Power until the end of the turn. It is also a Stage you can later sacrifice with The Franky Family to prepare your Board Control combos. Depending on the situation, you can keep it in your hand for its 3000 Counter.",
+    "OP18-078 Mini-Merry is especially useful against Leaders with 6000 base Power. Its effect lets you attach one rested DON!! to each of up to four selected Leaders or Characters. You can attack a 6000-Power Leader with Franky without attaching an additional Active DON!!, while strengthening your other attacks.",
+    "OP18-075 Thousand Sunny is an important part of your late-game plan, especially because of its synergy with EB02-035 Sanji & Pudding. Using its DON!! −2 effect, Thousand Sunny lets you Restand a Straw Hat Crew Character with 7000 Power or less. You do not need to prioritize it in your opening hand. Your Searchers can find it as the game progresses and you begin preparing your Restand Combos."
+  ]}
+];
+const mulliganGuidelines = [
+  "Prioritize a hand with multiple Searchers among Iceburg, Nami, and Trafalgar Law.",
+  "OP18-034 Franky to prepare your midgame.",
+  "OP18-027 Zoro & Sogeking or OP18-072 The Franky Family to pair with Franky.",
+  "A Stage suited to the matchup, with Shark Submerge 3 as the default option.",
+  "You do not need all of these cards in your opening hand. Multiple Searchers let you gradually find the Combo Pieces your game plan needs.",
+  "Avoid hands made up mostly of high-cost Characters, with no Searcher or way to prepare your midgame combos.",
+  "Your priority is a consistent early game and preparing your Board Control. You can then search for Thousand Sunny and set up your Restand Combos for the late game."
+];
+
+const curveFirst = [
+  { title: "1 DON!! — Find Your Pieces", cards: [nami, law], connectors: ["OR"], paragraphs: ["Play EB02-017 Nami or OP09-069 Trafalgar Law.", "Search for the Combo Pieces you need for your midgame or a Stage to strengthen your defense."]},
+  { title: "3 DON!! — Keep Searching", cards: [iceburg, nami, law], paragraphs: ["Continue searching with OP18-061 Iceburg, EB02-017 Nami, and OP09-069 Trafalgar Law.", "Use your Leader effect to play OP18-076 Shark Submerge 3 if the situation calls for it.", "Your goal is to prepare for your next turns while building a sufficiently defensive hand with the 3000 Counter from your Stages."]},
+  { title: "5 DON!! — Choose Your Midgame Play", cards: [zoroSogeking, sanjiPudding], connectors: ["OR"], paragraphs: ["You have two main options:", "OP18-027 Zoro & Sogeking: Start controlling the opposing board by preventing a Character with a Cost of 6 or less from becoming Rested until the end of your opponent's next turn. Use the two DON!! set Active to play your Searchers.", "EB02-035 Sanji & Pudding: Develop a 7000-Power Character this turn and set up your future Restand Combos with Thousand Sunny. You can also draw a card with its On Play effect if you have the same number of DON!! or fewer on your field than your opponent."]},
+  { title: "7 DON!! — Franky Combos", cards: [franky], paragraphs: ["This is the turn when you can start making your first combos with OP18-034 Franky."]},
+  { title: "Option 1 — Franky + Zoro & Sogeking", cards: [franky, zoroSogeking, gammaKnife, hobbyHorse], paragraphs: [
+    "1. Play OP18-034 Franky for 6 DON!!.", "2. Use its On Play effect to play OP18-027 Zoro & Sogeking from your hand for free.", "3. With a Stage with a Cost of 5 already on your board, use Franky to Rest an opposing Character with a Cost of 6 or less.", "4. Resolve Zoro & Sogeking's On Play effect to set up to two DON!! Active and prevent another opposing Character with a Cost of 6 or less from becoming Rested until the end of your opponent's next turn.", "5. Play OP05-077 Gamma Knife to give −5000 Power to the Character you want to remove.", "6. Use your Leader effect to play OP18-077 White Hobby Horse 1.", "7. Activate White Hobby Horse 1 to give Franky Rush: Character, then immediately attack the opposing Character whose Power you reduced.",
+    "This combination lets you develop two Characters, temporarily neutralize one opposing threat, and try to remove another during the same turn.", "The two DON!! set Active by Zoro & Sogeking can also be used to play your Searchers if you do not need Gamma Knife."
+  ]},
+  { title: "Option 2 — Franky + The Franky Family", cards: [franky, frankyFamily, hobbyHorse], paragraphs: [
+    "1. Play OP18-034 Franky for 6 DON!!.", "2. Use its On Play effect to play OP18-072 The Franky Family from your hand for free.", "3. With a Stage with a Cost of 5 already on your board, use Franky to Rest an opposing Character with a Cost of 6 or less.", "4. Activate The Franky Family's effect to K.O. your Stage, ideally Shark Submerge 3, and give the opposing Character −3000 Power.", "5. Use your Leader effect to play OP18-077 White Hobby Horse 1.", "6. Activate White Hobby Horse 1 to give Franky Rush: Character, then immediately attack the opposing Character.",
+    "This second combination lets you control the opposing board while developing a 7000-Power Character and a 6000-Power Blocker."
+  ]},
+  { title: "9 DON!! — Adapt to the Board and Matchup", cards: [franky, sanjiPudding, luffy, sunny], paragraphs: [
+    "Adapt your game plan to the board and the matchup.", "Repeat the previous turn's combos if you need to keep controlling the opposing board.", "Play OP18-034 Franky with EB02-035 Sanji & Pudding to develop two 7000-Power Characters for only 6 DON!! and prepare your Restand Combos.", "Play OP18-118 Monkey.D.Luffy if you need to neutralize an important opposing Character, regardless of its Cost.",
+    "Monkey.D.Luffy also lets you set up to three DON!! Active and Restand a Water Seven card at the end of your turn. You can use this effect on Monkey.D.Luffy itself, Franky, or Zoro & Sogeking to protect them from opposing attacks. If you use it on your Leader, Franky will have 7000 Power during your opponent's turn thanks to Zoro & Sogeking's opponent's turn effect.",
+    "At this point in the game, you also want to have OP18-075 Thousand Sunny available so you can start making additional attacks."
+  ]},
+  { title: "10 DON!! — Late Game", cards: [franky, sanjiPudding, luffy, sunny], paragraphs: [
+    "Keep developing or controlling the board as the situation calls for, while preparing your Restand Combos.",
+    "If you have two Sanji & Pudding on the board and their effects are still available, you can fully offset the DON!! −2 from activating Thousand Sunny by setting two DON!! Active.",
+    "You can also chain multiple Thousand Sunny activations during the same turn to make additional 7000-Power attacks and set up lethal.",
+    "Sanji & Pudding lets you set one DON!! Active when you return at least two DON!! to your DON!! Deck at the same time during your turn. With two copies on the board, you can fully offset the DON!! −2 from activating Thousand Sunny. Each Sanji & Pudding can use this effect only once per turn, so you cannot offset every Thousand Sunny activation. To optimize your Restand Combos, return rested or attached DON!! that you no longer need. If you plan to play a third Thousand Sunny directly from your hand, plan your activations ahead so you keep five Active DON!! available.",
+    "Thousand Sunny checks a Character's current Power, not its base Power. Franky and Sanji & Pudding naturally have 7000 Power. Zoro & Sogeking has 6000 Power and can receive one DON!! while remaining eligible. If you return an attached DON!! to pay for Thousand Sunny, account for the Power decrease before your next attack. You can also return DON!! attached to a Character above 7000 Power to make it eligible when Thousand Sunny's effect resolves.",
+    "Thousand Sunny only affects Straw Hat Crew Characters with 7000 Power or less. The Franky Family is not Straw Hat Crew, so it cannot benefit from Thousand Sunny or White Hobby Horse 1. White Hobby Horse 1 only gives Rush: Character, so a Character played this turn cannot use it to attack the opposing Leader.",
+    "Restand Combos are an excellent way to set up lethal, but you should not always give up Board Control to attack the opposing Leader. These extra attacks can also remove opposing Characters and help you keep your advantage on the board."
+  ]}
+];
+
+const curveSecond = [
+  { title: "2 DON!! — Search for Your Pieces", cards: [iceburg, nami, law], connectors: ["OR", "+"], paragraphs: ["Two main options are available:", "Play OP18-061 Iceburg to find up to two Stages or Water Seven cards.", "Play two 1-DON!! Searchers among EB02-017 Nami and OP09-069 Trafalgar Law.", "Your priority is to find the Combo Pieces you need for your 6-DON!! turn."]},
+  { title: "4 DON!! — Continue Searching", cards: [iceburg, nami, law, shark], paragraphs: ["Keep playing your Searchers to prepare your midgame.", "Look for OP18-034 Franky and either OP18-027 Zoro & Sogeking or OP18-072 The Franky Family.", "Use your Leader effect to play OP18-076 Shark Submerge 3."]},
+  { title: "6 DON!! — Franky Combos", cards: [franky, zoroSogeking, gammaKnife, hobbyHorse, franky, frankyFamily, hobbyHorse], rows: [
+    { cards: [franky, zoroSogeking, gammaKnife, hobbyHorse], separators: ["+", "+", "+"], afterSeparator: "OR" },
+    { cards: [franky, frankyFamily, hobbyHorse], separators: ["+", "+"] }
+  ], paragraphs: [
+    "Going second lets you make your first Franky combos one turn earlier. You have the same two main options as when going first:",
+    "Franky + Zoro & Sogeking + Gamma Knife + White Hobby Horse 1: Develop two Characters, temporarily neutralize an opposing Character, and try to remove another with Power Reduction and Rush: Character.",
+    "Franky + The Franky Family + White Hobby Horse 1: Give an opposing Character −3000 Power, attack it immediately with Franky, and develop a Blocker.",
+    "For both combos, you need to have a Stage with a Cost of 5 on the board when resolving Franky's effect that Rests an opposing Character.",
+    "In the first combo, the two DON!! set Active by Zoro & Sogeking let you pay for Gamma Knife, even after spending your six DON!! to play Franky.",
+    "You can pay the DON!! −1 costs of Gamma Knife and your Leader effect by returning rested DON!! to your DON!! Deck."
+  ]},
+  { title: "8 DON!! — Keep Controlling the Board", cards: [franky, zoroSogeking, iceburg], connectors: ["+", "+"], paragraphs: [
+    "Keep controlling the opposing board by repeating your combos with OP18-034 Franky.",
+    "The DON!! set Active by Zoro & Sogeking can also let you play Searchers to replenish your resources.",
+    "Be careful not to run out of cards in hand by chaining Board Control combos. Iceburg is especially useful at this point because it can find new Combo Pieces or up to 6000 Counter from your Stages."
+  ]},
+  { title: "10 DON!! — Adapt Your Late Game", cards: [franky, sanjiPudding, luffy, sunny], connectors: ["+"], paragraphs: [
+    "Adapt your game plan to the matchup:",
+    "Play OP18-034 Franky with EB02-035 Sanji & Pudding to develop two 7000-Power Characters and prepare your Restand Combos.",
+    "Play OP18-118 Monkey.D.Luffy if you need to neutralize an important opposing Character.",
+    "Use OP18-075 Thousand Sunny to make additional attacks with Characters already on your board that can attack.",
+    "Monkey.D.Luffy is not essential in every matchup. When you want a more aggressive game plan, your Restand Combos may be more useful.",
+    "OP18-075 Thousand Sunny is one of your main win conditions because it lets you make multiple 7000-Power attacks during the same turn. When you already have a Thousand Sunny on the board and Characters that can attack, you can chain activations:",
+    "1. Attack with your 7000-Power Characters.", "2. Activate Thousand Sunny by returning two DON!! to your DON!! Deck and Resting your Stage.",
+    "3. Restand an eligible Straw Hat Crew Character and attack with it again.",
+    "4. Use your Leader effect to play a second Thousand Sunny from your hand. The previous Stage goes to your Trash, while the new one lets you draw a card and set one DON!! Rested.",
+    "5. Activate the new Thousand Sunny to make another attack.",
+    "6. If you still have five Active DON!!, you can play a third Thousand Sunny directly from your hand, then use its DON!! −2 effect to make another attack.",
+    "Playing Thousand Sunny directly for 5 DON!! can be especially useful when the extra attack lets you finish the game or remove an opposing Character.",
+    "Pushing Thousand Sunny's DON!! −2 effect can seem costly. Plan your full sequence so you keep enough Active DON!! to play your final Thousand Sunny. Use rested or attached DON!! for your DON!! −2 effects when doing so preserves the Active DON!! you need later.",
+    "Thousand Sunny does not give the targeted Character Rush. To gain an extra attack, use its effect on a Character that is already able to attack this turn."
+  ]}
+];
+
+const techCards = [
+  { cards: [luffyAlt], title: "EB02-061 Monkey.D.Luffy — Extra Late-Game Attack", paragraphs: ["An interesting alternative for increasing your offensive potential in the late game.", "Monkey.D.Luffy lets you make an additional 7000-Power attack when setting up lethal, alongside your Thousand Sunny.", "It can also be found by your Searchers, especially OP18-061 Iceburg.", "Including a single copy can be considered to strengthen your late-game offensive potential."]},
+  { cards: [tom], title: "OP18-070 Tom — Stage Recovery", paragraphs: ["An excellent defensive option thanks to its synergy with your Stages.", "For 1 DON!! and DON!! −1, Tom lets you recover two Stages from your Trash, representing up to 6000 Counter with your Leader effect.", "This lets you recycle Stages previously used to strengthen your defense or prepare your next combos.", "Tom also has 2000 Counter, making it a useful card even when you do not need its effect."]},
+  { cards: [pudding], title: "OP08-067 Charlotte Pudding — Early-Game Ramp", paragraphs: ["Charlotte Pudding is an additional ramp option in the early game.", "Its synergy with your Leader effect lets you set one DON!! Active, in addition to the rested DON!! recovered with the On Play effect of your Stages.", "However, you generally want to spend your 3-DON!! turn on Searchers to find the Combo Pieces needed for your midgame.", "Charlotte Pudding is therefore especially useful when you already have a good hand and the cards needed for your next turns."]},
+  { cards: [shootDown], title: "OP18-038 Shoot Down That Flag — Searcher Alternative", paragraphs: ["A direct alternative to OP09-069 Trafalgar Law.", "For 1 DON!!, this Event lets you search for a Sogeking or Straw Hat Crew card, including OP09-078 Gum-Gum Giant, unlike Trafalgar Law.", "Its Trigger also lets you draw a card.", "However, replacing Trafalgar Law with this Event has two drawbacks:", "You lose Trafalgar Law's 1000 Counter.", "You lose the ability to search for OP05-077 Gamma Knife.", "The choice depends on how much you value Gamma Knife and access to Gum-Gum Giant in your decklist."]},
+  { cards: [zoroJuurou], title: "ST18-004 Zoro-Juurou — Search and Board Development", paragraphs: ["This 6000-Power Character lets you search the top five cards of your deck for a purple Straw Hat Crew card.", "It can find your different Stages, each worth 3000 Counter with your Leader effect, while developing your board.", "Zoro-Juurou can also take part in your Restand Combos with Thousand Sunny.", "Its main weakness is its search restrictions. It cannot find:", "OP18-034 Franky.", "OP18-027 Zoro & Sogeking.", "OP18-118 Monkey.D.Luffy.", "These restrictions make it less useful for finding some of the deck's main Combo Pieces."]},
+  { cards: [robin], title: "OP18-031 Nico Robin — Board Protection and DON!! Management", paragraphs: ["An interesting option for protecting your board and improving your DON!! management.", "This 4-DON!!, 5000-Power Character has an anti-Removal effect that only applies during your opponent's turn.", "At the end of your turn, Nico Robin also lets you Restand a Water Seven card and one DON!!.", "This interaction has two main benefits:", "Set your Water Seven Characters Active after their attacks to protect them from opposing attacks.", "Have one Active DON!! available to use OP09-078 Gum-Gum Giant during your opponent's turn.", "Nico Robin is therefore an interesting option to strengthen your defense while keeping your offensive potential."]},
+  { cards: [zambai], title: "OP18-066 Zambai — Rush Alternative", paragraphs: ["This 6000-Power Character works similarly to OP18-072 The Franky Family by letting you K.O. one of your Stages.", "However, instead of reducing an opposing Character's Power, Zambai gains Rush.", "Its value is relatively limited in this decklist because OP18-077 White Hobby Horse 1 can give Rush: Character to your Straw Hat Crew Characters.", "Your midgame game plan focuses mainly on Board Control rather than immediate attacks on the opposing Leader, so The Franky Family is generally more useful because of its Power Reduction and Blocker effect."]},
+  { cards: [brook], title: "OP15-032 Brook — Additional Late-Game Re-stand", paragraphs: ["Brook is an offensive alternative for strengthening your late-game Restand Combos.", "It gives you an additional Restand when setting up lethal, alongside your Thousand Sunny.", "Its main drawback is that its Restand effect does not work on OP18-118 Monkey.D.Luffy."]},
+  { cards: [mamaragan], title: "OP15-078 Mamaragan — Board Control and Defense", paragraphs: ["Mamaragan is an additional option for Board Control and defense.", "This Event gives you 1000 Counter and lets you draw a card when you have six DON!! or less on your field.", "For DON!! −2, it can also Rest an opposing Character with 5000 Power or less.", "Mamaragan remains an interesting option in Franky, but including it requires making room in a decklist that already has many Combo Pieces.", "Its relatively high price can also be a barrier to including it."]},
+  { cards: [luffyPrb], title: "PRB02-005 Monkey.D.Luffy — Disrupting the Opponent's Curve", paragraphs: ["A particularly interesting Tech Card against decks that depend on their Curve.", "When your Leader is multicolored and the opposing field has seven DON!! or less, Monkey.D.Luffy makes your opponent set one DON!! Rested at the start of their next turn.", "Against OP09 Buggy: Playing Monkey.D.Luffy on your 4-DON!! turn, before Buggy's 5-DON!! turn, prevents Buggy from using its Leader effect at that point in the game. This can delay its game plan by one turn.", "Against OP17 Rocks: Monkey.D.Luffy can also disrupt Rocks' curve by delaying the development of important Characters, including Charlotte Linlin, Edward.Newgate, and Shiki.", "This card is mainly useful when your opponent depends on all of their DON!! to follow their curve. Its main value is delaying the opposing game plan by one turn. Outside this window, Monkey.D.Luffy is a 5000-Power Character with 1000 Counter."]}
+];
+
+const matchupIntro = [
+  "OP18 Franky stands out for its ability to control the opposing board during the midgame before shifting to an offensive game plan built around its Restand Combos.",
+  "The deck performs especially well against Buggy and Red Law, but has more difficulty against decks that can neutralize its On Play effects."
+];
+const matchups = [
+  { title: "OP09 Buggy", leader: buggy, rating: "Favorable", ratingTone: "favorable", intro: ["One of Franky's best matchups."], after: [
+    "Your ability to control the opposing board is your main advantage. Regularly removing Buggy's Characters also makes it harder for your opponent to develop their 10-DON!! Buggy.",
+    "OP18-034 Franky lets you Rest opposing Characters, especially Mihawk, before reducing their Power with OP18-072 The Franky Family or OP05-077 Gamma Knife.",
+    "OP18-077 White Hobby Horse 1 then gives Franky Rush: Character so it can immediately attack the targeted Character.",
+    "Gamma Knife is also especially useful for removing Alvida by reducing her Power to 2000, letting your Searchers attack her without an additional DON!!.",
+    "Prioritize attacks on opposing Characters when Buggy may have its 4000-Power Counter Event, which can only protect its Leader.",
+    "OP18-076 Shark Submerge 3 can be effective against the opposing Leader's 5000-Power attacks. However, when Buggy has enough DON!! for stronger attacks, it may be better to keep this Stage in hand for its 3000 Counter.",
+    "OP18-072 The Franky Family is less useful defensively in this matchup because Buggy can neutralize Blockers. Its Power Reduction effect is still especially useful for controlling the opposing board.",
+    "Once you have weakened the opposing board enough, you can transition to your Restand Combos with OP18-075 Thousand Sunny to chain 7000-Power attacks."
+  ]},
+  { title: "OP14 Red Law", leader: redLaw, rating: "Favorable", ratingTone: "favorable", intro: ["A favorable matchup despite the many Blockers and the pressure from Bonney."], after: [
+    "Your main goal during the midgame is to control the opposing board, especially by removing Bonney.",
+    "OP18-034 Franky lets you Rest Bonney, while OP18-027 Zoro & Sogeking can stop another opposing Character from blocking with its Stun effect.",
+    "You can then use OP05-077 Gamma Knife to reduce Bonney's Power to 2000, letting your Searchers or Leader attack her without an additional DON!!.",
+    "OP18-061 Iceburg also plays an important role in this matchup. It lets you replenish your defensive resources while finding the Combo Pieces needed to maintain Board Control.",
+    "OP18-118 Monkey.D.Luffy is not necessarily a priority in this matchup. Developing multiple 7000-Power Characters and preparing your Restand Combos may be more useful.",
+    "In the late game, prioritize successive 7000-Power attacks with Thousand Sunny to exhaust your opponent's defensive resources and Blockers."
+  ]},
+  { title: "OP18 Gunko", leader: gunko, rating: "Slightly Unfavorable", ratingTone: "unfavorable", intro: ["A relatively even matchup that is slightly unfavorable overall, but more favorable when going second."], after: [
+    "Unlike against Buggy or Red Law, your usual Board Control game plan is less effective against Gunko.",
+    "OP05-077 Gamma Knife has relatively little value in this matchup. You can use it as the discard cost for OP09-078 Gum-Gum Giant when you do not need it.",
+    "OP18-077 White Hobby Horse 1 may also be more useful as 3000 Counter than for its Rush: Character effect.",
+    "OP18-027 Zoro & Sogeking lets you slow some opposing threats with its Stun effect.",
+    "OP18-118 Monkey.D.Luffy is not necessarily relevant in this matchup, where you want to prepare your Restand Combos more than develop a 10000-Power Character.",
+    "Your main win condition depends more on making multiple attacks with your available Characters than on developing a large board.",
+    "Prepare several 7000-Power attacks with Thousand Sunny while keeping enough Counter to survive until your lethal turn."
+  ]},
+  { title: "OP17 Rocks D. Xebec", leader: rocks, rating: "Unfavorable", ratingTone: "unfavorable", intro: ["An unfavorable matchup where OP05-077 Gamma Knife becomes especially important."], after: [
+    "Edward.Newgate and Shiki are important defensive resources for Rocks. Removing them deprives your opponent of their defensive effects worth 3000 Counter.",
+    "Gamma Knife lets you greatly reduce their Power so your attacks can remove them more easily.",
+    "OP18-034 Franky, OP18-027 Zoro & Sogeking, and OP18-072 The Franky Family are also important tools for controlling the opposing board.",
+    "When using Franky's On Play effect, choosing between Zoro & Sogeking and Sanji & Pudding depends in part on your available resources. Sanji & Pudding develops a second 7000-Power Character, while Zoro & Sogeking sets two DON!! Active. You can use those DON!! to play OP05-077 Gamma Knife or OP18-061 Iceburg.",
+    "Prioritize Zoro & Sogeking when you need to replenish your hand with Iceburg, find more Counter, and protect your Characters.",
+    "Be careful not to run out of resources too quickly by chaining your Board Control combos.",
+    "Your Restand Combos with Thousand Sunny can then multiply your 7000-Power attacks to exhaust your opponent's defensive resources."
+  ]},
+  { title: "OP13 Red Green Luffy", leader: redGreenLuffy, rating: "Unfavorable", ratingTone: "unfavorable", intro: ["An unfavorable matchup where OP05-077 Gamma Knife can still improve your ability to control the opposing board."], after: ["Gamma Knife can help you remove Sanji, preventing your opponent from getting an additional DON!! for free to use on defense each turn."]},
+  { title: "EB05 Green Yellow Robin", leader: robinLeader, rating: "Unfavorable", ratingTone: "unfavorable", intro: ["A difficult matchup because of the offensive pressure from Robin."], after: ["Robin's aggressive game plan makes it harder to set up your midgame combos."]},
+  { title: "OP13 Red Black Sabo", leader: sabo, rating: "Unfavorable", ratingTone: "unfavorable", intro: ["As with Green Yellow Robin, Sabo's offensive pressure is a significant challenge for Franky."], after: ["Sabo's aggressive game plan leaves you less time to develop your board and prepare your Restand Combos."]},
+  { title: "OP09 Black Teach", leader: blackTeach, rating: "Unfavorable", ratingTone: "unfavorable", intro: ["A particularly difficult matchup because Teach can neutralize your On Play effects."], after: [
+    "This restriction directly affects several essential parts of your game plan:",
+    "Your Searchers can no longer use their On Play effects to find your Combo Pieces and Stages.",
+    "OP18-034 Franky can no longer use its On Play effect to develop a second Character and Rest an opposing Character.",
+    "OP18-027 Zoro & Sogeking can no longer set two DON!! Active or Stun an opposing Character with its On Play effect.",
+    "Your Stages can no longer use their On Play effects to draw a card and set one DON!! Rested.",
+    "Your Leader effect now truly costs you one DON!! because you do not recover the DON!! returned to your DON!! Deck.",
+    "Your Stages still provide 3000 Counter in hand thanks to your Leader effect.",
+    "Having your On Play effects neutralized greatly disrupts the deck's consistency, development, and the effectiveness of your midgame combos."
+  ]}
+];
+
+const matchupSummaryGroups = [
+  { label: "Favorable", tone: "favorable", icon: "↑", cards: [buggy, redLaw] },
+  { label: "Slightly Favorable", tone: "slightly-favorable", icon: "↗", cards: [enel] },
+  { label: "Unfavorable", tone: "unfavorable", icon: "↓", cards: [gunko, rocks, redGreenLuffy, robinLeader, sabo, blackTeach, luffySt10, spandam, card("OP18-022", "Monkey D. Luffy", "OP18/OP18-022 Monkey.D.Luffy.jpg", null, "Leader")] }
+];
+const matchupSummaryIcons = {
+  "OP18-060": "/assets/guides/Gunko OP18.png", "OP09-042": "/assets/guides/BuggY OP09.png",
+  "OP14-001": "/assets/guides/trafalgar-law-op14.png", "OP17-039": "/assets/guides/Rocks.DXebec op17.png",
+  "OP13-001": "/assets/guides/monkey-d-luffy-op13.png", "EB05-010": "/assets/guides/Nico Robin EB05.png",
+  "OP13-004": "/assets/guides/Sabo OP13-004.png", "OP09-081": "/assets/guides/Marshall D. Teach OP09-081.png",
+  "OP15-058": "/assets/guides/enel-op15.png", "ST10-001": "/assets/guides/Luffy ST10-002.png",
+  "OP18-079": "/assets/guides/Spandam OP18.png", "OP18-022": "/assets/guides/Monkey.DLuffy%20OP18.png"
+};
+
+const tips = [
+  { title: "Choose When to Play Your Stages", cards: [shark, hobbyHorse], paragraphs: [
+    "You do not need to play a Stage with your Leader effect every turn.",
+    "Every Stage kept in your hand represents 3000 Counter, which is one of Franky's main defensive strengths.",
+    "Before playing a Stage, consider whether its effect will be more valuable than its 3000 Counter.",
+    "OP18-076 Shark Submerge 3 is especially useful when your opponent has several low-Power attacks. Its effect gives your Leader and up to two of your Characters +1000 Power until the end of your opponent's turn, not just during one attack. Against stronger attacks, however, it may be better to keep it in your hand.",
+    "Similarly, OP18-077 White Hobby Horse 1 can be kept as Counter in matchups where you do not need Rush: Character."
+  ]},
+  { title: "Use Searchers to Build Defensive Resources", cards: [nami, law, iceburg], paragraphs: [
+    "Your Searchers do more than find your Combo Pieces. They are also an excellent source of Counter.",
+    "For only 1 DON!!, EB02-017 Nami and OP09-069 Trafalgar Law can find a Stage worth 3000 Counter.",
+    "OP18-061 Iceburg is even more useful because it can find two Stages, worth up to 6000 Counter for only 2 DON!!.",
+    "When you already have the cards needed for your next turns, finding Stages may be better than adding more Characters to your hand."
+  ]},
+  { title: "Keep Using Searchers During the Midgame", cards: [franky, zoroSogeking, iceburg], paragraphs: [
+    "Your midgame combos let you quickly develop your board while controlling your opponent's.",
+    "However, chaining OP18-034 Franky, OP18-027 Zoro & Sogeking, OP05-077 Gamma Knife, and your Stages can quickly reduce the number of cards in your hand.",
+    "It is therefore important to keep using your Searchers during the midgame.",
+    "When you play Zoro & Sogeking with Franky's On Play effect, do not always use the two DON!! set Active for Gamma Knife. If you do not need Power Reduction, use them to play Iceburg or other Searchers to replenish your resources and prepare your next turns."
+  ]},
+  { title: "Resolve the Franky and Franky Family Combo in Order", cards: [franky, frankyFamily, hobbyHorse], paragraphs: [
+    "When you play OP18-034 Franky with OP18-072 The Franky Family, make sure you have a Stage with a Cost of 5 on your field.",
+    "Follow this order:",
+    "1. Play Franky and use its On Play effect to play The Franky Family.",
+    "2. Finish resolving Franky's On Play effect by Resting an opposing Character with a Cost of 6 or less.",
+    "3. Use The Franky Family's Activate: Main effect to K.O. your Stage and give the targeted opposing Character −3000 Power.",
+    "4. Use your Leader effect to play OP18-077 White Hobby Horse 1.",
+    "5. Activate White Hobby Horse 1 to give Franky Rush: Character.",
+    "6. Attack the opposing Character with Franky.",
+    "This sequence lets you control the opposing board while developing two Characters. The Franky Family's Power Reduction only works during the turn it was played. Also remember to keep your Leader effect available so you can replace the sacrificed Stage with White Hobby Horse 1."
+  ]},
+  { title: "Control Two Characters with Zoro & Sogeking", cards: [franky, zoroSogeking, gammaKnife], paragraphs: [
+    "When you play OP18-027 Zoro & Sogeking with OP18-034 Franky, you can control two different opposing Characters.",
+    "Franky lets you Rest the first Character with a Cost of 6 or less so you can attack it, while Zoro & Sogeking can Stun a second Character with a Cost of 6 or less.",
+    "You can then use the two DON!! set Active by Zoro & Sogeking to play Gamma Knife and give the first Character −5000 Power.",
+    "This interaction makes it easier to remove one threat while temporarily neutralizing a second.",
+    "Remember how Stun works: Zoro & Sogeking prevents the targeted Character from becoming Rested until the end of your opponent's next turn. It does not stop a Character that is already Rested from becoming Active again. An affected Character cannot attack or use its Blocker effect while this restriction applies."
+  ]},
+  { title: "Check Current Power Before Using Thousand Sunny", cards: [sunny, sanjiPudding, zoroSogeking], paragraphs: [
+    "OP18-075 Thousand Sunny can only Restand a Straw Hat Crew Character with 7000 Power or less. This restriction checks the Character's current Power, not its base Power.",
+    "Avoid attaching DON!! unnecessarily to your 7000-Power Characters if you want to Restand them later.",
+    "You can also return DON!! attached to your Characters to your DON!! Deck to pay Thousand Sunny's cost and reduce their Power so they are eligible for its effect.",
+    "Although OP18-072 The Franky Family has excellent synergy with Franky, it is not Straw Hat Crew. It cannot benefit from Thousand Sunny or White Hobby Horse 1."
+  ]},
+  { title: "Plan Multiple Thousand Sunny Activations", cards: [sunny, sanjiPudding], paragraphs: [
+    "If you have multiple copies, you are not limited to using Thousand Sunny once per turn. You can activate a Thousand Sunny already on your field; use your Leader effect to play a second Thousand Sunny, replace the first, and activate it; then play a third Thousand Sunny from your hand for 5 DON!! and activate it.",
+    "Each activation requires you to return two DON!! to your DON!! Deck. This chain of Restands can give you several additional 7000-Power attacks in the same turn.",
+    "Playing Thousand Sunny directly for 5 DON!! may seem expensive, but the extra attack can make the difference when setting up lethal. Plan your full sequence so you keep enough Active DON!! to play your final Thousand Sunny.",
+    "Use rested or attached DON!! to pay DON!! −2 costs when that lets you preserve the Active DON!! needed for the rest of your combo.",
+    "Thousand Sunny does not give the targeted Character Rush. To get an additional attack, use its effect on a Character that can already attack this turn."
+  ]},
+  { title: "Account for Sanji & Pudding's Once-Per-Turn Effect", cards: [sanjiPudding, sunny, gumGumGiant], paragraphs: [
+    "EB02-035 Sanji & Pudding lets you set one DON!! Active when you return at least two DON!! to your DON!! Deck at once during your turn.",
+    "This interaction reduces Thousand Sunny's effective cost. If you have two Sanji & Pudding on your field and both effects are available, you can set both returned DON!! Active when activating Thousand Sunny. You get an extra attack without reducing your total number of DON!! on the field.",
+    "Each Sanji & Pudding can use this effect only once per turn. You cannot recover DON!! every time you successively activate Thousand Sunny with the same copies.",
+    "This DON!! recovery only works during your turn. You cannot use it when playing OP09-078 Gum-Gum Giant during your opponent's turn."
+  ]},
+  { title: "Use Mini-Merry Against 6000-Power Leaders", cards: [miniMerry], paragraphs: [
+    "OP18-078 Mini-Merry is especially useful against Leaders with 6000 base Power.",
+    "It lets you attach one rested DON!! to your Leader so it can attack without using an additional Active DON!!.",
+    "With several Characters on your field, Mini-Merry can also distribute up to four rested DON!! among your Leader and Characters, one DON!! per card. You cannot use its effect to attach multiple DON!! to the same Character.",
+    "Use its effect before attacking with the Characters you want to strengthen."
+  ]},
+  { title: "Choose Monkey.D.Luffy for the Matchup", cards: [luffy], paragraphs: [
+    "OP18-118 Monkey.D.Luffy is an excellent late-game option, especially for using its On Play effect to Stun a particularly powerful opposing Character or stop a Blocker from intervening.",
+    "Its On Play effect lets you set up to three DON!! Active and Stun an opposing Character with no Cost restriction. Its End of Your Turn effect also lets you Restand a Water Seven Character, such as Franky, Zoro & Sogeking, or Monkey.D.Luffy itself, to protect it from opposing attacks.",
+    "However, this card is not essential in every matchup. When you want a more aggressive game plan, playing Franky with Sanji & Pudding or preparing multiple Restands with Thousand Sunny may be better.",
+    "Adapt your late game to the situation instead of always trying to play Monkey.D.Luffy."
+  ]},
+  { title: "Make Room for Your Main Characters", cards: [nami, law], paragraphs: [
+    "Your Searchers gradually take up space on your field, which can limit the development of your most important Characters.",
+    "When your board is full, do not hesitate to replace a Character that has become less useful so you can develop Franky or another offensive threat.",
+    "Keeping a low-Power Character should not stop you from developing a 7000-Power Character that can take part in your Restand Combos.",
+    "Your Searchers can still be useful for attacking opposing Characters whose Power has been reduced by Gamma Knife or The Franky Family."
+  ]},
+  { title: "Choose Which Attacks to Defend", cards: [shark, sunny, franky], paragraphs: [
+    "With the 3000 Counter from your Stages, Franky has excellent defensive resources. However, you do not need to defend against every opposing attack.",
+    "Taking some attacks on your Life lets you draw additional cards and potentially find the Combo Pieces or Counter you need for upcoming turns.",
+    "Keeping Counter can also help you protect your most important Characters, especially OP18-034 Franky, which is a significant offensive threat thanks to Thousand Sunny.",
+    "Conversely, defending a Character your opponent can easily remove with a second attack may waste resources.",
+    "Consider how many attacks your opponent still has before deciding which Characters to protect. Keep enough resources to maintain your board, prepare your next combos, and survive until your lethal turn."
+  ]},
+  { title: "Balance Board Control and Restand Combos", cards: [sunny, zoroSogeking, franky], paragraphs: [
+    "Restand Combos with Thousand Sunny are an excellent win condition, but they should not be your only goal.",
+    "Against Buggy or Red Law, your ability to control the opposing board during the midgame is one of your main strengths.",
+    "Against Gunko, you can focus more on preparing successive 7000-Power attacks.",
+    "Thousand Sunny can also be used to attack opposing Characters multiple times when you need to regain control of the board.",
+    "Do not always try to use multiple Thousand Sunny activations during the same turn if you cannot finish the game or gain a significant advantage.",
+    "The goal is to find the right balance between Board Control, developing your Characters, managing your hand, and preparing lethal."
+  ]}
+];
+
+const renderText = (text) => text.split(/(\*\*.*?\*\*)/g);
+---
+<MainLayout title={title} description={description}>
+  <section class="hero guide-hero"><div class="container hero-grid"><div class="hero-copy"><div class="hero-tags"><span class="hero-chip">Deck Guide</span><span class="hero-chip hero-chip-accent">OP18 Format</span></div><h1>Franky OP18 Deck Guide</h1><p class="hero-intro">Prioritize an opening hand with multiple Searchers so you can find the Combo Pieces needed for your midgame Board Control.</p><div class="hero-actions"><a class="btn btn-primary" href="#curve">Game Plan &amp; Curve</a><a class="btn btn-secondary" href="#matchups">Matchups</a><a class="btn btn-secondary btn-card-list" href="/cards-list/OP18/">Card List OP18</a></div></div><div class="guide-icon"><img src={guideIcon} alt="Franky OP18 deck guide icon" loading="eager" /></div></div></section>
+  <div class="container article-stack">
+    <section id="decklist" class="glow-block"><div class="decklist-title-row"><h2>Decklist</h2><button class="btn btn-primary copy-sim-button" type="button" data-copy-sim={simDeckCode}>Copy for Sim</button></div><div class="deck-grid">{decklist.map((entry) => <button class="deck-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/><div class="deck-info"><b class="deck-count">{entry.count}x</b><span>{entry.name}<small class="deck-code">{entry.code}</small><small class="deck-role">{entry.role}</small></span></div></button>)}</div></section>
+    <section id="mulligan" class="glow-block"><h2>Mulligan</h2>{mulliganIntro.map((text) => <p>{text}</p>)}<h3>Priority Cards</h3><div class="content-list">{mulligan.map((item) => <article class={`content-item has-cards ${item.cards.length > 1 ? "multiple-cards" : ""} ${item.titleAboveCards ? "title-above-cards" : ""} ${item.textBesideCards ? "text-beside-cards" : ""}`}><h3>{item.title}</h3><div class="card-row">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="paragraphs">{item.paragraphs.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}</div></article>)}</div><h3>When to Mulligan?</h3>{mulliganGuidelines.map((text) => <p>{text}</p>)}</section>
+    <section id="curve" class="glow-block">
+      <h2>Game Plan &amp; Curve</h2>
+      <p>Franky's game plan has three phases: use your Searchers in the early game, take control of the opposing board in the midgame, then make multiple 7000-Power attacks with Thousand Sunny in the late game.</p>
+      <p>Going second is especially useful because it lets you make your first Franky combos on your third turn, compared with your fourth turn when going first.</p>
+      {[['Going First', curveFirst], ['Going Second', curveSecond]].map(([heading, curve]) => <div class="curve-block">
+        <h3>{heading}</h3>
+        {curve.map((item) => <article class="curve-item">
+          <strong>{item.title}</strong>
+          <div class:list={["curve-content", { "options-layout": item.rows }]}>
+            <div class={`card-set ${item.cards.length === 1 ? 'one' : ''} ${item.cards.length === 2 ? 'two' : ''} ${item.cards.length === 4 ? 'four' : ''} ${item.cards.length === 3 ? 'three' : ''} ${item.connectors?.length ? 'connected' : ''} ${item.rows ? 'option-rows' : ''}`}>
+              {item.rows ? item.rows.map((row) => <><div class:list={["option-row", { "compact-option-row": row.cards.length > 3, "single-card-row": row.cards.length === 1 }]}>{row.cards.map((entry, index) => <><button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>{row.separators?.[index] && <span class="connector">{row.separators[index]}</span>}</>)}</div>{row.afterSeparator && <div class="option-row-separator">{row.afterSeparator}</div>}</>) : item.cards.map((entry, index) => <>{index > 0 && item.connectors?.[index - 1] && <span class="connector">{item.connectors[index - 1]}</span>}<button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button></>)}
+            </div>
+            <div class="curve-note">{item.paragraphs?.map((text) => <p>{renderText(text).map((part) => part.startsWith('**') && part.endsWith('**') ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}{item.bullets && <ul>{item.bullets.map((text) => <li>{renderText(text).map((part) => part.startsWith('**') && part.endsWith('**') ? <strong>{part.slice(2,-2)}</strong> : part)}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div>
+          </div>
+        </article>)}
+      </div>)}
+    </section>
+    <section id="tech-cards" class="glow-block"><h2>Tech Cards</h2><p>Several alternatives can be added to OP18 Franky to strengthen your defense, improve your Restand Combos, or answer specific matchups.</p><div class="content-list">{techCards.map((item) => <>{item.optionalStart && <><h3>Other Possible Tech Cards</h3><p>These cards are not in this decklist, but they are options for changing your strategy or adapting the deck to the meta.</p></>}<article class={`tech-card ${item.cards.length > 1 ? "multiple-tech-cards" : ""}`}><div class="tech-card-images">{item.cards.map((entry) => <button class="mini-card tech-card-image" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><h3>{item.title}</h3><div class="paragraphs">{item.paragraphs.map((text) => <p>{renderText(text).map((part) => part.startsWith("**") && part.endsWith("**") ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}{item.bullets && <ul>{item.bullets.map((text) => <li>{text}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div></article></>)}</div></section>
+    <section id="matchups" class="glow-block"><h2>Matchup Analysis</h2>{matchupIntro.map((text) => <p>{text}</p>)}<div class="content-list">{matchups.map((item) => <article class="content-item matchup-card"><div class="matchup-heading"><button class="mini-card matchup-leader-card" type="button" data-card-preview data-full={`${item.leader.img}`} data-name={`${item.leader.code} ${item.leader.name}`}><img src={getCardThumbnail(item.leader.img)} alt={`${item.leader.code} ${item.leader.name} Leader`} loading="lazy"/></button><div class="matchup-title-stack"><h3>{item.title}</h3>{item.rating && <span class={`matchup-rating-badge rating-${item.ratingTone}`}>{item.rating}</span>}</div></div><div class="matchup-body">{item.intro?.map((text) => <p>{text}</p>)}{item.gamePlan?.length > 0 && <><h4>Game Plan</h4><ul>{item.gamePlan.map((text) => <li>{text}</li>)}</ul></>}{item.after?.map((text) => <p>{text}</p>)}</div></article>)}</div></section>
+    <section id="matchup-ratings" class="glow-block matchup-overview"><div class="section-header"><div><h2>Matchups</h2><p>Quick OP18 matchup overview for Franky.</p></div></div><div class="matchup-overview-grid">{matchupSummaryGroups.map((group) => <div class="matchup-overview-group"><div class={`matchup-overview-badge overview-badge-${group.tone}`}><span class="matchup-overview-icon">{group.icon}</span><span>{group.label}</span></div><div class="matchup-overview-list">{group.cards.map((entry) => <button class="matchup-overview-entry" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`} data-code={entry.code} aria-label={`${entry.name} Leader`}><img src={getCardThumbnail(matchupSummaryIcons[entry.code] ?? entry.img)} alt={`${entry.name} Leader`} loading="lazy"/></button>)}</div></div>)}</div></section>
+    <section id="tips" class="glow-block"><h2>Tips</h2><div class="content-list">{tips.map((item) => <article class="tip-card"><h3>{item.title}</h3><div class="tip-card-images">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="tip-copy">{item.paragraphs.map((text) => <p>{text}</p>)}{item.bullets && <ul>{item.bullets.map((text) => <li>{text}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div></article>)}</div></section>
+  </div>
+  <div class="card-modal" data-modal aria-hidden="true"><div class="card-modal-inner" role="dialog" aria-modal="true" aria-label="Card preview"><button class="modal-close" type="button" data-close>Close</button><img src="" alt="" data-modal-image/></div></div>
+</MainLayout>
+
+<script>
+  const modal = document.querySelector("[data-modal]"); const modalImage = document.querySelector("[data-modal-image]");
+  const closeModal = () => { modal?.classList.remove("is-open"); modal?.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  document.querySelectorAll("[data-card-preview]").forEach((button) => button.addEventListener("click", () => { if (!modal || !modalImage) return; modalImage.src = button.dataset.full || ""; modalImage.alt = button.dataset.name || "Card preview"; modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }));
+  document.querySelector("[data-close]")?.addEventListener("click", closeModal); modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+  document.querySelector("[data-copy-sim]")?.addEventListener("click", async (event) => { const button = event.currentTarget; try { await navigator.clipboard.writeText(button.dataset.copySim); const previous = button.textContent; button.textContent = "Copied"; window.setTimeout(() => { button.textContent = previous; }, 1800); } catch { button.textContent = "Copy failed"; } });
+</script>
+
+<style>
+  .guide-hero{padding:3rem 0 2rem}.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);gap:3rem;align-items:center}.hero-copy h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.05}.hero-tags,.hero-actions,.card-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:flex-start}.hero-tags{margin-bottom:1rem}.hero-tags span{padding:.4rem .8rem;border:1px solid rgba(255,138,42,.3);border-radius:999px;color:#ffb47c;font-size:.8rem;font-weight:800}.guide-icon img{display:block;width:min(190px,100%);margin-left:auto;border-radius:12px;border:1px solid rgba(255,255,255,.08)}.hero-intro{max-width:44rem;color:var(--text-200);line-height:1.6}.article-stack,.content-list{display:grid;gap:1rem}.article-stack{padding-bottom:2rem}.glow-block{padding:1.25rem;border:2px solid rgba(255,107,53,.48);border-radius:18px;background:rgba(8,12,24,.82)}.glow-block h2,.glow-block h3,.glow-block p{margin-top:0}.decklist-title-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}.deck-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem}.deck-card{display:grid;gap:.55rem;padding:.7rem;border:1px solid rgba(255,107,53,.26);border-radius:12px;background:rgba(0,0,0,.22);color:inherit;text-align:left}.deck-card img{width:100%;max-width:110px;margin:auto;border-radius:10px}.deck-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem}.deck-count{color:#ff8a42}.deck-code,.deck-role{display:block;color:var(--text-300);font-size:.75rem}.content-item,.tech-card,.tip-card{padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:14px;background:rgba(0,0,0,.2)}.content-item h3,.tech-card h3{margin-bottom:.7rem}.mini-card{border:0;padding:0;background:transparent;cursor:pointer}.mini-card img{display:block;width:88px;border-radius:10px;aspect-ratio:480 / 670;object-fit:contain}.paragraphs p,.tip-card p,.matchup-card p,.matchup-card li{line-height:1.6}.tech-card-images,.tip-card-images{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-bottom:.9rem}.curve-block{margin-top:1.5rem}.curve-item{padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:14px;background:rgba(0,0,0,.2)}.curve-item>strong{display:block;margin-bottom:.7rem;color:#ff6b35}.curve-content{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:1rem;align-items:center}.curve-content .card-set{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}.curve-content .mini-card img{width:88px}.curve-content .card-set.four{flex-wrap:nowrap;gap:.3rem}.curve-content .card-set.four .mini-card img{width:68px}.curve-content .card-set.connected{flex-wrap:nowrap;gap:.25rem}.curve-content .card-set.connected .mini-card img{width:80px}.curve-content .card-set.option-rows{flex-wrap:wrap;max-width:300px}.curve-content .card-set.option-rows .option-break{flex:0 0 100%;text-align:left;padding-left:68px;line-height:1.1}.curve-content .card-set.option-rows .mini-card img{width:64px}.curve-content .connector{color:#ff6b35;font-weight:900}.curve-note p{line-height:1.6}.curve-note p:last-child{margin-bottom:0}.content-item ul{padding-left:1.25rem}.content-item li+li{margin-top:.45rem}.matchup-heading{display:flex;align-items:center;gap:1rem;margin-bottom:.85rem}.matchup-heading h3{margin:0}.matchup-leader-card{flex:0 0 auto}.matchup-leader-card img{width:88px}.card-modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.78)}.card-modal[aria-hidden="true"]{display:none}.card-modal-inner{position:relative;max-width:min(440px,92vw)}.card-modal img{display:block;width:100%;max-height:84vh;object-fit:contain}.modal-close{position:absolute;right:0;top:-2.5rem;border:0;border-radius:999px;padding:.5rem .9rem;background:#ff6b35;color:#fff}.tip-copy p:last-child{margin-bottom:0}
+  @media(max-width:760px){.guide-hero{padding-top:2rem}.hero-grid{grid-template-columns:1fr;gap:1.25rem}.guide-icon img{margin-inline:auto}.glow-block{padding:.9rem;border-radius:14px}.deck-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.deck-card{padding:.45rem;text-align:center}.deck-info{grid-template-columns:1fr;gap:.1rem}.deck-code,.deck-role{font-size:.62rem}.decklist-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto}.copy-sim-button{width:auto}.card-row{gap:.45rem}.card-row img{width:88px}.paragraphs p{line-height:1.55}.curve-content{grid-template-columns:1fr;gap:.75rem;align-items:start}.curve-content .card-set{flex-wrap:wrap}.curve-content .mini-card img{width:88px}.curve-content .card-set.four{flex-wrap:nowrap;gap:.3rem}.curve-content .card-set.four .mini-card{flex:0 1 68px;min-width:0}.curve-content .card-set.four .mini-card img{width:100%;max-width:68px}.curve-content .card-set.connected{flex-wrap:wrap}.curve-content .card-set.connected .mini-card img{width:88px}.curve-content .card-set.three{flex-wrap:nowrap;gap:.25rem}.curve-content .card-set.three .mini-card img{width:72px;max-width:72px}.curve-content .card-set.option-rows{max-width:none}.curve-content .card-set.option-rows .mini-card img{width:72px}.curve-content .card-set.option-rows .option-break{padding-left:72px}.tech-card{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1rem}.tech-card-images{grid-column:1;grid-row:1;flex-wrap:nowrap}.tech-card-images .mini-card img{width:88px}.tech-card>h3{grid-column:2;grid-row:1;align-self:center}.tech-card>.paragraphs{grid-column:1/-1;grid-row:2}.matchup-heading{align-items:center}.matchup-leader-card img{width:120px}.tip-card-images{flex-wrap:nowrap;overflow-x:auto}.tip-card-images .mini-card img{width:88px}.content-item.has-cards{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:.75rem;row-gap:.5rem}.content-item.multiple-cards{grid-template-columns:184px minmax(0,1fr)}.content-item.has-cards>h3{grid-column:2;grid-row:1;align-self:center;margin:0}.content-item.has-cards>.card-row{grid-column:1;grid-row:1;margin:0;flex-wrap:nowrap}.content-item.has-cards>.paragraphs{grid-column:1/-1;grid-row:2}}
+  @media(min-width:761px){.content-item.has-cards{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:1.25rem}.content-item.multiple-cards{grid-template-columns:max-content minmax(0,1fr)}.content-item.has-cards>h3{grid-column:2;grid-row:1;margin-bottom:.4rem}.content-item.has-cards>.card-row{grid-column:1;grid-row:1/span 2;margin:0}.content-item.has-cards>.paragraphs{grid-column:2;grid-row:2}.content-item.has-cards .card-row img{width:120px}.curve-content .card-set.four .mini-card img{width:88px}.curve-content .card-set.option-rows .option-break{padding-left:88px}.tech-card{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1.25rem}.tech-card-images{grid-column:1;grid-row:1/span 2;margin:0}.tech-card-images .mini-card img{width:88px}.tech-card>h3{grid-column:2;grid-row:1}.tech-card>.paragraphs{grid-column:2;grid-row:2}.matchup-card{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:1.25rem}.matchup-heading{display:contents}.matchup-leader-card{grid-column:1;grid-row:1/span 2;align-self:center}.matchup-leader-card img{width:120px}.matchup-heading h3{grid-column:2;grid-row:1;align-self:end}.matchup-body{grid-column:2;grid-row:2}.matchup-body p{line-height:1.6}.tip-card{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:1.25rem}.tip-card-images{grid-column:1;grid-row:1;flex-wrap:nowrap;margin:0}.tip-card-images .mini-card img{width:120px}.tip-copy{grid-column:2;grid-row:1}.curve-content .mini-card img,.curve-content .card-set.connected .mini-card img,.curve-content .card-set.option-rows .mini-card img{width:88px}.curve-content .card-set.option-rows{max-width:none}.curve-content .card-set.option-rows .option-break{padding-left:88px}}
+  .content-item.title-above-cards{grid-template-columns:minmax(0,1fr)}.content-item.title-above-cards>h3{grid-column:1/-1;grid-row:1}.content-item.title-above-cards>.card-row{grid-column:1/-1;grid-row:2;margin:0 0 .75rem}.content-item.title-above-cards>.paragraphs{grid-column:1/-1;grid-row:3}
+  .tech-card.multiple-tech-cards{display:flex;flex-direction:column;align-items:stretch}.tech-card.multiple-tech-cards>h3{order:0;margin-bottom:.7rem}.tech-card.multiple-tech-cards>.tech-card-images{order:1;grid-column:auto;grid-row:auto;flex-wrap:wrap;margin-bottom:.9rem}.tech-card.multiple-tech-cards>.paragraphs{order:2;grid-column:auto;grid-row:auto}.tech-card-images .mini-card img{width:88px}
+  @media(min-width:761px){.matchup-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:start}.matchup-heading{display:flex;grid-column:1;grid-row:1;align-items:center;margin-bottom:.85rem}.matchup-leader-card{grid-column:auto;grid-row:auto;align-self:auto}.matchup-heading h3{grid-column:auto;grid-row:auto;align-self:center}.matchup-body{grid-column:1;grid-row:2}}
+  @media(min-width:761px){.tech-card-images .mini-card img{width:120px}}
+  @media(min-width:761px){.curve-content .card-set.one .mini-card img,.curve-content .card-set.two .mini-card img{width:120px}}
+  @media(min-width:761px){.content-item.text-beside-cards{grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:start;column-gap:1.25rem}.content-item.text-beside-cards>h3{grid-column:1/-1;grid-row:1}.content-item.text-beside-cards>.card-row{grid-column:1;grid-row:2;flex-wrap:nowrap;margin:0}.content-item.text-beside-cards>.paragraphs{grid-column:2;grid-row:2;align-self:center}}
+  .matchup-title-stack{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}.matchup-rating-badge{display:inline-flex;flex:0 0 auto;align-items:center;padding:.35rem .75rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}.matchup-rating-badge::before{font-size:1rem;line-height:1}.rating-favorable{color:#51e79b;background:rgba(15,106,69,.3)}.rating-favorable::before{content:"↑"}.rating-unfavorable{color:#ff7777;background:rgba(118,38,48,.3)}.rating-unfavorable::before{content:"↓"}.matchup-overview{margin-top:1rem}.matchup-overview-grid{display:grid;grid-template-columns:1fr;gap:1rem}.matchup-overview-group{display:grid;gap:.9rem;align-content:start;padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:16px;background:rgba(0,0,0,.2)}.matchup-overview-badge{display:inline-flex;width:fit-content;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:999px;font-weight:700}.matchup-overview-icon{font-size:1.1rem;font-weight:900}.overview-badge-favorable{color:#51e79b;background:rgba(15,106,69,.3)}.overview-badge-slightly-favorable{color:#9aebbd;background:rgba(15,106,69,.2)}.overview-badge-unfavorable{color:#ff7777;background:rgba(118,38,48,.3)}.matchup-overview-list{display:flex;flex-wrap:nowrap;gap:.75rem;justify-content:flex-start;width:100%;overflow-x:auto}.matchup-overview-entry{flex:0 0 105px;display:grid;gap:.4rem;justify-items:center;padding:.45rem;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(12,17,30,.72);color:var(--text-100);cursor:pointer;text-align:center}.matchup-overview-entry:hover,.matchup-overview-entry:focus-visible{border-color:#ff6b35;transform:translateY(-2px)}.matchup-overview-entry img{width:100%;max-width:96px;border-radius:10px}.matchup-overview-entry span{font-size:.78rem;line-height:1.2}
+  @media(max-width:760px){.matchup-overview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:.5rem}.matchup-overview-entry{min-width:0;flex-basis:auto;padding:.3rem}.matchup-overview-entry span{font-size:.68rem}}
+  .tip-card>h3{grid-column:1/-1;grid-row:1;margin:0 0 .75rem}.tip-card-images{grid-column:1/-1;grid-row:2}.tip-copy{grid-column:1/-1;grid-row:3}
+  @media(min-width:761px){.tip-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start}.tip-card>h3{grid-column:1;grid-row:1}.tip-card-images{grid-column:1;grid-row:2}.tip-copy{grid-column:1;grid-row:3}}
+  .curve-content.options-layout{grid-template-columns:minmax(0,1fr);gap:.75rem;align-items:start}.curve-content .card-set.option-rows{display:grid;grid-template-columns:minmax(0,1fr)}.card-set.option-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:none}.option-row{display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem}.option-row .mini-card{flex:0 0 auto}.option-row .mini-card img{width:88px}.option-row .connector{flex:0 0 auto}.option-row-separator{color:#ff6b35;font-weight:900;text-align:center;line-height:1}
+  @media(max-width:760px){.curve-content .card-set.option-rows .option-row .mini-card img{width:72px;max-width:72px}.curve-content .card-set.option-rows .option-row.compact-option-row .mini-card img{width:52px;max-width:52px}}
+  .curve-content .card-set.option-rows .option-row.single-card-row .mini-card img{width:120px;max-width:120px}
+  @media(max-width:760px){.curve-content .card-set.option-rows .option-row.single-card-row .mini-card img{width:88px;max-width:88px}}
+</style>
+

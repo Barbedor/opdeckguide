@@ -1,6 +1,20 @@
 export const deckGuides = [
 	{
 		kind: "deck",
+		title: "Franky OP18 Deck Guide",
+		leader: "Franky",
+		code: "OP18",
+		formatLabel: "OP18 Format",
+		summary: "Decklist, mulligan priorities, game plan and curve, tech cards, matchups, and gameplay tips for Franky OP18.",
+		month: "December",
+		href: "/deck-guides/franky-op18/",
+		imageSrc: "/assets/guides/Franky op18.png",
+		imageAlt: "Franky OP18 deck guide cover",
+		aliases: ["franky op18", "op18 franky", "franky deck guide"],
+		tags: ["op18", "water seven", "straw hat crew", "deck guide"],
+	},
+	{
+		kind: "deck",
 		title: "Spandam OP18 Deck Guide",
 		leader: "Spandam",
 		code: "OP18",
