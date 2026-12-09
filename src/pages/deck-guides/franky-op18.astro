@@ -102,7 +102,7 @@ const curveFirst = [
   { title: "3 DON!! — Keep Searching", cards: [iceburg, nami, law, shark], paragraphs: ["Continue searching with OP18-061 Iceburg, EB02-017 Nami, and OP09-069 Trafalgar Law.", "Use your Leader effect to play OP18-076 Shark Submerge 3 early in almost every matchup. It lets your Leader reach 6000 Power against attacks, can give up to two of your Characters +1000 Power for the turn, and replaces itself because your Leader effect draws a card.", "Your goal is to prepare for your next turns while building a sufficiently defensive hand with the 3000 Counter from your Stages."]},
   { title: "5 DON!! — Choose Your Midgame Play", cards: [zoroSogeking, sanjiPudding], connectors: ["OR"], paragraphs: ["You have two main options:", "OP18-027 Zoro & Sogeking: Start controlling the opposing board by preventing a Character with a Cost of 6 or less from becoming Rested until the end of your opponent's next turn. Use the two DON!! set Active to play your Searchers.", "EB02-035 Sanji & Pudding: Develop a 7000-Power Character this turn and set up your future Restand Combos with Thousand Sunny. You can also draw a card with its On Play effect if you have the same number of DON!! or fewer on your field than your opponent."]},
   { title: "7 DON!! — Franky Combos", cards: [franky], paragraphs: ["This is the turn when you can start making your first combos with OP18-034 Franky."]},
-  { title: "Option 1 — Franky + Zoro & Sogeking", cards: [franky, zoroSogeking, gammaKnife, hobbyHorse], paragraphs: [
+  { title: "Option 1 — Franky + Zoro & Sogeking", cards: [franky, zoroSogeking, gammaKnife, hobbyHorse], desktopTwoColumns: true, paragraphs: [
     "1. Play OP18-034 Franky for 6 DON!!.", "2. Use its On Play effect to play OP18-027 Zoro & Sogeking from your hand for free.", "3. With a Stage with a Cost of 5 already on your board, use Franky to Rest an opposing Character with a Cost of 6 or less.", "4. Resolve Zoro & Sogeking's On Play effect to set up to two DON!! Active and prevent another opposing Character with a Cost of 6 or less from becoming Rested until the end of your opponent's next turn.", "5. Play OP05-077 Gamma Knife to give −5000 Power to the Character you want to remove.", "Gamma Knife's DON!! −1 effect means you will not have the 9 DON!! needed to play OP18-118 Monkey.D.Luffy on your next turn.", "6. Use your Leader effect to play OP18-077 White Hobby Horse 1.", "7. Activate White Hobby Horse 1 to give Franky Rush: Character, then immediately attack the opposing Character whose Power you reduced.",
     "This combination lets you develop two Characters, temporarily neutralize one opposing threat, and try to remove another during the same turn.", "The two DON!! set Active by Zoro & Sogeking can also be used to play your Searchers if you do not need Gamma Knife."
   ]},
@@ -110,12 +110,18 @@ const curveFirst = [
     "1. Play OP18-034 Franky for 6 DON!!.", "2. Use its On Play effect to play OP18-072 The Franky Family from your hand for free.", "3. With a Stage with a Cost of 5 already on your board, use Franky to Rest an opposing Character with a Cost of 6 or less.", "4. Activate The Franky Family's effect to K.O. your Stage, ideally Shark Submerge 3, and give the opposing Character −3000 Power.", "5. Use your Leader effect to play OP18-077 White Hobby Horse 1.", "6. Activate White Hobby Horse 1 to give Franky Rush: Character, then immediately attack the opposing Character.",
     "This second combination lets you control the opposing board while developing a 7000-Power Character and a 6000-Power Blocker."
   ]},
-  { title: "9 DON!! — Adapt to the Board and Matchup", cards: [franky, sanjiPudding, luffy, sunny], paragraphs: [
+  { title: "9 DON!! — Adapt to the Board and Matchup", cards: [franky, sanjiPudding, luffy, sunny], desktopTwoColumns: true, rows: [
+    { cards: [franky, sanjiPudding], separators: ["+"] },
+    { cards: [luffy, sunny], alignWithConnector: true }
+  ], paragraphs: [
     "Adapt your game plan to the board and the matchup.", "Repeat the previous turn's combos if you need to keep controlling the opposing board.", "Play OP18-034 Franky with EB02-035 Sanji & Pudding to develop two 7000-Power Characters for only 6 DON!! and prepare your Restand Combos.", "Play OP18-118 Monkey.D.Luffy if you need to neutralize an important opposing Character, regardless of its Cost.",
     "Monkey.D.Luffy also lets you set up to three DON!! Active and Restand a Water Seven card at the end of your turn. You can use this effect on Monkey.D.Luffy itself, Franky, or Zoro & Sogeking to protect them from opposing attacks.",
     "At this point in the game, you also want to have OP18-075 Thousand Sunny available so you can start making additional attacks."
   ]},
-  { title: "10 DON!! — Late Game", cards: [franky, sanjiPudding, luffy, sunny], paragraphs: [
+  { title: "10 DON!! — Late Game", cards: [franky, sanjiPudding, luffy, sunny], desktopTwoColumns: true, rows: [
+    { cards: [franky, sanjiPudding], separators: ["+"] },
+    { cards: [luffy, sunny], alignWithConnector: true }
+  ], paragraphs: [
     "Keep developing or controlling the board as the situation calls for, while preparing your Restand Combos.",
     "If you have two Sanji & Pudding on the board and their effects are still available, you can fully offset the DON!! −2 from activating Thousand Sunny by setting two DON!! Active.",
     "You can also chain multiple Thousand Sunny activations during the same turn to make additional 7000-Power attacks and set up lethal.",
@@ -145,7 +151,10 @@ const curveSecond = [
     "The DON!! set Active by Zoro & Sogeking can also let you play Searchers to replenish your resources.",
     "Be careful not to run out of cards in hand by chaining Board Control combos. Iceburg is especially useful at this point because it can find new Combo Pieces or up to 6000 Counter from your Stages."
   ]},
-  { title: "10 DON!! — Adapt Your Late Game", cards: [franky, sanjiPudding, luffy, sunny], connectors: ["+"], paragraphs: [
+  { title: "10 DON!! — Adapt Your Late Game", cards: [franky, sanjiPudding, luffy, sunny], desktopTwoColumns: true, rows: [
+    { cards: [franky, sanjiPudding], separators: ["+"] },
+    { cards: [luffy, sunny], alignWithConnector: true }
+  ], paragraphs: [
     "Adapt your game plan to the matchup:",
     "Play OP18-034 Franky with EB02-035 Sanji & Pudding to develop two 7000-Power Characters and prepare your Restand Combos.",
     "Play OP18-118 Monkey.D.Luffy if you need to neutralize an important opposing Character.",
@@ -354,9 +363,9 @@ const renderText = (text) => text.split(/(\*\*.*?\*\*)/g);
         <h3>{heading}</h3>
         {curve.map((item) => <article class="curve-item">
           <strong>{item.title}</strong>
-          <div class:list={["curve-content", { "options-layout": item.rows }]}>
-            <div class={`card-set ${item.cards.length === 1 ? 'one' : ''} ${item.cards.length === 2 ? 'two' : ''} ${item.cards.length === 4 ? 'four' : ''} ${item.cards.length === 3 ? 'three' : ''} ${item.connectors?.length ? 'connected' : ''} ${item.rows ? 'option-rows' : ''}`}>
-              {item.rows ? item.rows.map((row) => <><div class:list={["option-row", { "compact-option-row": row.cards.length > 3, "single-card-row": row.cards.length === 1 }]}>{row.cards.map((entry, index) => <><button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>{row.separators?.[index] && <span class="connector">{row.separators[index]}</span>}</>)}</div>{row.afterSeparator && <div class="option-row-separator">{row.afterSeparator}</div>}</>) : item.cards.map((entry, index) => <>{index > 0 && item.connectors?.[index - 1] && <span class="connector">{item.connectors[index - 1]}</span>}<button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button></>)}
+          <div class:list={["curve-content", { "options-layout": item.rows && !item.desktopTwoColumns }]}>
+            <div class={`card-set ${item.cards.length === 1 ? 'one' : ''} ${item.cards.length === 2 ? 'two' : ''} ${item.cards.length === 4 ? 'four' : ''} ${item.cards.length === 3 ? 'three' : ''} ${item.connectors?.length ? 'connected' : ''} ${item.rows ? 'option-rows' : ''} ${item.desktopTwoColumns ? 'desktop-two-columns' : ''} ${item.rows?.some((row) => row.afterSeparator) ? 'has-row-separator' : ''}`}>
+              {item.rows ? item.rows.map((row) => <><div class:list={["option-row", { "compact-option-row": row.cards.length > 3, "single-card-row": row.cards.length === 1, "align-with-connector": row.alignWithConnector }]}>{row.cards.map((entry, index) => <><button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>{row.separators?.[index] && <span class="connector">{row.separators[index]}</span>}</>)}</div>{row.afterSeparator && <div class="option-row-separator">{row.afterSeparator}</div>}</>) : item.cards.map((entry, index) => <>{index > 0 && item.connectors?.[index - 1] && <span class="connector">{item.connectors[index - 1]}</span>}<button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button></>)}
             </div>
             <div class="curve-note">{item.paragraphs?.map((text) => <p>{renderText(text).map((part) => part.startsWith('**') && part.endsWith('**') ? <strong>{part.slice(2,-2)}</strong> : part)}</p>)}{item.bullets && <ul>{item.bullets.map((text) => <li>{renderText(text).map((part) => part.startsWith('**') && part.endsWith('**') ? <strong>{part.slice(2,-2)}</strong> : part)}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div>
           </div>
@@ -397,5 +406,10 @@ const renderText = (text) => text.split(/(\*\*.*?\*\*)/g);
   @media(max-width:760px){.curve-content .card-set.option-rows .option-row .mini-card img{width:72px;max-width:72px}.curve-content .card-set.option-rows .option-row.compact-option-row .mini-card img{width:52px;max-width:52px}}
   .curve-content .card-set.option-rows .option-row.single-card-row .mini-card img{width:120px;max-width:120px}
   @media(max-width:760px){.curve-content .card-set.option-rows .option-row.single-card-row .mini-card img{width:88px;max-width:88px}}
+  @media(min-width:761px){.curve-content .card-set.desktop-two-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start}.curve-content .card-set.option-rows.desktop-two-columns .option-row{grid-column:1/-1}}
+  @media(min-width:761px){.curve-content .card-set.desktop-two-columns .mini-card img{width:120px;max-width:120px}}
+  @media(min-width:761px){.curve-content .card-set.has-row-separator{width:max-content;max-width:100%;justify-self:start}}
+  @media(min-width:761px){.curve-content .card-set.desktop-two-columns .option-row.align-with-connector{gap:1.45rem}}
+  @media(max-width:760px){.curve-content .card-set.option-rows.desktop-two-columns{display:flex;flex-wrap:nowrap;gap:.3rem}.curve-content .card-set.option-rows.desktop-two-columns .option-row{display:contents}.curve-content .card-set.option-rows.desktop-two-columns .mini-card img{width:68px;max-width:68px}}
 </style>
 

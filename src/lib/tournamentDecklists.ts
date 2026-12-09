@@ -63,6 +63,7 @@ import { eb05EastNov29Nov30MoreDeckTemplates, eb05EastNov29Nov30MoreEntrySeeds }
 import { eb05EastDec02Dec03MoreDeckTemplates, eb05EastDec02Dec03MoreEntrySeeds } from "./eb05EastDec02Dec03More";
 import { eb05EastDec05DeckTemplates, eb05EastDec05EntrySeeds, eb05EastDec05Leaders } from "./eb05EastDec05";
 import { eb05EastDec05Dec06MoreDeckTemplates, eb05EastDec05Dec06MoreEntrySeeds } from "./eb05EastDec05Dec06More";
+import { eb05EastDec06MoreDeckTemplates, eb05EastDec06MoreEntrySeeds } from "./eb05EastDec06More";
 import { eb05EastDec04Dec05MoreDeckTemplates, eb05EastDec04Dec05MoreEntrySeeds } from "./eb05EastDec04Dec05More";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
@@ -72,6 +73,7 @@ import { eb05WestNov21Nov24DeckTemplates, eb05WestNov21Nov24EntrySeeds } from ".
 import { eb05WestNov27Nov29MoreDeckTemplates, eb05WestNov27Nov29MoreEntrySeeds } from "./eb05WestNov27Nov29More";
 import { eb05WestNov30Dec03MoreDeckTemplates, eb05WestNov30Dec03MoreEntrySeeds } from "./eb05WestNov30Dec03More";
 import { eb05WestDec04Dec06DeckTemplates, eb05WestDec04Dec06EntrySeeds } from "./eb05WestDec04Dec06";
+import { eb05WestDec06AdditionalDeckTemplates, eb05WestDec06AdditionalEntrySeeds } from "./eb05WestDec06Additional";
 
 export const tournamentDecklistSampleMode = true;
 
@@ -899,6 +901,7 @@ const deckTemplates = {
  ...eb05EastDec02Dec03MoreDeckTemplates,
  ...eb05EastDec05DeckTemplates,
  ...eb05EastDec05Dec06MoreDeckTemplates,
+ ...eb05EastDec06MoreDeckTemplates,
  ...eb05EastDec04Dec05MoreDeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
@@ -908,6 +911,7 @@ const deckTemplates = {
  ...eb05WestNov27Nov29MoreDeckTemplates,
  ...eb05WestNov30Dec03MoreDeckTemplates,
  ...eb05WestDec04Dec06DeckTemplates,
+ ...eb05WestDec06AdditionalDeckTemplates,
 	"shanks-op17-east-pao-aug22-hori": [
 		{ code: "OP17-020", name: "Shanks", count: 1, img: "/Cards/OP17/New OP17/OP17-020.jpg", role: "Leader" },
 		{ code: "OP12-034", name: "Perona", count: 3, img: "/Cards/OP12/OP12-034.jpg", role: "Character" },
@@ -15730,6 +15734,7 @@ const entrySeeds = [
  ...eb05EastDec02Dec03MoreEntrySeeds,
  ...eb05EastDec05EntrySeeds,
  ...eb05EastDec05Dec06MoreEntrySeeds,
+ ...eb05EastDec06MoreEntrySeeds,
  ...eb05EastDec04Dec05MoreEntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
@@ -15739,6 +15744,7 @@ const entrySeeds = [
  ...eb05WestNov27Nov29MoreEntrySeeds,
  ...eb05WestNov30Dec03MoreEntrySeeds,
  ...eb05WestDec04Dec06EntrySeeds,
+ ...eb05WestDec06AdditionalEntrySeeds,
 	{
 		format: "op17",
 		region: "east",
