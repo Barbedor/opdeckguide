@@ -64,6 +64,7 @@ import { eb05EastDec02Dec03MoreDeckTemplates, eb05EastDec02Dec03MoreEntrySeeds }
 import { eb05EastDec05DeckTemplates, eb05EastDec05EntrySeeds, eb05EastDec05Leaders } from "./eb05EastDec05";
 import { eb05EastDec05Dec06MoreDeckTemplates, eb05EastDec05Dec06MoreEntrySeeds } from "./eb05EastDec05Dec06More";
 import { eb05EastDec06MoreDeckTemplates, eb05EastDec06MoreEntrySeeds } from "./eb05EastDec06More";
+import { eb05EastDec08Dec09DeckTemplates, eb05EastDec08Dec09EntrySeeds } from "./eb05EastDec08Dec09";
 import { eb05EastDec04Dec05MoreDeckTemplates, eb05EastDec04Dec05MoreEntrySeeds } from "./eb05EastDec04Dec05More";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
@@ -902,6 +903,7 @@ const deckTemplates = {
  ...eb05EastDec05DeckTemplates,
  ...eb05EastDec05Dec06MoreDeckTemplates,
  ...eb05EastDec06MoreDeckTemplates,
+ ...eb05EastDec08Dec09DeckTemplates,
  ...eb05EastDec04Dec05MoreDeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
@@ -15735,6 +15737,7 @@ const entrySeeds = [
  ...eb05EastDec05EntrySeeds,
  ...eb05EastDec05Dec06MoreEntrySeeds,
  ...eb05EastDec06MoreEntrySeeds,
+ ...eb05EastDec08Dec09EntrySeeds,
  ...eb05EastDec04Dec05MoreEntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
