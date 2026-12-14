@@ -9,6 +9,7 @@ const manualCardOverrides = {
 		"eb06-001 monkey.d.luffy": { code: "EB06-001", name: "Monkey.D.Luffy", color: "Red / Black" },
 		"eb06-003 shanks": { code: "EB06-003", name: "Shanks", color: "Red" },
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
+		"eb06-008 luck.roux": { code: "EB06-008", name: "Lucky.Roux", color: "Red", smallUrl: "/Cards/EB06/EB06-008 Lucky.Roux_small.webp" },
 		"eb06-009 roronoa zoro": { code: "EB06-009", name: "Roronoa Zoro", color: "Red" },
 		"eb06-016 kuro": { code: "EB06-016", name: "Kuro", color: "Green" },
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },

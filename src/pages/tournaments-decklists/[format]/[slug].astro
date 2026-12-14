@@ -76,6 +76,13 @@ const deckGuideHref = entry.leader.code === "OP18-079"
 		? "/deck-guides/boa-hancock-op14-format-op17/"
 		: entry.leader.href;
 const showDeckGuideButton = !isNami && !isCrocodileOp14 && !isMonkeyDLuffySt29 && !isEnelOp05 && !isOp17Sengoku && !leaderSlugsWithoutMatchingGuide.has(entry.leader.slug) && !entry.hideDeckGuide && (isOp17LuffyAce || isOp17BoaHancock || (entry.leader.code !== "OP15-058" && Boolean(deckGuideHref) && deckGuideHref !== "/deck-guides/"));
+const tournamentFullNames: Record<string, string> = {
+	CS: "Championship",
+	BCF: "Bandai Card Games Fest",
+	"TH Final": "Thailand Final",
+	"HK Final": "Hong Kong Final",
+};
+const tournamentDisplayName = tournamentFullNames[entry.eventType] ?? entry.eventType;
 const expandSimLines = (count, code) => {
 	const lines = [];
 	let remaining = count;
@@ -126,7 +133,7 @@ const hasAffiliateCards = entry.cards.some((card) => getAffiliateCard(card.code)
 		<div class="container detail-meta-grid">
 			<div class="detail-meta-card">
 				<span class="meta-label">Tournament</span>
-				<strong>{entry.eventType}</strong>
+				<strong>{tournamentDisplayName}</strong>
 			</div>
 			<div class="detail-meta-card">
 				<span class="meta-label">Format</span>

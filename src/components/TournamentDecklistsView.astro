@@ -29,6 +29,9 @@ const eventTypeMeta = {
 	"Heroines Battle": { short: "HB", color: "#f178bd", soft: "rgba(241, 120, 189, 0.2)" },
 	"Pirate Party": { short: "PP", color: "#C49A3A", soft: "rgba(92, 58, 33, 0.48)", pirate: true },
 	Championship: { short: "CS", color: "#ffd257", soft: "rgba(255, 210, 87, 0.18)", championship: true },
+	CS: { short: "CS", color: "#ffd700", soft: "rgba(255, 215, 0, 0.18)", kingCs: true },
+	"Thailand Final": { short: "TH", color: "#2d2a4a", soft: "rgba(45, 42, 74, 0.2)", thailand: true },
+	"HK Final": { short: "HK", color: "#de2910", soft: "rgba(222, 41, 16, 0.2)", hongKong: true },
 	"Flame-Flame Phase1": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
 	"Flame-Flame FC": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
 	"Flame-Flame+LCQ": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
@@ -235,8 +238,11 @@ const getFormatHref = (slug) =>
 										data-event-pirate={event.pirate ? "true" : undefined}
 										data-event-championship={event.championship ? "true" : undefined}
 										data-event-store-cs={event.storeCs ? "true" : undefined}
+						data-event-king-cs={event.kingCs ? "true" : undefined}
+						data-event-thailand={event.thailand ? "true" : undefined}
+						data-event-hong-kong={event.hongKong ? "true" : undefined}
 									>
-										<span class:list={["event-pill", { "flame-pill": event.flame, "pirate-party-pill": event.pirate, "championship-pill": event.championship, "store-cs-pill": event.storeCs }]} style={`--pill:${event.color}; --pill-soft:${event.soft};`}>{event.short}</span>
+						<span class:list={["event-pill", { "flame-pill": event.flame, "pirate-party-pill": event.pirate, "championship-pill": event.championship, "store-cs-pill": event.storeCs, "king-cs-pill": event.kingCs, "thailand-pill": event.thailand, "hong-kong-pill": event.hongKong }]} style={`--pill:${event.color}; --pill-soft:${event.soft};`}>{event.short}</span>
 										<span class="event-option-name">{event.name}</span>
 									</button>
 								))
@@ -290,8 +296,8 @@ const getFormatHref = (slug) =>
 								</span>
 							</span>
 							<span class="row-type">
-								<span class:list={["event-pill", "mobile-only", { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{eventMeta.short}</span>
-								<span class:list={["event-pill", "event-pill-full", "desktop-only", { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{entry.eventType}</span>
+							<span class:list={["event-pill", "mobile-only", { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs, "king-cs-pill": eventMeta.kingCs, "thailand-pill": eventMeta.thailand, "hong-kong-pill": eventMeta.hongKong }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{eventMeta.short}</span>
+							<span class:list={["event-pill", "event-pill-full", "desktop-only", { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs, "king-cs-pill": eventMeta.kingCs, "thailand-pill": eventMeta.thailand, "hong-kong-pill": eventMeta.hongKong }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{entry.eventType}</span>
 							</span>
 							<span class="row-place desktop-only">{entry.placement}</span>
 						</a>
@@ -533,8 +539,11 @@ const getFormatHref = (slug) =>
 			const pirateClass = option.dataset.eventPirate === "true" ? " pirate-party-pill" : "";
 			const championshipClass = option.dataset.eventChampionship === "true" ? " championship-pill" : "";
 			const storeCsClass = option.dataset.eventStoreCs === "true" ? " store-cs-pill" : "";
+			const kingCsClass = option.dataset.eventKingCs === "true" ? " king-cs-pill" : "";
+			const thailandClass = option.dataset.eventThailand === "true" ? " thailand-pill" : "";
+			const hongKongClass = option.dataset.eventHongKong === "true" ? " hong-kong-pill" : "";
 			const name = option.querySelector(".event-option-name")?.textContent ?? option.dataset.eventOptionValue ?? "";
-			eventFilterLabel.innerHTML = `<span class="event-pill${flameClass}${pirateClass}${championshipClass}${storeCsClass}" style="--pill:${color}; --pill-soft:${soft};">${short}</span><span>${name}</span>`;
+			eventFilterLabel.innerHTML = `<span class="event-pill${flameClass}${pirateClass}${championshipClass}${storeCsClass}${kingCsClass}${thailandClass}${hongKongClass}" style="--pill:${color}; --pill-soft:${soft};">${short}</span><span>${name}</span>`;
 		};
 
 		const applyFilters = () => {
@@ -805,6 +814,27 @@ const getFormatHref = (slug) =>
 		margin-right: 0.28rem;
 		font-size: 0.84rem;
 		line-height: 1;
+	}
+
+	.king-cs-pill {
+		border-color: #fff06a;
+		background: linear-gradient(135deg, #fff15a 0%, #ffd700 55%, #e5a900 100%);
+		color: #3b2b00;
+		box-shadow: 0 0 10px rgba(255, 215, 0, 0.3), inset 0 1px 0 rgba(255, 255, 220, 0.7);
+	}
+
+	.thailand-pill {
+		border-color: #f4f5f8;
+		background: linear-gradient(to bottom, #a51931 0 16.66%, #f4f5f8 16.66% 33.33%, #2d2a4a 33.33% 66.66%, #f4f5f8 66.66% 83.33%, #a51931 83.33% 100%);
+		color: #fff;
+		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+	}
+
+	.hong-kong-pill {
+		border-color: #fff;
+		background: #de2910;
+		color: #fff;
+		box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
 	}
 
 	.store-cs-pill {

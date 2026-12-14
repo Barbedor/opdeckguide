@@ -65,6 +65,7 @@ import { eb05EastDec05DeckTemplates, eb05EastDec05EntrySeeds, eb05EastDec05Leade
 import { eb05EastDec05Dec06MoreDeckTemplates, eb05EastDec05Dec06MoreEntrySeeds } from "./eb05EastDec05Dec06More";
 import { eb05EastDec06MoreDeckTemplates, eb05EastDec06MoreEntrySeeds } from "./eb05EastDec06More";
 import { eb05EastDec08Dec09DeckTemplates, eb05EastDec08Dec09EntrySeeds } from "./eb05EastDec08Dec09";
+import { eb05EastDec11Dec13DeckTemplates, eb05EastDec11Dec13EntrySeeds } from "./eb05EastDec11Dec13";
 import { eb05EastDec04Dec05MoreDeckTemplates, eb05EastDec04Dec05MoreEntrySeeds } from "./eb05EastDec04Dec05More";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
@@ -74,6 +75,8 @@ import { eb05WestNov21Nov24DeckTemplates, eb05WestNov21Nov24EntrySeeds } from ".
 import { eb05WestNov27Nov29MoreDeckTemplates, eb05WestNov27Nov29MoreEntrySeeds } from "./eb05WestNov27Nov29More";
 import { eb05WestNov30Dec03MoreDeckTemplates, eb05WestNov30Dec03MoreEntrySeeds } from "./eb05WestNov30Dec03More";
 import { eb05WestDec04Dec06DeckTemplates, eb05WestDec04Dec06EntrySeeds } from "./eb05WestDec04Dec06";
+import { eb05WestDec10Dec12DeckTemplates, eb05WestDec10Dec12EntrySeeds } from "./eb05WestDec10Dec12";
+import { eb05WestDec06Dec10MoreDeckTemplates, eb05WestDec06Dec10MoreEntrySeeds } from "./eb05WestDec06Dec10More";
 import { eb05WestDec06AdditionalDeckTemplates, eb05WestDec06AdditionalEntrySeeds } from "./eb05WestDec06Additional";
 
 export const tournamentDecklistSampleMode = true;
@@ -535,6 +538,15 @@ const leaderIndex = {
 		imageSrc: "/assets/guides/dracule-mihawk-op14.png",
 		href: "/deck-guides/dracule-mihawk-op14-in-format-op17/",
 	},
+	"mihawk-p163": {
+		slug: "mihawk-p163",
+		name: "Dracule Mihawk",
+		code: "P-163",
+		format: "eb05-op18",
+		color: "Green",
+		imageSrc: "/assets/guides/Dracule Mihawk P-163.png",
+		href: "/deck-guides/",
+	},
 	"g-mihawk-op14": {
 		slug: "g-mihawk-op14",
 		name: "Dracule Mihawk",
@@ -904,6 +916,7 @@ const deckTemplates = {
  ...eb05EastDec05Dec06MoreDeckTemplates,
  ...eb05EastDec06MoreDeckTemplates,
  ...eb05EastDec08Dec09DeckTemplates,
+ ...eb05EastDec11Dec13DeckTemplates,
  ...eb05EastDec04Dec05MoreDeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
@@ -913,6 +926,8 @@ const deckTemplates = {
  ...eb05WestNov27Nov29MoreDeckTemplates,
  ...eb05WestNov30Dec03MoreDeckTemplates,
  ...eb05WestDec04Dec06DeckTemplates,
+ ...eb05WestDec10Dec12DeckTemplates,
+ ...eb05WestDec06Dec10MoreDeckTemplates,
  ...eb05WestDec06AdditionalDeckTemplates,
 	"shanks-op17-east-pao-aug22-hori": [
 		{ code: "OP17-020", name: "Shanks", count: 1, img: "/Cards/OP17/New OP17/OP17-020.jpg", role: "Leader" },
@@ -15738,6 +15753,7 @@ const entrySeeds = [
  ...eb05EastDec05Dec06MoreEntrySeeds,
  ...eb05EastDec06MoreEntrySeeds,
  ...eb05EastDec08Dec09EntrySeeds,
+ ...eb05EastDec11Dec13EntrySeeds,
  ...eb05EastDec04Dec05MoreEntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
@@ -15747,6 +15763,8 @@ const entrySeeds = [
  ...eb05WestNov27Nov29MoreEntrySeeds,
  ...eb05WestNov30Dec03MoreEntrySeeds,
  ...eb05WestDec04Dec06EntrySeeds,
+ ...eb05WestDec10Dec12EntrySeeds,
+ ...eb05WestDec06Dec10MoreEntrySeeds,
  ...eb05WestDec06AdditionalEntrySeeds,
 	{
 		format: "op17",
