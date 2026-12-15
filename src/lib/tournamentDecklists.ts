@@ -76,6 +76,7 @@ import { eb05WestNov27Nov29MoreDeckTemplates, eb05WestNov27Nov29MoreEntrySeeds }
 import { eb05WestNov30Dec03MoreDeckTemplates, eb05WestNov30Dec03MoreEntrySeeds } from "./eb05WestNov30Dec03More";
 import { eb05WestDec04Dec06DeckTemplates, eb05WestDec04Dec06EntrySeeds } from "./eb05WestDec04Dec06";
 import { eb05WestDec10Dec12DeckTemplates, eb05WestDec10Dec12EntrySeeds } from "./eb05WestDec10Dec12";
+import { eb05WestDec12Dec13DeckTemplates, eb05WestDec12Dec13EntrySeeds } from "./eb05WestDec12Dec13";
 import { eb05WestDec06Dec10MoreDeckTemplates, eb05WestDec06Dec10MoreEntrySeeds } from "./eb05WestDec06Dec10More";
 import { eb05WestDec06AdditionalDeckTemplates, eb05WestDec06AdditionalEntrySeeds } from "./eb05WestDec06Additional";
 
@@ -927,6 +928,7 @@ const deckTemplates = {
  ...eb05WestNov30Dec03MoreDeckTemplates,
  ...eb05WestDec04Dec06DeckTemplates,
  ...eb05WestDec10Dec12DeckTemplates,
+	...eb05WestDec12Dec13DeckTemplates,
  ...eb05WestDec06Dec10MoreDeckTemplates,
  ...eb05WestDec06AdditionalDeckTemplates,
 	"shanks-op17-east-pao-aug22-hori": [
@@ -15764,6 +15766,7 @@ const entrySeeds = [
  ...eb05WestNov30Dec03MoreEntrySeeds,
  ...eb05WestDec04Dec06EntrySeeds,
  ...eb05WestDec10Dec12EntrySeeds,
+	...eb05WestDec12Dec13EntrySeeds,
  ...eb05WestDec06Dec10MoreEntrySeeds,
  ...eb05WestDec06AdditionalEntrySeeds,
 	{

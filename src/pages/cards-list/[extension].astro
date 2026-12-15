@@ -21,7 +21,7 @@ const cards = getCardsForExtension(extension);
 const initialBatch = 96;
 const initialCards = cards.slice(0, initialBatch);
 const remainingCards = cards.slice(initialBatch);
-const revealPageConfigs = {
+const extensionPageConfigs = {
 	EB06: {
 		badgeLabel: "EB-06",
 		displayLabel: "EB-06 East Blue",
@@ -72,30 +72,30 @@ const revealPageConfigs = {
 	ST37: {
 		badgeLabel: "ST37",
 		displayLabel: "ST37 Alabasta Starter Deck",
-		title: "ST37 Alabasta Mugiwara Card List",
+		title: "ST37 Alabasta Starter Deck Card List | One Piece Card Game",
 		description:
-		"Browse the ST37 Alabasta Starter Deck cards for the One Piece Card Game, centered on the Mugiwara during the Alabasta arc.",
+		"Browse the complete ST37 Alabasta Starter Deck card list for the One Piece Card Game, featuring the Straw Hat Crew, Vivi, Karoo and Alabasta.",
 		intro:
-			"The ST37 Starter Deck revisits the Alabasta saga through the Straw Hat Crew and their allies. Its cards feature characters connected to the kingdom and Luffy's journey there.",
-		faqIntro: "Quick answers about the ST37 Starter Deck cards page.",
-		faqCards: "This page lists the cards currently available from the ST37 Alabasta Starter Deck.",
-		faqSecondaryTitle: "What is the ST37 Starter Deck centered on?",
+			"ST37 brings Luffy and the Straw Hat Crew together with Vivi, Karoo and allies from the Alabasta kingdom in the One Piece Card Game.",
+		faqIntro: "Answers about the complete ST37 Alabasta Starter Deck card list.",
+		faqCards: "The complete ST37 card list includes all 17 numbered cards from the Alabasta Starter Deck, including its Leader, Characters and Events.",
+		faqSecondaryTitle: "Which characters are featured in ST37?",
 		faqSecondaryAnswer:
-			"ST37 is centered on the Mugiwara, also known as the Straw Hat Crew, during the Alabasta arc.",
+			"The deck features Luffy and the Straw Hat Crew alongside Vivi, Karoo and other characters connected to Alabasta.",
 	},
 	ST38: {
 		badgeLabel: "ST38",
-		displayLabel: "ST38 Alabasta Starter Deck",
-		title: "ST38 Alabasta Baroque Works Card List",
+		displayLabel: "ST38 Baroque Works Starter Deck",
+		title: "ST38 Baroque Works Starter Deck Card List | One Piece Card Game",
 		description:
-		"Browse the ST38 Alabasta Starter Deck cards for the One Piece Card Game, centered on Baroque Works during the Alabasta arc.",
+		"Browse the complete ST38 Baroque Works Starter Deck card list for the One Piece Card Game, featuring Crocodile and agents from Alabasta.",
 		intro:
-			"The ST38 Starter Deck is themed around Baroque Works and its agents in the Alabasta saga. Its cards bring Crocodile's organization and the people caught up in its plans into focus.",
-		faqIntro: "Quick answers about the ST38 Starter Deck cards page.",
-		faqCards: "This page lists the cards currently available from the ST38 Alabasta Starter Deck.",
-		faqSecondaryTitle: "What is the ST38 Starter Deck centered on?",
+			"The ST38 Baroque Works Starter Deck brings Crocodile's organization and its agents into the One Piece Card Game, drawing on the Alabasta saga.",
+		faqIntro: "Answers about the complete ST38 Baroque Works Starter Deck card list.",
+		faqCards: "The complete ST38 card list includes all 17 numbered cards from the Baroque Works Starter Deck, including its Leader, Characters and Events.",
+		faqSecondaryTitle: "What is featured in the ST38 Baroque Works deck?",
 		faqSecondaryAnswer:
-			"ST38 is centered on Baroque Works and its characters during the Alabasta arc.",
+			"The deck features Crocodile, Baroque Works agents and characters connected to the Alabasta saga.",
 	},
 };
 
@@ -159,17 +159,17 @@ const extensionThemeDescriptions: Record<string, string> = {
 	ST34: "The Charlotte Katakuri Starter Deck returns to Totto Land and the Big Mom Pirates. Katakuri and the crew around him anchor this deck's theme.",
 	ST35: "The Sabo Starter Deck centers on the Revolutionary Army chief of staff and his allies. Its red-and-black theme reflects their fight against the World Government.",
 	ST36: "The Eustass Captain Kid Starter Deck features the Kid Pirates and their captain's fierce rivalry with other Supernovas. Its theme draws on the ambitions and battles of Wano's pirate generation.",
-	ST37: "The ST37 Starter Deck revisits the Alabasta saga through the Straw Hat Crew and their allies. Its cards feature characters connected to the kingdom and Luffy's journey there.",
-	ST38: "The ST38 Starter Deck is themed around Baroque Works and its agents in the Alabasta saga. Its cards bring Crocodile's organization and the people caught up in its plans into focus.",
+	ST37: "ST37 brings Luffy and the Straw Hat Crew together with Vivi, Karoo and allies from the Alabasta kingdom in the One Piece Card Game.",
+	ST38: "The ST38 Baroque Works Starter Deck brings Crocodile's organization and its agents into the One Piece Card Game, drawing on the Alabasta saga.",
 	P: "Promo cards bring together special releases from One Piece Card Game events, campaigns, and products. They feature characters, artwork, and game pieces distributed outside standard booster sets.",
 };
 
-const revealPageConfig = revealPageConfigs[extension.toUpperCase()] ?? null;
-const extensionLabel = revealPageConfig?.displayLabel ?? (extension === "P" ? "Promo" : extension);
-const heroBadgeLabel = revealPageConfig?.badgeLabel ?? extensionLabel;
-const heroIntro = revealPageConfig?.intro ?? extensionThemeDescriptions[extension.toUpperCase()] ?? `${extensionLabel} brings together characters and stories from One Piece in the One Piece Card Game.`;
-const isReleasedFullList = ["EB05", "OP18"].includes(extension.toUpperCase());
-const isLeakPage = Boolean(revealPageConfig) && !isReleasedFullList;
+const extensionPageConfig = extensionPageConfigs[extension.toUpperCase()] ?? null;
+const extensionLabel = extensionPageConfig?.displayLabel ?? (extension === "P" ? "Promo" : extension);
+const heroBadgeLabel = extensionPageConfig?.badgeLabel ?? extensionLabel;
+const heroIntro = extensionPageConfig?.intro ?? extensionThemeDescriptions[extension.toUpperCase()] ?? `${extensionLabel} brings together characters and stories from One Piece in the One Piece Card Game.`;
+const isReleasedFullList = ["EB05", "OP18", "ST37", "ST38"].includes(extension.toUpperCase());
+const isLeakPage = Boolean(extensionPageConfig) && !isReleasedFullList;
 const isEb05GridPage = extension.toUpperCase() === "EB05";
 const useExpandedMobileCardGrid = (!isLeakPage || isEb05GridPage) && /^(OP|EB)/i.test(extension.toUpperCase());
 const op17AffiliateEditionsByCode = {
@@ -307,6 +307,18 @@ const leakCardDetails = {
 				keyword("on-your-opponents-attack", "On Your Opponent's Attack"),
 				" You may trash this Character: Trash up to 1 of your opponent's Characters with 6000 power or less.",
 			],
+		],
+	},
+	"EB06-013": {
+		rarity: "Common",
+		stats: "Green Character / Cost 2 / Strike / Power 1000",
+		traits: "East Blue / Alvida Pirates",
+		counter: "+1000",
+		effectLines: [
+			[
+				"If your {East Blue} type Character other than this Character would be removed from the field by your opponent's effect, you may rest this Character instead.",
+			],
+			[keyword("blocker", "Blocker")],
 		],
 	},
 	"EB06-017": {
@@ -4029,8 +4041,8 @@ const eb05GridCards = isEb05GridPage
 	: [];
 const initialEb05GridCards = eb05GridCards.slice(0, initialBatch);
 const remainingEb05GridCards = eb05GridCards.slice(initialBatch);
-const isOp18GridPage = extension.toUpperCase() === "OP18";
-const op18GridCards = isOp18GridPage
+const isReleasedGridPage = ["OP18", "ST37", "ST38"].includes(extension.toUpperCase());
+const releasedGridCards = isReleasedGridPage
 	? cards.flatMap((card) => [
 			{ ...card, variants: [] },
 			...(card.variants ?? [])
@@ -4043,15 +4055,15 @@ const op18GridCards = isOp18GridPage
 				})),
 		])
 	: [];
-const initialOp18GridCards = op18GridCards.slice(0, initialBatch);
-const remainingOp18GridCards = op18GridCards.slice(initialBatch);
+const initialReleasedGridCards = releasedGridCards.slice(0, initialBatch);
+const remainingReleasedGridCards = releasedGridCards.slice(initialBatch);
 
 const title = isLeakPage
-	? revealPageConfig.title
-	: revealPageConfig?.title ?? `${extensionLabel} Card List | One Piece Card Game`;
+	? extensionPageConfig.title
+	: extensionPageConfig?.title ?? `${extensionLabel} Card List | One Piece Card Game`;
 const description = isLeakPage
-	? revealPageConfig.description
-	: revealPageConfig?.description ?? `${extensionLabel} cards from the One Piece Card Game, including its Leaders, Characters, Events, and other cards.`;
+	? extensionPageConfig.description
+	: extensionPageConfig?.description ?? `${extensionLabel} cards from the One Piece Card Game, including its Leaders, Characters, Events, and other cards.`;
 ---
 
 <MainLayout title={title} description={description}>
@@ -4073,8 +4085,8 @@ const description = isLeakPage
 							? `${leakCount} officially revealed cards currently available on this page.`
 							: isEb05GridPage
 								? `${eb05GridCards.length} cards available in this extension.`
-								: isOp18GridPage
-									? `${op18GridCards.length} cards available in this extension.`
+								: isReleasedGridPage
+									? `${releasedGridCards.length} cards available in this extension.`
 							: `${cards.length} cards available in this extension.`}
 					</p>
 				</div>
@@ -4179,8 +4191,8 @@ const description = isLeakPage
 					>
 						{(isEb05GridPage
 							? initialEb05GridCards
-							: isOp18GridPage
-								? initialOp18GridCards
+							: isReleasedGridPage
+								? initialReleasedGridCards
 								: initialCards).map((card) => {
 			const affiliateCard = isEb05GridPage
 				? card.edition || /\/(?:SP|ALT|MANGA)\s/i.test(card.fullUrl ?? "")
@@ -4228,15 +4240,15 @@ const description = isLeakPage
 					</div>
 					{(isEb05GridPage
 						? remainingEb05GridCards
-						: isOp18GridPage
-							? remainingOp18GridCards
+						: isReleasedGridPage
+							? remainingReleasedGridCards
 							: remainingCards).length > 0 && (
 						<div class="load-more">
 							<button type="button" class="btn btn-secondary" data-load-more>Load more cards</button>
 							<p>{(isEb05GridPage
 								? remainingEb05GridCards
-								: isOp18GridPage
-									? remainingOp18GridCards
+								: isReleasedGridPage
+									? remainingReleasedGridCards
 									: remainingCards).length} more cards available</p>
 						</div>
 					)}
@@ -4250,24 +4262,24 @@ const description = isLeakPage
 			<div class="section-header faq-header">
 				<div>
 					<h2>{extensionLabel} FAQ</h2>
-					<p>{revealPageConfig.faqIntro}</p>
+					<p>{extensionPageConfig.faqIntro}</p>
 				</div>
 			</div>
 			<div class="faq-grid">
 				<article class="faq-card">
 					<h3>{isLeakPage ? `What is ${extensionLabel} about?` : `What is included in ${extensionLabel}?`}</h3>
 					<p>
-						{revealPageConfig.faqCards}
+						{extensionPageConfig.faqCards}
 					</p>
 				</article>
 				<article class="faq-card">
-					<h3>{revealPageConfig.faqSecondaryTitle}</h3>
-					<p>{revealPageConfig.faqSecondaryAnswer}</p>
+					<h3>{extensionPageConfig.faqSecondaryTitle}</h3>
+					<p>{extensionPageConfig.faqSecondaryAnswer}</p>
 				</article>
-				{isLeakPage && revealPageConfig.faqTertiaryTitle && (
+				{isLeakPage && extensionPageConfig.faqTertiaryTitle && (
 					<article class="faq-card">
-						<h3>{revealPageConfig.faqTertiaryTitle}</h3>
-						<p>{revealPageConfig.faqTertiaryAnswer}</p>
+						<h3>{extensionPageConfig.faqTertiaryTitle}</h3>
+						<p>{extensionPageConfig.faqTertiaryAnswer}</p>
 					</article>
 				)}
 			</div>
@@ -4290,8 +4302,8 @@ const description = isLeakPage
 			? []
 			: isEb05GridPage
 				? remainingEb05GridCards
-				: isOp18GridPage
-					? remainingOp18GridCards
+				: isReleasedGridPage
+					? remainingReleasedGridCards
 					: remainingCards,
 		cardsListAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListAffiliateCards,
 		cardsListOnlyAffiliateCards: isLeakPage && !isEb05GridPage ? {} : cardsListOnlyAffiliateCards,
