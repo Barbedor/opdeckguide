@@ -16,6 +16,7 @@ const manualCardOverrides = {
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
 		"eb06-022 arlong": { code: "EB06-022", name: "Arlong", color: "Blue" },
 		"eb06-024 buggy": { code: "EB06-024", name: "Buggy", color: "Blue" },
+		"eb06-025 hatchan": { code: "EB06-025", name: "Hatchan", color: "Blue" },
 		"eb06-033 kaya and merry": { code: "EB06-033", name: "Kaya and Merry", color: "Purple" },
 		"eb06-037 smoker": { code: "EB06-037", name: "Smoker", color: "Purple" },
 		"eb06-042 usopp's pirate crew": { code: "EB06-042", name: "Usopp's Pirate Crew", color: "Black" },
