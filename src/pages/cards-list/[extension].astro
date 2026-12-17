@@ -309,6 +309,16 @@ const leakCardDetails = {
 			],
 		],
 	},
+	"EB06-002": {
+		rarity: "Rare",
+		stats: "Red Character / Cost 4 / Strike / Power 1000",
+		traits: "East Blue / Straw Hat Crew",
+		counter: "+2000",
+		effectLines: [
+			["If you do not have a Character with 7000 base power or more, this card in your hand costs -2."],
+			[keyword("on-play", "On Play"), " This Character gains ", keyword("rush", "Rush"), " during this turn. Then, give up to 1 of your opponent's rested Characters -4000 power during this turn."],
+		],
+	},
 	"EB06-013": {
 		rarity: "Common",
 		stats: "Green Character / Cost 2 / Strike / Power 1000",
@@ -321,6 +331,12 @@ const leakCardDetails = {
 			[keyword("blocker", "Blocker")],
 		],
 	},
+	"EB06-0XX-ADIO": {
+		displayCode: "EB06-0XX",
+		stats: "Green Character / Cost 9 / Special / Power 10000",
+		traits: "ODYSSEY",
+		effectLines: [[keyword("on-play", "On Play"), " If your Leader has the {ODYSSEY} type, rest up to 1 of your opponent's Characters and K.O. up to 1 of your opponent's rested Characters with a cost of 5 or less. Then, up to 1 of your opponent's Characters will not become active in your opponent's next Refresh Phase."]],
+	},
 	"EB06-017": {
 		rarity: "Common",
 		stats: "Green Character / Cost 1 / Wisdom / Power 0",
@@ -332,6 +348,37 @@ const leakCardDetails = {
 				" Rest up to 1 of your opponent's Characters with a cost of 3 or less.",
 			],
 		],
+	},
+	"EB06-018": {
+		stats: "Green Character / Cost 5 / Wisdom / Power 3000",
+		traits: "ODYSSEY",
+		counter: "+1000",
+		effectLines: [
+			[keyword("on-play", "On Play"), " / ", keyword("on-ko", "On K.O."), " Look at 5 cards from the top of your deck; reveal up to 2 {ODYSSEY} type cards and add them to your hand. Then, place the rest at the bottom of your deck in any order."],
+			[keyword("activate-main", "Activate: Main"), " ", keyword("once-per-turn", "Once Per Turn"), " If you do not have another [Lim] Character with a base cost of 5, set up to 2 of your DON!! cards as active."],
+		],
+	},
+	"EB06-0XX-KRIEG": {
+		displayCode: "EB06-0XX",
+		stats: "Green Character / Cost 6 / Slash / Power 8000",
+		traits: "East Blue / Krieg Pirates",
+		effectLines: [
+			[keyword("blocker", "Blocker")],
+			[keyword("on-play", "On Play"), " You may trash 1 {East Blue} type card from your hand: Draw 2 cards and give up to 1 rested DON!! card from its owner's cost area to its owner's Leader or 1 of their Characters."],
+		],
+	},
+	"EB06-0XX-SPEAR": {
+		displayCode: "EB06-0XX",
+		stats: "Green Event / Cost 2",
+		traits: "East Blue / Krieg Pirates",
+		effectLines: [[keyword("main", "Main"), " Give up to 3 rested DON!! cards to 1 of your [Krieg] cards. Then, choose one: K.O. up to 1 of your opponent's rested Characters with a cost of 4 or less; or up to 1 of your opponent's rested Characters with a cost of 7 or less will not become active in your opponent's next Refresh Phase."]],
+	},
+	"EB06-0XX-MORGAN": {
+		displayCode: "EB06-0XX",
+		stats: "Red Character / Cost 5 / Slash / Power 6000",
+		traits: "East Blue / Navy",
+		counter: "+2000",
+		effectLines: [],
 	},
 	"EB06-022": {
 		rarity: "Super Rare",
@@ -364,6 +411,49 @@ const leakCardDetails = {
 		effectLines: [
 			[keyword("on-ko", "On K.O."), " Draw 2 cards and trash 1 card from your hand."],
 			[keyword("activate-main", "Activate: Main"), " You may trash this Character: Draw 2 cards and place 2 cards from your hand at the bottom of your deck in any order."],
+		],
+	},
+	"EB06-027": {
+		stats: "Blue Character / Cost 6 / Strike / Power 8000",
+		traits: "Dressrosa / Revolutionary Army",
+		effectLines: [
+			[keyword("blocker", "Blocker")],
+			[keyword("on-play", "On Play"), " If your Leader has the {Dressrosa} type, activate up to 1 {Dressrosa} type Event card with a cost of 4 or less from your hand."],
+		],
+	},
+	"EB06-034": {
+		rarity: "Common",
+		stats: "Purple Character / Cost 2 / Wisdom / Power 1000",
+		traits: "Former Roger Pirates",
+		counter: "+1000",
+		effectLines: [
+			["If your Leader's type includes {Roger Pirates}, this Character gains ", keyword("blocker", "Blocker"), "."],
+			[keyword("on-play", "On Play"), " If you have any DON!! cards given, add up to 1 DON!! card as rested from your DON!! deck."],
+		],
+	},
+	"EB06-036": {
+		rarity: "Rare",
+		stats: "Purple Character / Cost 7 / Slash / Power 9000",
+		traits: "Elbaph / Former Roger Pirates",
+		effectLines: [
+			[keyword("on-play", "On Play"), " If you have any DON!! cards given, add up to 1 DON!! card as rested from your DON!! deck. Then, add up to 1 card from the top of your opponent's Life cards to the owner's hand."],
+			[keyword("when-attacking", "When Attacking"), " Negate the effect of up to 1 of your opponent's Characters with 6000 power or less during this turn."],
+		],
+	},
+	"EB06-047": {
+		rarity: "Rare",
+		stats: "Black Character / Cost 1 / Strike / Power 0",
+		traits: "East Blue / Windmill Village",
+		counter: "+2000",
+		effectLines: [[keyword("activate-main", "Activate: Main"), " You may trash this Character: Play up to 1 [Monkey.D.Luffy] with 1000 power from your trash."]],
+	},
+	"EB06-053": {
+		rarity: "Rare",
+		stats: "Yellow Character / Cost 4 / Slash/Strike / Power 6000",
+		traits: "Animals / Sky Island",
+		effectLines: [
+			[keyword("blocker", "Blocker")],
+			[keyword("on-play", "On Play"), " You may trash 1 card from your hand: K.O. up to 1 of your opponent's Characters with a cost equal to or less than the number of your opponent's Life cards."],
 		],
 	},
 	"EB06-033": {
@@ -3885,6 +3975,15 @@ const getLeakDisplaySortCode = (card) => {
 	return getLeakSortCode(card.code);
 };
 
+const eb06ColorOrder = ["Red", "Green", "Blue", "Purple", "Black", "Yellow"];
+const getEb06Color = (card) =>
+	eb06ColorOrder.find((color) => (card.color ?? "").split(" / ").includes(color)) ?? "Other";
+const getEb06ColorRank = (card) => {
+	const rank = eb06ColorOrder.indexOf(getEb06Color(card));
+	return rank < 0 ? eb06ColorOrder.length : rank;
+};
+const isEb06Page = extension.toUpperCase() === "EB06";
+
 const leakCards = isLeakPage || isEb05GridPage
 	? cards
 			.map((card) => {
@@ -3993,6 +4092,11 @@ const leakCards = isLeakPage || isEb05GridPage
 				};
 			})
 			.sort((a, b) => {
+				if (isEb06Page) {
+					const colorDiff = getEb06ColorRank(a) - getEb06ColorRank(b);
+					if (colorDiff !== 0) return colorDiff;
+					return getLeakDisplaySortCode(a).localeCompare(getLeakDisplaySortCode(b), "en");
+				}
 				const isGerdSp = (card) => card.code === "OP17-081" && /\/SP OP17-081 Gerd\.jpg$/i.test(card.fullUrl ?? "");
 				const isPuddingSp = (card) => card.code === "OP17-109" && /\/SP OP17-109 Charlotte Pudding\.jpg$/i.test(card.fullUrl ?? "");
 				const isPeronaSp = (card) => card.code === "OP14-033" && /\/SP OP14-033 Perona\.jpg$/i.test(card.fullUrl ?? "");
@@ -4139,10 +4243,10 @@ const description = isLeakPage
 							</div>
 							<div class="leak-card-copy">
 								<div class="leak-card-header">
-									<p class="leak-card-code">{card.code}</p>
+									<p class="leak-card-code">{card.displayCode ?? card.code}</p>
 									<div class="leak-card-rarity-group">
 										{card.headerBadge === "SP" ? <p class="leak-card-rarity">SP</p> : null}
-										<p class="leak-card-rarity">{card.rarity}</p>
+										{(!isEb06Page || card.rarity) && <p class="leak-card-rarity">{card.rarity}</p>}
 										{card.headerBadge && card.headerBadge !== "SP" ? <p class="leak-card-rarity">{card.headerBadge}</p> : null}
 									</div>
 								</div>
@@ -4510,6 +4614,7 @@ const description = isLeakPage
 		display: grid;
 		gap: 1.15rem;
 	}
+
 
 	.leak-card {
 		display: grid;
