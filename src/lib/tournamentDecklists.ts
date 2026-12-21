@@ -145,6 +145,15 @@ export const archivedTournamentFormats = [
 export const allTournamentFormats = [...tournamentFormats, ...archivedTournamentFormats];
 
 const leaderIndex = {
+	"mr0-st38": {
+		slug: "mr0-st38",
+		name: "Mr. 0 (Crocodile)",
+		code: "ST38-001",
+		format: "eb05-op18",
+		color: "Blue / Black",
+		imageSrc: "/assets/guides/ST38-001 Mr.0 (Crocodile).png",
+		href: "/deck-guides/",
+	},
  ...eb05EastDec05Leaders,
  ...eb05EastNov21Leaders,
  ...eb05EastNov22Leaders,

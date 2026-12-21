@@ -8,6 +8,8 @@ import { buildCardIndex } from "./cards";
  * absente provoque une erreur lors de la construction du site.
  */
 const baseCardNames: Record<string, string> = {
+	"OP15-090": "Perona",
+	"EB01-027": "Mr.1(Daz.Bonez)",
 	"OP02-121": "Kuzan",
 	"OP18-096": "I'll Make the Call",
 	"OP18-095": "I'm Late, I'm Very Late!!",
