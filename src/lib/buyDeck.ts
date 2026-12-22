@@ -16,7 +16,7 @@ export function getBuyDeckLink(cards: { code: string; count: number }[]) {
 		const price = getAffiliateCard(code)?.price;
 		if (!id || !price) return null;
 		const amount = Number(price.replace(/[^\d.]/g, ""));
-		if (!Number.isFinite(amount)) return null;
+		if (!Number.isFinite(amount) || amount <= 0) return null;
 		total += amount * count;
 		items.push(`${count}-${id}`);
 	}

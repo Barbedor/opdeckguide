@@ -77,6 +77,8 @@ import { eb05WestNov30Dec03MoreDeckTemplates, eb05WestNov30Dec03MoreEntrySeeds }
 import { eb05WestDec04Dec06DeckTemplates, eb05WestDec04Dec06EntrySeeds } from "./eb05WestDec04Dec06";
 import { eb05WestDec10Dec12DeckTemplates, eb05WestDec10Dec12EntrySeeds } from "./eb05WestDec10Dec12";
 import { eb05WestDec12Dec13DeckTemplates, eb05WestDec12Dec13EntrySeeds } from "./eb05WestDec12Dec13";
+import { eb05WestDec19Dec20DeckTemplates, eb05WestDec19Dec20EntrySeeds } from "./eb05WestDec19Dec20";
+import { eb05WestDec13Dec19DeckTemplates, eb05WestDec13Dec19EntrySeeds } from "./eb05WestDec13Dec19";
 import { eb05WestDec06Dec10MoreDeckTemplates, eb05WestDec06Dec10MoreEntrySeeds } from "./eb05WestDec06Dec10More";
 import { eb05WestDec06AdditionalDeckTemplates, eb05WestDec06AdditionalEntrySeeds } from "./eb05WestDec06Additional";
 
@@ -145,6 +147,15 @@ export const archivedTournamentFormats = [
 export const allTournamentFormats = [...tournamentFormats, ...archivedTournamentFormats];
 
 const leaderIndex = {
+	"luffy-st14": {
+		slug: "luffy-st14",
+		name: "Monkey.D.Luffy",
+		code: "ST14-001",
+		format: "eb05-op18",
+		color: "Black",
+		imageSrc: "/assets/guides/Luffy st14.png",
+		href: "/deck-guides/monkey-d-luffy-st14/",
+	},
 	"mr0-st38": {
 		slug: "mr0-st38",
 		name: "Mr. 0 (Crocodile)",
@@ -677,7 +688,7 @@ const leaderIndex = {
 	"rosinante-op12": {
 		slug: "rosinante-op12",
 		name: "Rosinante",
-		code: "OP12",
+		code: "OP12-061",
 		format: "op16",
 		color: "Purple / Yellow",
 		imageSrc: "/assets/guides/rosinante-op12.png",
@@ -938,6 +949,8 @@ const deckTemplates = {
  ...eb05WestDec04Dec06DeckTemplates,
  ...eb05WestDec10Dec12DeckTemplates,
 	...eb05WestDec12Dec13DeckTemplates,
+	...eb05WestDec19Dec20DeckTemplates,
+	...eb05WestDec13Dec19DeckTemplates,
  ...eb05WestDec06Dec10MoreDeckTemplates,
  ...eb05WestDec06AdditionalDeckTemplates,
 	"shanks-op17-east-pao-aug22-hori": [
@@ -15776,6 +15789,8 @@ const entrySeeds = [
  ...eb05WestDec04Dec06EntrySeeds,
  ...eb05WestDec10Dec12EntrySeeds,
 	...eb05WestDec12Dec13EntrySeeds,
+	...eb05WestDec19Dec20EntrySeeds,
+	...eb05WestDec13Dec19EntrySeeds,
  ...eb05WestDec06Dec10MoreEntrySeeds,
  ...eb05WestDec06AdditionalEntrySeeds,
 	{
