@@ -1,0 +1,131 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCardThumbnail } from "../../lib/assets";
+import {
+  title, description, guideIcon, decklist, simDeckCode, mulliganIntro, mulligan,
+  mulliganGuidelines, curveIntro, curveFirst, curveSecond, techCards, matchupIntro,
+  matchups, matchupGroups, tips
+} from "../../lib/st38CrocodileGuide";
+---
+
+<MainLayout title={title} description={description}>
+  <section class="hero guide-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-tags"><span class="hero-chip">Deck Guide</span><span class="hero-chip hero-chip-accent">OP18 Format</span></div>
+        <h1>ST38 Mr.0 (Crocodile) Deck Guide</h1>
+        <p class="hero-intro">{mulliganIntro[0]}</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#curve">Game Plan &amp; Curve</a><a class="btn btn-secondary" href="#matchups">Matchups</a><a class="btn btn-secondary btn-card-list" href="/cards-list/ST38/">Card List ST38</a></div>
+      </div>
+      <div class="guide-icon"><img src={guideIcon} alt="ST38 Mr.0 (Crocodile) deck guide icon" loading="eager" /></div>
+    </div>
+  </section>
+  <div class="container article-stack">
+    <section id="decklist" class="glow-block">
+      <div class="decklist-title-row"><h2>Decklist</h2><button class="btn btn-primary copy-sim-button" type="button" data-copy-sim={simDeckCode}>Copy for Sim</button></div>
+      <div class="deck-grid">{decklist.map((entry) => <button class="deck-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}>
+        <img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/><div class="deck-info"><b class="deck-count">{entry.count}x</b><span>{entry.name}<small class="deck-code">{entry.code}</small><small class="deck-role">{entry.role}</small></span></div>
+      </button>)}</div>
+    </section>
+    <section id="mulligan" class="glow-block">
+      <h2>Mulligan</h2>{mulliganIntro.map((text) => <p>{text}</p>)}<h3>Priority Cards</h3>
+      <div class="content-list">{mulligan.map((item) => <article class="content-item has-cards title-above-cards">
+        <h3>{item.title}</h3><div class="card-row">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div>
+        <div class="paragraphs">{item.paragraphs.map((text) => <p>{text}</p>)}</div>
+      </article>)}</div>
+      <h3>General Mulligan Strategy</h3>{mulliganGuidelines.map((text) => <p>{text}</p>)}
+    </section>
+    <section id="curve" class="glow-block">
+      <h2>Game Plan &amp; Curve</h2>{curveIntro.map((text) => <p>{text}</p>)}
+      {[["Going First", curveFirst], ["Going Second", curveSecond]].map(([heading, curve]) => <div class="curve-block">
+        <h3>{heading}</h3>
+        {curve.map((item) => <article class="curve-item"><strong>{item.title}</strong><div class="curve-content">
+          <div class={`card-set ${item.cards.length === 1 ? "one" : item.cards.length === 2 ? "two" : item.cards.length === 3 ? "three" : item.cards.length === 4 ? "four" : "many"} ${'separators' in item && item.cards.length === 4 ? "with-separators" : ""} ${'plusThenBreak' in item && item.plusThenBreak ? "with-card-break" : ""}`}>
+            {item.cards.map((entry, index) => <>{index > 0 && 'separators' in item && item.separators?.[index - 1] && <span class="connector">{item.separators[index - 1]}</span>}{'plusThenBreak' in item && item.plusThenBreak && index === 1 && <span class="connector">+</span>}{'plusThenBreak' in item && item.plusThenBreak && index === 2 && <span class="card-line-break" aria-hidden="true"></span>}{index > 0 && 'arrow' in item && item.arrow && <span class="connector" aria-hidden="true">→</span>}{index > 0 && 'orBetween' in item && item.orBetween && <span class="connector">OR</span>}<button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button></>)}
+          </div>
+          <div class="curve-note">{item.paragraphs.map((text) => <p>{text}</p>)}</div>
+        </div></article>)}
+      </div>)}
+    </section>
+    <section id="tech-cards" class="glow-block"><h2>Tech Cards</h2><div class="content-list">
+      {techCards.map((item) => <article class={`tech-card ${item.cards.length > 1 ? "multiple-tech-cards" : ""}`}>
+        <div class="tech-card-images">{item.cards.map((entry) => <button class="mini-card tech-card-image" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div>
+        <h3>{item.title}</h3><div class="paragraphs">{item.paragraphs.map((text) => <p>{text}</p>)}{"bullets" in item && <ul>{item.bullets?.map((text) => <li>{text}</li>)}</ul>}{"after" in item && item.after?.map((text) => <p>{text}</p>)}</div>
+      </article>)}
+    </div></section>
+    <section id="matchups" class="glow-block"><h2>Matchup Analysis</h2>{matchupIntro.map((text) => <p>{text}</p>)}
+      <div class="content-list">{matchups.map((item) => <article class="content-item matchup-card">
+        <div class="matchup-heading">
+          {"leader" in item && item.leader && <button class="mini-card matchup-leader-card" type="button" data-card-preview data-full={item.leader.img} data-name={`${item.leader.code} ${item.leader.name}`}><img src={getCardThumbnail(item.leader.img)} alt={`${item.leader.name} Leader`} loading="lazy"/></button>}
+          <div class="matchup-title-stack"><h3>{item.title}</h3><span class={`matchup-rating-badge rating-${item.ratingTone}`}>{item.rating}</span></div>
+        </div><div class="matchup-body">{item.intro.map((text) => <p>{text}</p>)}</div>
+      </article>)}</div>
+    </section>
+    <section id="matchup-ratings" class="glow-block matchup-overview"><h2>Matchup</h2>
+      <div class="matchup-overview-grid">{matchupGroups.map((group) => <div class="matchup-overview-group">
+        <div class={`matchup-overview-badge overview-badge-${group.tone}`}><span class="matchup-overview-icon">{group.icon}</span>{group.label}</div>
+        <div class="matchup-overview-list">{group.leaders.map((entry) => <div class="matchup-overview-entry">
+          <img src={entry.image} alt={entry.name} loading="lazy"/><span>{entry.name}</span>
+        </div>)}</div>
+      </div>)}</div>
+    </section>
+    <section id="tips" class="glow-block"><h2>Tips</h2><div class="content-list">{tips.map((item) => <article class="tip-card">
+      <h3>{item.title}</h3><div class="tip-card-images">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div>
+      <div class="tip-copy">{item.paragraphs.map((text) => <p>{text}</p>)}{"bullets" in item && <ul>{item.bullets?.map((text) => <li>{text}</li>)}</ul>}{"after" in item && item.after?.map((text) => <p>{text}</p>)}</div>
+    </article>)}</div></section>
+  </div>
+  <div class="card-modal" data-modal aria-hidden="true"><div class="card-modal-inner" role="dialog" aria-modal="true" aria-label="Card preview"><button class="modal-close" type="button" data-close>Close</button><img src="" alt="" data-modal-image/></div></div>
+</MainLayout>
+
+<script>
+  const modal = document.querySelector("[data-modal]"); const modalImage = document.querySelector("[data-modal-image]");
+  const closeModal = () => { modal?.classList.remove("is-open"); modal?.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  document.querySelectorAll("[data-card-preview]").forEach((button) => button.addEventListener("click", () => { if (!modal || !modalImage) return; modalImage.src = button.dataset.full || ""; modalImage.alt = button.dataset.name || "Card preview"; modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }));
+  document.querySelector("[data-close]")?.addEventListener("click", closeModal); modal?.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+  document.querySelector("[data-copy-sim]")?.addEventListener("click", async (event) => { const button = event.currentTarget; try { await navigator.clipboard.writeText(button.dataset.copySim); const previous = button.textContent; button.textContent = "Copied"; window.setTimeout(() => { button.textContent = previous; }, 1800); } catch { button.textContent = "Copy failed"; } });
+</script>
+
+<style>
+  .guide-hero{padding:3rem 0 2rem}.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);gap:3rem;align-items:center}.hero-copy h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.05}.hero-tags,.hero-actions,.card-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:flex-start}.hero-tags{margin-bottom:1rem}.hero-tags span{padding:.4rem .8rem;border:1px solid rgba(255,138,42,.3);border-radius:999px;color:#ffb47c;font-size:.8rem;font-weight:800}.guide-icon img{display:block;width:min(190px,100%);margin-left:auto;border-radius:12px;border:1px solid rgba(255,255,255,.08)}.hero-intro{max-width:44rem;color:var(--text-200);line-height:1.6}.article-stack,.content-list{display:grid;gap:1rem}.article-stack{padding-bottom:2rem}.glow-block{padding:1.25rem;border:2px solid rgba(255,107,53,.48);border-radius:18px;background:rgba(8,12,24,.82)}.glow-block h2,.glow-block h3,.glow-block p{margin-top:0}.decklist-title-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}.deck-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.85rem}.deck-card{display:grid;gap:.55rem;padding:.7rem;border:1px solid rgba(255,107,53,.26);border-radius:12px;background:rgba(0,0,0,.22);color:inherit;text-align:left}.deck-card img{width:100%;max-width:110px;margin:auto;border-radius:10px}.deck-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem}.deck-count{color:#ff8a42}.deck-code,.deck-role{display:block;color:var(--text-300);font-size:.75rem}.content-item,.tech-card,.tip-card{padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:14px;background:rgba(0,0,0,.2)}.content-item h3,.tech-card h3{margin-bottom:.7rem}.mini-card{border:0;padding:0;background:transparent;cursor:pointer}.mini-card img{display:block;width:88px;border-radius:10px;aspect-ratio:480 / 670;object-fit:contain}.paragraphs p,.tip-card p,.matchup-card p,.matchup-card li{line-height:1.6}.tech-card-images,.tip-card-images{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-bottom:.9rem}.curve-block{margin-top:1.5rem}.curve-item{padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:14px;background:rgba(0,0,0,.2)}.curve-item>strong{display:block;margin-bottom:.7rem;color:#ff6b35}.curve-content{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:1rem;align-items:center}.curve-content .card-set{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}.curve-content .mini-card img{width:88px}.curve-content .card-set.four{flex-wrap:nowrap;gap:.3rem}.curve-content .card-set.four .mini-card img{width:68px}.curve-content .card-set.connected{flex-wrap:nowrap;gap:.25rem}.curve-content .card-set.connected .mini-card img{width:80px}.curve-content .card-set.option-rows{flex-wrap:wrap;max-width:300px}.curve-content .card-set.option-rows .option-break{flex:0 0 100%;text-align:left;padding-left:68px;line-height:1.1}.curve-content .card-set.option-rows .mini-card img{width:64px}.curve-content .connector{color:#ff6b35;font-weight:900}.curve-note p{line-height:1.6}.curve-note p:last-child{margin-bottom:0}.content-item ul{padding-left:1.25rem}.content-item li+li{margin-top:.45rem}.matchup-heading{display:flex;align-items:center;gap:1rem;margin-bottom:.85rem}.matchup-heading h3{margin:0}.matchup-leader-card{flex:0 0 auto}.matchup-leader-card img{width:88px}.card-modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.78)}.card-modal[aria-hidden="true"]{display:none}.card-modal-inner{position:relative;max-width:min(440px,92vw)}.card-modal img{display:block;width:100%;max-height:84vh;object-fit:contain}.modal-close{position:absolute;right:0;top:-2.5rem;border:0;border-radius:999px;padding:.5rem .9rem;background:#ff6b35;color:#fff}.tip-copy p:last-child{margin-bottom:0}
+  @media(max-width:760px){.guide-hero{padding-top:2rem}.hero-grid{grid-template-columns:1fr;gap:1.25rem}.guide-icon img{margin-inline:auto}.glow-block{padding:.9rem;border-radius:14px}.deck-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.deck-card{padding:.45rem;text-align:center}.deck-info{grid-template-columns:1fr;gap:.1rem}.deck-code,.deck-role{font-size:.62rem}.decklist-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto}.copy-sim-button{width:auto}.card-row{gap:.45rem}.card-row img{width:88px}.paragraphs p{line-height:1.55}.curve-content{grid-template-columns:1fr;gap:.75rem;align-items:start}.curve-content .card-set{flex-wrap:wrap}.curve-content .mini-card img{width:88px}.curve-content .card-set.four{flex-wrap:nowrap;gap:.3rem}.curve-content .card-set.four .mini-card{flex:0 1 68px;min-width:0}.curve-content .card-set.four .mini-card img{width:100%;max-width:68px}.curve-content .card-set.connected{flex-wrap:wrap}.curve-content .card-set.connected .mini-card img{width:88px}.curve-content .card-set.three{flex-wrap:nowrap;gap:.25rem}.curve-content .card-set.three .mini-card img{width:72px;max-width:72px}.curve-content .card-set.option-rows{max-width:none}.curve-content .card-set.option-rows .mini-card img{width:72px}.curve-content .card-set.option-rows .option-break{padding-left:72px}.tech-card{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1rem}.tech-card-images{grid-column:1;grid-row:1;flex-wrap:nowrap}.tech-card-images .mini-card img{width:88px}.tech-card>h3{grid-column:2;grid-row:1;align-self:center}.tech-card>.paragraphs{grid-column:1/-1;grid-row:2}.matchup-heading{align-items:center}.matchup-leader-card img{width:120px}.tip-card-images{flex-wrap:nowrap;overflow-x:auto}.tip-card-images .mini-card img{width:88px}.content-item.has-cards{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:.75rem;row-gap:.5rem}.content-item.multiple-cards{grid-template-columns:184px minmax(0,1fr)}.content-item.has-cards>h3{grid-column:2;grid-row:1;align-self:center;margin:0}.content-item.has-cards>.card-row{grid-column:1;grid-row:1;margin:0;flex-wrap:nowrap}.content-item.has-cards>.paragraphs{grid-column:1/-1;grid-row:2}}
+  @media(min-width:761px){.content-item.has-cards{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:1.25rem}.content-item.multiple-cards{grid-template-columns:max-content minmax(0,1fr)}.content-item.has-cards>h3{grid-column:2;grid-row:1;margin-bottom:.4rem}.content-item.has-cards>.card-row{grid-column:1;grid-row:1/span 2;margin:0}.content-item.has-cards>.paragraphs{grid-column:2;grid-row:2}.content-item.has-cards .card-row img{width:120px}.curve-content .card-set.four .mini-card img{width:88px}.curve-content .card-set.option-rows .option-break{padding-left:88px}.tech-card{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:1.25rem}.tech-card-images{grid-column:1;grid-row:1/span 2;margin:0}.tech-card-images .mini-card img{width:88px}.tech-card>h3{grid-column:2;grid-row:1}.tech-card>.paragraphs{grid-column:2;grid-row:2}.matchup-card{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:1.25rem}.matchup-heading{display:contents}.matchup-leader-card{grid-column:1;grid-row:1/span 2;align-self:center}.matchup-leader-card img{width:120px}.matchup-heading h3{grid-column:2;grid-row:1;align-self:end}.matchup-body{grid-column:2;grid-row:2}.matchup-body p{line-height:1.6}.tip-card{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:1.25rem}.tip-card-images{grid-column:1;grid-row:1;flex-wrap:nowrap;margin:0}.tip-card-images .mini-card img{width:120px}.tip-copy{grid-column:2;grid-row:1}.curve-content .mini-card img,.curve-content .card-set.connected .mini-card img,.curve-content .card-set.option-rows .mini-card img{width:88px}.curve-content .card-set.option-rows{max-width:none}.curve-content .card-set.option-rows .option-break{padding-left:88px}}
+  .content-item.title-above-cards{grid-template-columns:minmax(0,1fr)}.content-item.title-above-cards>h3{grid-column:1/-1;grid-row:1}.content-item.title-above-cards>.card-row{grid-column:1/-1;grid-row:2;margin:0 0 .75rem}.content-item.title-above-cards>.paragraphs{grid-column:1/-1;grid-row:3}
+  .tech-card.multiple-tech-cards{display:flex;flex-direction:column;align-items:stretch}.tech-card.multiple-tech-cards>h3{order:0;margin-bottom:.7rem}.tech-card.multiple-tech-cards>.tech-card-images{order:1;grid-column:auto;grid-row:auto;flex-wrap:wrap;margin-bottom:.9rem}.tech-card.multiple-tech-cards>.paragraphs{order:2;grid-column:auto;grid-row:auto}.tech-card-images .mini-card img{width:88px}
+  @media(min-width:761px){.matchup-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:start}.matchup-heading{display:flex;grid-column:1;grid-row:1;align-items:center;margin-bottom:.85rem}.matchup-leader-card{grid-column:auto;grid-row:auto;align-self:auto}.matchup-heading h3{grid-column:auto;grid-row:auto;align-self:center}.matchup-body{grid-column:1;grid-row:2}}
+  @media(min-width:761px){.tech-card-images .mini-card img{width:120px}}
+  @media(min-width:761px){.curve-content .card-set.one .mini-card img,.curve-content .card-set.two .mini-card img{width:120px}}
+  @media(min-width:761px){.content-item.text-beside-cards{grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto auto;align-items:start;column-gap:1.25rem}.content-item.text-beside-cards>h3{grid-column:1/-1;grid-row:1}.content-item.text-beside-cards>.card-row{grid-column:1;grid-row:2;flex-wrap:nowrap;margin:0}.content-item.text-beside-cards>.paragraphs{grid-column:2;grid-row:2;align-self:center}}
+  .matchup-title-stack{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}.matchup-rating-badge{display:inline-flex;flex:0 0 auto;align-items:center;padding:.35rem .75rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}.matchup-rating-badge::before{font-size:1rem;line-height:1}.rating-favorable{color:#51e79b;background:rgba(15,106,69,.3)}.rating-favorable::before{content:"↑"}.rating-unfavorable{color:#ff7777;background:rgba(118,38,48,.3)}.rating-unfavorable::before{content:"↓"}.matchup-overview{margin-top:1rem}.matchup-overview-grid{display:grid;grid-template-columns:1fr;gap:1rem}.matchup-overview-group{display:grid;gap:.9rem;align-content:start;padding:1rem;border:1px solid rgba(255,107,53,.3);border-radius:16px;background:rgba(0,0,0,.2)}.matchup-overview-badge{display:inline-flex;width:fit-content;align-items:center;gap:.45rem;padding:.45rem .9rem;border-radius:999px;font-weight:700}.matchup-overview-icon{font-size:1.1rem;font-weight:900}.overview-badge-favorable{color:#51e79b;background:rgba(15,106,69,.3)}.overview-badge-slightly-favorable{color:#9aebbd;background:rgba(15,106,69,.2)}.overview-badge-unfavorable{color:#ff7777;background:rgba(118,38,48,.3)}.matchup-overview-list{display:flex;flex-wrap:nowrap;gap:.75rem;justify-content:flex-start;width:100%;overflow-x:auto}.matchup-overview-entry{flex:0 0 105px;display:grid;gap:.4rem;justify-items:center;padding:.45rem;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(12,17,30,.72);color:var(--text-100);cursor:pointer;text-align:center}.matchup-overview-entry:hover,.matchup-overview-entry:focus-visible{border-color:#ff6b35;transform:translateY(-2px)}.matchup-overview-entry img{width:100%;max-width:96px;border-radius:10px}.matchup-overview-entry span{font-size:.78rem;line-height:1.2}
+  @media(max-width:760px){.matchup-overview-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:.5rem}.matchup-overview-entry{min-width:0;flex-basis:auto;padding:.3rem}.matchup-overview-entry span{font-size:.68rem}}
+  .tip-card>h3{grid-column:1/-1;grid-row:1;margin:0 0 .75rem}.tip-card-images{grid-column:1/-1;grid-row:2}.tip-copy{grid-column:1/-1;grid-row:3}
+  @media(min-width:761px){.tip-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start}.tip-card>h3{grid-column:1;grid-row:1}.tip-card-images{grid-column:1;grid-row:2}.tip-copy{grid-column:1;grid-row:3}}
+  .content-item.title-above-cards>.card-row{flex-wrap:wrap}
+  .curve-content .card-set.many{flex-wrap:wrap}
+  .curve-content .card-set.many .mini-card img{width:72px}
+  .rating-slightly-favorable{color:#9aebbd;background:rgba(15,106,69,.2)}
+  .rating-slightly-unfavorable{color:#ffaaaa;background:rgba(118,38,48,.2)}
+  .overview-badge-slightly-unfavorable{color:#ffaaaa;background:rgba(118,38,48,.2)}
+  #decklist .deck-card,
+  #decklist :global(.deck-card-shell){min-width:0;width:100%;box-sizing:border-box}
+  #decklist .deck-card{grid-template-columns:minmax(0,1fr);align-content:start}
+  #decklist .deck-card img{display:block;width:100%;max-width:110px;height:auto;aspect-ratio:480 / 670;object-fit:contain;justify-self:center}
+  #decklist .deck-info{min-width:0;overflow-wrap:anywhere}
+  .curve-content .card-set.with-card-break{flex-wrap:wrap}
+  .card-line-break{flex:0 0 100%;height:0}
+  .curve-content .connector{font-size:.7rem;line-height:1;flex:0 0 auto}
+  @media(max-width:760px){
+    .curve-content .card-set.with-separators{flex-wrap:nowrap;gap:.2rem}
+    .curve-content .card-set.with-separators .mini-card{flex:1 1 0;min-width:0}
+    .curve-content .card-set.with-separators .mini-card img{width:100%;max-width:none}
+  }
+  .matchup-overview-entry{cursor:default}
+  .matchup-overview-entry:hover,.matchup-overview-entry:focus-visible{border-color:rgba(255,255,255,.08);transform:none}
+  @media(min-width:761px){
+    .curve-content .card-set.three{flex-wrap:nowrap;min-width:0;gap:.25rem}
+    .curve-content .card-set.three .mini-card{flex:0 1 88px;min-width:0}
+    .curve-content .card-set.three .mini-card img{width:100%;max-width:88px}
+    .curve-content .card-set.three.with-card-break{flex-wrap:wrap}
+    .curve-content .card-set.three.with-card-break .mini-card{flex:0 0 88px}
+    .curve-content .card-set.three.with-card-break .card-line-break{flex:0 0 100%}
+  }
+</style>

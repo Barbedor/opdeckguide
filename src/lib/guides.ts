@@ -1,6 +1,20 @@
 export const deckGuides = [
 	{
 		kind: "deck",
+		title: "ST38 Mr.0 (Crocodile) Deck Guide",
+		leader: "Mr.0 (Crocodile)",
+		code: "OP18",
+		formatLabel: "OP18 Format",
+		summary: "Decklist, mulligan priorities, game plan and curve, tech cards, matchups, and gameplay tips for ST38 Mr.0 (Crocodile).",
+		month: "December",
+		href: "/deck-guides/mr-0-crocodile-st38/",
+		imageSrc: "/assets/guides/ST38-001 Mr.0 (Crocodile).png",
+		imageAlt: "ST38 Mr.0 (Crocodile) deck guide cover",
+		aliases: ["st38 mr.0", "st38 crocodile", "op18 crocodile", "mr 0 crocodile deck guide"],
+		tags: ["st38", "op18", "baroque works", "deck guide"],
+	},
+	{
+		kind: "deck",
 		title: "Franky OP18 Deck Guide",
 		leader: "Franky",
 		code: "OP18",
