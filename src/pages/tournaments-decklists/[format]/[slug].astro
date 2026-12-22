@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { getAffiliateCard } from "../../../lib/affiliateCards";
+import { getBuyDeckLink } from "../../../lib/buyDeck";
 import { getClassicCardImage, getClassicCardThumbnail } from "../../../lib/cards";
 import { tournamentDecklistEntries } from "../../../lib/tournamentDecklists";
 
@@ -100,7 +101,7 @@ const expandSimLines = (count, code) => {
 };
 
 const simDeckCode = entry.cards.flatMap((card) => expandSimLines(card.count, card.code)).join("\n");
-const hasAffiliateCards = entry.cards.some((card) => getAffiliateCard(card.code));
+const buyDeck = getBuyDeckLink(entry.cards);
 ---
 
 <MainLayout title={title} description={description} noindex={!isEb05Op18Decklist}>
@@ -179,19 +180,13 @@ const hasAffiliateCards = entry.cards.some((card) => getAffiliateCard(card.code)
 					<p>Complete tournament decklist.</p>
 				</div>
 				{
-					hasAffiliateCards && (
-						<button
-							class="price-toggle is-active"
-							type="button"
-							data-price-toggle
-							aria-pressed="true"
-							aria-label="Toggle affiliate price badges"
-						>
-							<span class="price-toggle-track" aria-hidden="true">
-								<span class="price-toggle-thumb"></span>
-							</span>
-							<span class="price-toggle-label">Show Prices</span>
-						</button>
+					buyDeck ? (
+						<a class="btn buy-deck-button" href={buyDeck.url} target="_blank" rel="nofollow sponsored noopener">
+							<img src="/assets/TCGplayer_Logo.svg" alt="" width="24" height="24" />
+							Buy deck | ${buyDeck.total}
+						</a>
+					) : (
+						<span class="detail-badge" title="Some cards have no TCGplayer product or price yet">Buy deck unavailable</span>
 					)
 				}
 			</div>
@@ -354,6 +349,25 @@ const hasAffiliateCards = entry.cards.some((card) => getAffiliateCard(card.code)
 </script>
 
 <style>
+	.buy-deck-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background: #1769d2;
+		color: #fff;
+		border-color: #1769d2;
+	}
+	.buy-deck-button:hover,
+	.buy-deck-button:focus-visible {
+		background: #1056b0;
+		color: #fff;
+	}
+	.buy-deck-button img {
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+		transform: translateX(-6px) scale(1.6);
+	}
 	.tournament-detail-hero,
 	.detail-meta,
 	.detail-decklist {
