@@ -2,7 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
 import {
-  title, description, guideIcon, decklist, simDeckCode, mulliganIntro, mulligan,
+  title, description, guideIcon, guideIntro, decklist, simDeckCode, mulliganIntro, mulligan,
   mulliganGuidelines, curveIntro, curveFirst, curveSecond, techCards, matchupIntro,
   matchups, matchupGroups, tips
 } from "../../lib/st38CrocodileGuide";
@@ -14,7 +14,7 @@ import {
       <div class="hero-copy">
         <div class="hero-tags"><span class="hero-chip">Deck Guide</span><span class="hero-chip hero-chip-accent">OP18 Format</span></div>
         <h1>ST38 Mr.0 (Crocodile) Deck Guide</h1>
-        <p class="hero-intro">{mulliganIntro[0]}</p>
+        <p class="hero-intro">{guideIntro}</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#curve">Game Plan &amp; Curve</a><a class="btn btn-secondary" href="#matchups">Matchups</a><a class="btn btn-secondary btn-card-list" href="/cards-list/ST38/">Card List ST38</a></div>
       </div>
       <div class="guide-icon"><img src={guideIcon} alt="ST38 Mr.0 (Crocodile) deck guide icon" loading="eager" /></div>

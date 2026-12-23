@@ -35,6 +35,8 @@ export const simDeckCode = decklist.flatMap((entry) => {
   return lines;
 }).join("\n");
 
+export const guideIntro = "Mr.0 focuses on controlling the board with powerful effects that activate on K.O. By disrupting opponents' plays while developing its own board, the Blue/Black deck aims to set the pace and maintain tempo throughout the match.";
+
 export const mulliganIntro = [
   "Your opening hand should let you fill your Trash quickly while finding the cards you need for your midgame combos."
 ];
