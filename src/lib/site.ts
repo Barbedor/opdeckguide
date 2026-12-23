@@ -8,6 +8,7 @@ export const staticSitePaths = [
 	"/",
 	"/deck-guides/",
 	"/meta-analysis/",
+	"/meta-analysis/Blue-Black-Mr-0-Crocodile-st38-stats-OP18-Format/",
 	"/meta-analysis/Black-Yellow-Spandam-op18-stats-OP18-Format/",
 	"/meta-analysis/Blue-Rocks-D-Xebec-op17-stats-OP18-Format/",
 	"/meta-analysis/Red-Purple-Luffy-st10-stats-OP18-Format/",
