@@ -66,6 +66,7 @@ import { eb05EastDec05Dec06MoreDeckTemplates, eb05EastDec05Dec06MoreEntrySeeds }
 import { eb05EastDec06MoreDeckTemplates, eb05EastDec06MoreEntrySeeds } from "./eb05EastDec06More";
 import { eb05EastDec08Dec09DeckTemplates, eb05EastDec08Dec09EntrySeeds } from "./eb05EastDec08Dec09";
 import { eb05EastDec11Dec13DeckTemplates, eb05EastDec11Dec13EntrySeeds } from "./eb05EastDec11Dec13";
+import { eb05EastDec20DeckTemplates, eb05EastDec20EntrySeeds } from "./eb05EastDec20";
 import { eb05EastDec04Dec05MoreDeckTemplates, eb05EastDec04Dec05MoreEntrySeeds } from "./eb05EastDec04Dec05More";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
@@ -147,6 +148,15 @@ export const archivedTournamentFormats = [
 export const allTournamentFormats = [...tournamentFormats, ...archivedTournamentFormats];
 
 const leaderIndex = {
+	"nami-p117": {
+		slug: "nami-p117",
+		name: "Nami",
+		code: "P-117",
+		format: "eb05-op18",
+		color: "Blue",
+		imageSrc: "/assets/guides/Nami P-117.png",
+		href: "/deck-guides/",
+	},
 	"luffy-st14": {
 		slug: "luffy-st14",
 		name: "Monkey.D.Luffy",
@@ -938,6 +948,7 @@ const deckTemplates = {
  ...eb05EastDec06MoreDeckTemplates,
  ...eb05EastDec08Dec09DeckTemplates,
  ...eb05EastDec11Dec13DeckTemplates,
+	...eb05EastDec20DeckTemplates,
  ...eb05EastDec04Dec05MoreDeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
@@ -15778,6 +15789,7 @@ const entrySeeds = [
  ...eb05EastDec06MoreEntrySeeds,
  ...eb05EastDec08Dec09EntrySeeds,
  ...eb05EastDec11Dec13EntrySeeds,
+	...eb05EastDec20EntrySeeds,
  ...eb05EastDec04Dec05MoreEntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
@@ -29954,6 +29966,11 @@ const formatDate = (value) => {
 };
 
 const legacyEventTypeMap = {
+	"HK Final": "Hong Kong Final",
+	"TH Final": "Thailand Final",
+	"PH Final": "Philippines Final",
+	"MA Final": "Malaysia Final",
+	"TW Final": "Taiwan Final",
  "Simu (OP18 postban)": "simu",
  "sim (OP18 Postban)": "simu",
  "sim (OP18)": "simu",

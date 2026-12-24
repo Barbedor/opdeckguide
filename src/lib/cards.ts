@@ -12,6 +12,7 @@ const manualCardOverrides = {
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
 		"eb06-008 luck.roux": { code: "EB06-008", name: "Lucky.Roux", color: "Red", smallUrl: "/Cards/EB06/EB06-008 Lucky.Roux_small.webp" },
 		"eb06-009 roronoa zoro": { code: "EB06-009", name: "Roronoa Zoro", color: "Red" },
+		"eb06-011 you're putting your life on the line by pointing that at me": { code: "EB06-011", name: "You're Putting Your Life on the Line by Pointing That at Me", color: "Red" },
 		"eb06-013 alvida": { code: "EB06-013", name: "Alvida", color: "Green" },
 		"eb06-013 adio and divine breath": { code: "EB06-0XX-ADIO", name: "Adio & Divine Breath", color: "Green" },
 		"eb06-016 kuro": { code: "EB06-016", name: "Kuro", color: "Green" },
@@ -33,6 +34,7 @@ const manualCardOverrides = {
 		"eb06-042 usopp's pirate crew": { code: "EB06-042", name: "Usopp's Pirate Crew", color: "Black" },
 		"eb06-044 koby": { code: "EB06-044", name: "Koby", color: "Black" },
 		"eb06-045 nami": { code: "EB06-045", name: "Nami", color: "Black" },
+		"eb06-046 brook": { code: "EB06-046", name: "Brook", color: "Black" },
 		"eb06-051 going merry": { code: "EB06-051", name: "Going Merry", color: "Black" },
 		"eb06-047 monkey.d.luffy": { code: "EB06-047", name: "Monkey.D.Luffy", color: "Black" },
 		"eb06-052 ushiano": { code: "EB06-052", name: "Ushiano", color: "Yellow" },
@@ -40,6 +42,7 @@ const manualCardOverrides = {
 		"eb06-055 dracule mihawk": { code: "EB06-055", name: "Dracule Mihawk", color: "Yellow" },
 		"eb06-056 jiron": { code: "EB06-056", name: "Jiron", color: "Yellow" },
 		"eb06-058 monkey.d.dragon": { code: "EB06-058", name: "Monkey D. Dragon", color: "Yellow" },
+		"eb06-062 grand line, here we come!!": { code: "EB06-062", name: "Grand Line, Here We Come!!", color: "Yellow" },
 	},
 	ST37: {
 		"usopp st37-002": { code: "ST37-002", name: "Usopp", color: "Red" },

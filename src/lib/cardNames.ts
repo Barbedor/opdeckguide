@@ -8,6 +8,17 @@ import { buildCardIndex } from "./cards";
  * absente provoque une erreur lors de la construction du site.
  */
 const baseCardNames: Record<string, string> = {
+	"P-117": "Nami",
+	"OP03-044": "Kaya",
+	"OP04-041": "Apis",
+	"OP09-050": "Nami",
+	"OP03-050": "Boodle",
+	"OP04-050": "Hanger",
+	"EB03-028": "Yu",
+	"OP03-047": "Zeff",
+	"OP03-054": "Usopp's Rubber Band of Doom!!!",
+	"OP03-055": "Gum-Gum Giant Gavel",
+	"OP03-056": "Sanji's Pilaf",
 	"OP14-017": "Chambres",
 	"OP10-063": "Vinsmoke Sanji",
 	"EB01-033": "Blueno",

@@ -31,12 +31,14 @@ const eventTypeMeta = {
 	Championship: { short: "CS", color: "#ffd257", soft: "rgba(255, 210, 87, 0.18)", championship: true },
 	CS: { short: "CS", color: "#ffd700", soft: "rgba(255, 215, 0, 0.18)", kingCs: true },
 	"Thailand Final": { short: "TH", color: "#2d2a4a", soft: "rgba(45, 42, 74, 0.2)", thailand: true },
-	"HK Final": { short: "HK", color: "#de2910", soft: "rgba(222, 41, 16, 0.2)", hongKong: true },
+	"Hong Kong Final": { short: "HK", color: "#de2910", soft: "rgba(222, 41, 16, 0.2)", hongKong: true },
+	"Philippines Final": { short: "PH", color: "#0038a8", soft: "rgba(0, 56, 168, 0.2)", flag: "philippines" },
+	"Malaysia Final": { short: "MA", color: "#cc0001", soft: "rgba(204, 0, 1, 0.2)", flag: "malaysia" },
 	"Flame-Flame Phase1": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
 	"Flame-Flame FC": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
 	"Flame-Flame+LCQ": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
 	FlameFlame: { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
-	"Taiwan Final": { short: "TW", color: "#c79a2b", soft: "rgba(199, 154, 43, 0.22)" },
+	"Taiwan Final": { short: "TW", color: "#fe0000", soft: "rgba(254, 0, 0, 0.2)", flag: "taiwan" },
 };
 
 const flameEventTypes = ["Flame-Flame Phase1", "Flame-Flame FC", "Flame-Flame+LCQ", "FlameFlame"];
@@ -241,8 +243,9 @@ const getFormatHref = (slug) =>
 						data-event-king-cs={event.kingCs ? "true" : undefined}
 						data-event-thailand={event.thailand ? "true" : undefined}
 						data-event-hong-kong={event.hongKong ? "true" : undefined}
+						data-event-flag={event.flag}
 									>
-						<span class:list={["event-pill", { "flame-pill": event.flame, "pirate-party-pill": event.pirate, "championship-pill": event.championship, "store-cs-pill": event.storeCs, "king-cs-pill": event.kingCs, "thailand-pill": event.thailand, "hong-kong-pill": event.hongKong }]} style={`--pill:${event.color}; --pill-soft:${event.soft};`}>{event.short}</span>
+						<span class:list={["event-pill", event.flag && `${event.flag}-pill`, { "flame-pill": event.flame, "pirate-party-pill": event.pirate, "championship-pill": event.championship, "store-cs-pill": event.storeCs, "king-cs-pill": event.kingCs, "thailand-pill": event.thailand, "hong-kong-pill": event.hongKong }]} style={`--pill:${event.color}; --pill-soft:${event.soft};`}>{event.short}</span>
 										<span class="event-option-name">{event.name}</span>
 									</button>
 								))
@@ -296,8 +299,8 @@ const getFormatHref = (slug) =>
 								</span>
 							</span>
 							<span class="row-type">
-							<span class:list={["event-pill", "mobile-only", { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs, "king-cs-pill": eventMeta.kingCs, "thailand-pill": eventMeta.thailand, "hong-kong-pill": eventMeta.hongKong }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{eventMeta.short}</span>
-							<span class:list={["event-pill", "event-pill-full", "desktop-only", { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs, "king-cs-pill": eventMeta.kingCs, "thailand-pill": eventMeta.thailand, "hong-kong-pill": eventMeta.hongKong }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{entry.eventType}</span>
+							<span class:list={["event-pill", "mobile-only", eventMeta.flag && `${eventMeta.flag}-pill`, { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs, "king-cs-pill": eventMeta.kingCs, "thailand-pill": eventMeta.thailand, "hong-kong-pill": eventMeta.hongKong }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{eventMeta.short}</span>
+							<span class:list={["event-pill", "event-pill-full", "desktop-only", eventMeta.flag && `${eventMeta.flag}-pill`, { "flame-pill": eventMeta.flame, "pirate-party-pill": eventMeta.pirate, "championship-pill": eventMeta.championship, "store-cs-pill": eventMeta.storeCs, "king-cs-pill": eventMeta.kingCs, "thailand-pill": eventMeta.thailand, "hong-kong-pill": eventMeta.hongKong }]} style={`--pill:${eventMeta.color}; --pill-soft:${eventMeta.soft};`}>{entry.eventType}</span>
 							</span>
 							<span class="row-place desktop-only">{entry.placement}</span>
 						</a>
@@ -542,8 +545,9 @@ const getFormatHref = (slug) =>
 			const kingCsClass = option.dataset.eventKingCs === "true" ? " king-cs-pill" : "";
 			const thailandClass = option.dataset.eventThailand === "true" ? " thailand-pill" : "";
 			const hongKongClass = option.dataset.eventHongKong === "true" ? " hong-kong-pill" : "";
+			const flagClass = ["philippines", "malaysia", "taiwan"].includes(option.dataset.eventFlag) ? ` ${option.dataset.eventFlag}-pill` : "";
 			const name = option.querySelector(".event-option-name")?.textContent ?? option.dataset.eventOptionValue ?? "";
-			eventFilterLabel.innerHTML = `<span class="event-pill${flameClass}${pirateClass}${championshipClass}${storeCsClass}${kingCsClass}${thailandClass}${hongKongClass}" style="--pill:${color}; --pill-soft:${soft};">${short}</span><span>${name}</span>`;
+			eventFilterLabel.innerHTML = `<span class="event-pill${flameClass}${pirateClass}${championshipClass}${storeCsClass}${kingCsClass}${thailandClass}${hongKongClass}${flagClass}" style="--pill:${color}; --pill-soft:${soft};">${short}</span><span>${name}</span>`;
 		};
 
 		const applyFilters = () => {
@@ -835,6 +839,24 @@ const getFormatHref = (slug) =>
 		background: #de2910;
 		color: #fff;
 		box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+	}
+
+	.philippines-pill, .malaysia-pill, .taiwan-pill {
+		border-color: #fff;
+		color: #fff;
+		text-shadow: 0 1px 3px #000, 0 0 3px #000;
+	}
+
+	.philippines-pill {
+		background: linear-gradient(90deg, #fff 0 12%, transparent 12%), linear-gradient(to bottom, #0038a8 50%, #ce1126 50%);
+	}
+
+	.malaysia-pill {
+		background: linear-gradient(90deg, #010066 0 35%, transparent 35%), repeating-linear-gradient(to bottom, #cc0001 0 12.5%, #fff 12.5% 25%);
+	}
+
+	.taiwan-pill {
+		background: linear-gradient(90deg, #000095 0 35%, transparent 35%), #fe0000;
 	}
 
 	.store-cs-pill {
