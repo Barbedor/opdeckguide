@@ -1,0 +1,76 @@
+---
+import { getBuyDeckLink } from "../lib/buyDeck";
+
+interface Props {
+	cards: { code: string; count: number }[];
+}
+
+const buyDeck = getBuyDeckLink(Astro.props.cards);
+---
+
+<div class="guide-buy-deck" data-guide-buy-deck>
+{buyDeck ? (
+	<a class="btn buy-deck-button" href={buyDeck.url} target="_blank" rel="nofollow sponsored noopener">
+		<img src="/assets/TCGplayer_Logo.svg" alt="" width="24" height="24" />
+		Buy deck | ${buyDeck.total}
+	</a>
+) : (
+	<span class="detail-badge" title="Some cards have no TCGplayer product or price yet">Buy deck unavailable</span>
+)}
+</div>
+
+<script>
+	const positionBuyDeck = () => {
+		document.querySelectorAll("[data-guide-buy-deck]").forEach((button) => {
+			const section = button.closest("#decklist");
+			const heading = section?.querySelector(".decklist-title-row")
+				?? section?.querySelector(".section-header");
+			if (!(heading instanceof HTMLElement)) return;
+			heading.classList.add("guide-buy-deck-heading");
+			heading.appendChild(button);
+		});
+	};
+	positionBuyDeck();
+	document.addEventListener("astro:page-load", positionBuyDeck);
+</script>
+
+<style>
+	:global(.guide-buy-deck-heading) {
+		display: flex !important;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		width: 100%;
+	}
+	:global(.guide-buy-deck-heading) {
+		justify-content: flex-start !important;
+	}
+	.guide-buy-deck {
+		display: flex;
+		align-items: center;
+		margin-bottom: 0.75rem;
+	}
+	:global(.guide-buy-deck-heading) > .guide-buy-deck {
+		margin: 0;
+		margin-left: auto;
+	}
+	.buy-deck-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background: #1769d2;
+		color: #fff;
+		border-color: #1769d2;
+		white-space: nowrap;
+	}
+	.buy-deck-button:hover, .buy-deck-button:focus-visible {
+		background: #1056b0;
+		color: #fff;
+	}
+	.buy-deck-button img {
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+		transform: translateX(-6px) scale(1.6);
+	}
+</style>

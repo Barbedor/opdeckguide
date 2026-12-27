@@ -1,4 +1,5 @@
 ---
+import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
 
@@ -293,7 +294,7 @@ const tips = [
 				</div>
 				<p>Main list for Buggy OP16 in the OP16 format.</p>
 			</div>
-			<div class="deck-grid">
+			<BuyDeckButton cards={decklist} /><div class="deck-grid">
 				{decklist.map((entry) => (
 					<button
 						class="deck-card"

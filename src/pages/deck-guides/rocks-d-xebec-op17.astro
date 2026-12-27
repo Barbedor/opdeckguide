@@ -1,4 +1,5 @@
 ---
+import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
 
@@ -234,7 +235,7 @@ const unfavorableMatchups = [
 						<p>Updated OP17 list for Rocks.D.Xebec.</p>
 					</div>
 				</div>
-				<div class="deck-grid">
+				<BuyDeckButton cards={decklist} /><div class="deck-grid">
 					{
 						decklist.map((entry) => (
 							<button

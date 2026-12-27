@@ -1,4 +1,5 @@
 ---
+import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
 
@@ -179,7 +180,7 @@ const matchups = [
 					<p>Main list for Enel OP15.</p>
 				</div>
 			</div>
-			<div class="deck-grid">
+			<BuyDeckButton cards={decklist} /><div class="deck-grid">
 				{decklist.map((card) => (
 					<button
 						class="deck-card"
