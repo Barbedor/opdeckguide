@@ -67,6 +67,7 @@ import { eb05EastDec06MoreDeckTemplates, eb05EastDec06MoreEntrySeeds } from "./e
 import { eb05EastDec08Dec09DeckTemplates, eb05EastDec08Dec09EntrySeeds } from "./eb05EastDec08Dec09";
 import { eb05EastDec11Dec13DeckTemplates, eb05EastDec11Dec13EntrySeeds } from "./eb05EastDec11Dec13";
 import { eb05EastDec20DeckTemplates, eb05EastDec20EntrySeeds } from "./eb05EastDec20";
+import { eb05EastDec22Dec26DeckTemplates, eb05EastDec22Dec26EntrySeeds } from "./eb05EastDec22Dec26";
 import { eb05EastDec04Dec05MoreDeckTemplates, eb05EastDec04Dec05MoreEntrySeeds } from "./eb05EastDec04Dec05More";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
@@ -148,6 +149,15 @@ export const archivedTournamentFormats = [
 export const allTournamentFormats = [...tournamentFormats, ...archivedTournamentFormats];
 
 const leaderIndex = {
+	"luffy-st37": {
+		slug: "luffy-st37",
+		name: "Monkey.D.Luffy",
+		code: "ST37-001",
+		format: "eb05-op18",
+		color: "Red / Blue",
+		imageSrc: "/assets/guides/Monkey D Luffy ST37.png",
+		href: "/deck-guides/",
+	},
 	"nami-p117": {
 		slug: "nami-p117",
 		name: "Nami",
@@ -949,6 +959,7 @@ const deckTemplates = {
  ...eb05EastDec08Dec09DeckTemplates,
  ...eb05EastDec11Dec13DeckTemplates,
 	...eb05EastDec20DeckTemplates,
+	...eb05EastDec22Dec26DeckTemplates,
  ...eb05EastDec04Dec05MoreDeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
@@ -15790,6 +15801,7 @@ const entrySeeds = [
  ...eb05EastDec08Dec09EntrySeeds,
  ...eb05EastDec11Dec13EntrySeeds,
 	...eb05EastDec20EntrySeeds,
+	...eb05EastDec22Dec26EntrySeeds,
  ...eb05EastDec04Dec05MoreEntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
