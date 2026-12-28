@@ -33,7 +33,7 @@ export const boosterSets: BoosterSet[] = [
 		code: "OP18",
 		name: "The Dominance of God",
 		description: "Explore sealed products from The Dominance of God, the One Piece Card Game expansion featuring Water Seven and the Holy Knights.",
-		imageFile: "",
+		imageFile: "Expansions/OP18/visuel",
 		imageAlt: "OP18 The Dominance of God One Piece Card Game expansion",
 		products: [
 			{
