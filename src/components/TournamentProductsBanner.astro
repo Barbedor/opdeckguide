@@ -7,12 +7,13 @@ interface Props {
 
 const { cards } = Astro.props;
 const codes = new Set(cards.map((card) => card.code.split("-")[0]));
-const relatedSets = boosterSets.filter((set) => codes.has(set.code));
-const featuredSets = [...relatedSets, ...boosterSets.filter((set) => !codes.has(set.code))].slice(0, 3);
-const featuredProducts = featuredSets.map((set) => ({
-	code: set.code,
-	image: getProductImageUrl(set.products.find((product) => product.name.includes("Booster Box"))?.imageFile ?? set.imageFile),
-}));
+const setsWithBoxes = boosterSets.filter((set) => set.products.some((product) => product.name.includes("Booster Box")));
+const relatedSets = setsWithBoxes.filter((set) => codes.has(set.code));
+const featuredSets = [...relatedSets, ...setsWithBoxes.filter((set) => !codes.has(set.code))].slice(0, 3);
+const featuredProducts = featuredSets.flatMap((set) => {
+	const box = set.products.find((product) => product.name.includes("Booster Box"));
+	return box ? [{ code: set.code, image: getProductImageUrl(box.imageFile) }] : [];
+});
 ---
 
 <section class="products-banner-section" aria-labelledby="products-banner-title">

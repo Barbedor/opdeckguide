@@ -42,7 +42,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed 12-card booster pack from The World's Strongest Warriors expansion.",
 				imageFile: "Expansions/OP17/Booster op17",
 				imageAlt: "OP17 The World's Strongest Warriors sealed 12-card booster pack",
-				price: "$9.13",
+				price: "$7.74",
 				affiliateUrl: "https://partner.tcgplayer.com/AgXJ7N",
 			},
 			{
@@ -51,7 +51,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed cardboard OP17 booster pack from The World's Strongest Warriors expansion.",
 				imageFile: "Expansions/OP17/booster cartonné OP17",
 				imageAlt: "OP17 The World's Strongest Warriors sealed cardboard booster pack",
-				price: "$13.42",
+				price: "$10.17",
 				affiliateUrl: "https://partner.tcgplayer.com/5kP92L",
 			},
 			{
@@ -60,7 +60,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed OP17 booster box from The World's Strongest Warriors expansion.",
 				imageFile: "Expansions/OP17/Booster box op17",
 				imageAlt: "OP17 The World's Strongest Warriors sealed booster box",
-				price: "$304.12",
+				price: "$211.79",
 				affiliateUrl: "https://partner.tcgplayer.com/L03beZ",
 			},
 			{
@@ -69,7 +69,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Double Pack Set Vol. 12 containing 2 OP17 booster packs and 1 alternative DON!! card.",
 				imageFile: "Expansions/OP17/double-pack-set-vol-12",
 				imageAlt: "One Piece Card Game Double Pack Set Vol. 12 sealed product",
-				price: "$41.07",
+				price: "$39.72",
 				affiliateUrl: "https://partner.tcgplayer.com/aNQa0b",
 			},
 			{
@@ -78,7 +78,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed 4th Anniversary Tournament Pack from The World's Strongest Warriors expansion.",
 				imageFile: "Expansions/OP17/4th-anniversary-tournament-pack",
 				imageAlt: "One Piece Card Game 4th Anniversary Tournament Pack sealed product",
-				price: "$6.23",
+				price: "$4.23",
 				affiliateUrl: "https://partner.tcgplayer.com/3kr2AK",
 			},
 		],
@@ -97,7 +97,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed 12-card booster pack from the OP16 expansion.",
 				imageFile: "Expansions/OP16/Booster op16",
 				imageAlt: "OP16 One Piece Card Game sealed booster pack",
-				price: "$7.24",
+				price: "$6.99",
 				affiliateUrl: "https://partner.tcgplayer.com/2R9PND",
 			},
 			{
@@ -106,7 +106,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed cardboard OP16 booster pack from the OP16 expansion.",
 				imageFile: "Expansions/OP16/booster cartonné OP16",
 				imageAlt: "OP16 One Piece Card Game sealed cardboard booster pack",
-				price: "$10.10",
+				price: "$11.38",
 				affiliateUrl: "https://partner.tcgplayer.com/Gb36WB",
 			},
 			{
@@ -115,7 +115,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed OP16 booster box from the OP16 expansion.",
 				imageFile: "Expansions/OP16/Booster box op16",
 				imageAlt: "OP16 One Piece Card Game sealed booster box",
-				price: "$225.57",
+				price: "$180.21",
 				affiliateUrl: "https://partner.tcgplayer.com/OY3NqG",
 			},
 			{
@@ -124,7 +124,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Double Pack Set Vol. 11 release from the OP16 expansion.",
 				imageFile: "Expansions/OP16/double-pack-set-vol-11",
 				imageAlt: "One Piece Card Game Double Pack Set Vol. 11 sealed product",
-				price: "$29.92",
+				price: "$28.09",
 				affiliateUrl: "https://partner.tcgplayer.com/m4V6PZ",
 			},
 			{
@@ -133,7 +133,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Special DON!! Card Pack - DP-11 release from the OP16 expansion.",
 				imageFile: "Expansions/OP16/special-don-card-pack-dp-11",
 				imageAlt: "One Piece Card Game Special DON!! Card Pack DP-11 sealed product",
-				price: "$5.85",
+				price: "$5.02",
 				affiliateUrl: "https://partner.tcgplayer.com/DWz5Kn",
 			},
 			{
@@ -142,7 +142,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Release Event Pack from the OP16 expansion.",
 				imageFile: "Expansions/OP16/release-event-pack",
 				imageAlt: "One Piece Card Game OP16 Release Event Pack sealed product",
-				price: "$6.45",
+				price: "$4.23",
 				affiliateUrl: "https://partner.tcgplayer.com/yZQzq2",
 			},
 		],
@@ -161,7 +161,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster pack from the Adventure on Kami's Island expansion.",
 				imageFile: "Expansions/OP15/Booster pack op15",
 				imageAlt: "OP15 Adventure on Kami's Island sealed booster pack",
-				price: "$8.02",
+				price: "$9.20",
 				affiliateUrl: "https://partner.tcgplayer.com/9Vavmj",
 			},
 			{
@@ -170,7 +170,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed OP15 booster box from the Adventure on Kami's Island expansion.",
 				imageFile: "Expansions/OP15/booster-box",
 				imageAlt: "OP15 Adventure on Kami's Island sealed booster box",
-				price: "$255.31",
+				price: "$250.73",
 				affiliateUrl: "https://partner.tcgplayer.com/L03eej",
 			},
 			{
@@ -179,7 +179,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Double Pack Set Vol. 10 release from the Adventure on Kami's Island expansion.",
 				imageFile: "Expansions/OP15/double-pack-set-vol-10",
 				imageAlt: "One Piece Card Game Double Pack Set Vol. 10 sealed product",
-				price: "$39.77",
+				price: "$34.69",
 				affiliateUrl: "https://partner.tcgplayer.com/B5oqjW",
 			},
 			{
@@ -188,7 +188,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Special DON!! Card Pack - DP-10 release from the OP15 expansion.",
 				imageFile: "Expansions/OP15/special-don-card-pack-dp-10",
 				imageAlt: "One Piece Card Game Special DON!! Card Pack DP-10 sealed product",
-				price: "$4.54",
+				price: "$3.56",
 				affiliateUrl: "https://partner.tcgplayer.com/3krb6X",
 			},
 			{
@@ -197,7 +197,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Release Event Pack from the OP15 expansion.",
 				imageFile: "Expansions/OP15/release-event-pack",
 				imageAlt: "One Piece Card Game OP15 Release Event Pack sealed product",
-				price: "$5.65",
+				price: "$4.40",
 				affiliateUrl: "https://partner.tcgplayer.com/WO3BBG",
 			},
 			{
@@ -206,7 +206,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed sleeved booster pack from the Adventure on Kami's Island expansion.",
 				imageFile: "Expansions/OP15/sleeved-booster-pack",
 				imageAlt: "OP15 Adventure on Kami's Island sleeved booster pack",
-				price: "$14.22",
+				price: "$14.90",
 				affiliateUrl: "https://partner.tcgplayer.com/4aj66M",
 			},
 		],
@@ -225,7 +225,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed OP14 booster box from The Azure Sea's Seven expansion.",
 				imageFile: "Expansions/OP14/booster-box",
 				imageAlt: "OP14 The Azure Sea's Seven sealed booster box",
-				price: "$268.06",
+				price: "$226.01",
 				affiliateUrl: "https://partner.tcgplayer.com/QY3Rq9",
 			},
 			{
@@ -234,7 +234,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Release Event Pack from the OP14 expansion.",
 				imageFile: "Expansions/OP14/release-event-pack",
 				imageAlt: "One Piece Card Game OP14 Release Event Pack sealed product",
-				price: "$5.18",
+				price: "$5.43",
 				affiliateUrl: "https://partner.tcgplayer.com/X43Q6y",
 			},
 			{
@@ -243,7 +243,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed sleeved booster pack from The Azure Sea's Seven expansion.",
 				imageFile: "Expansions/OP14/sleeved-booster-pack",
 				imageAlt: "OP14 The Azure Sea's Seven sleeved booster pack",
-				price: "$13.37",
+				price: "$13.39",
 				affiliateUrl: "https://partner.tcgplayer.com/3krV2y",
 			},
 			{
@@ -252,7 +252,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster pack from The Azure Sea's Seven expansion.",
 				imageFile: "Expansions/OP14/booster-pack",
 				imageAlt: "OP14 The Azure Sea's Seven sealed booster pack",
-				price: "$8.66",
+				price: "$7.61",
 				affiliateUrl: "https://partner.tcgplayer.com/L03zAV",
 			},
 			{
@@ -261,7 +261,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Special DON!! Card Pack - DP-09 release from the OP14 expansion.",
 				imageFile: "Expansions/OP14/special-don-card-pack-dp-09",
 				imageAlt: "One Piece Card Game Special DON!! Card Pack DP-09 sealed product",
-				price: "$4.70",
+				price: "$4.05",
 				affiliateUrl: "https://partner.tcgplayer.com/oNZjQW",
 			},
 			{
@@ -270,7 +270,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Dash Pack from the OP14 expansion.",
 				imageFile: "Expansions/OP14/dash-pack",
 				imageAlt: "One Piece Card Game OP14 Dash Pack sealed product",
-				price: "$2.60",
+				price: "$2.31",
 				affiliateUrl: "https://partner.tcgplayer.com/DWzjjb",
 			},
 			{
@@ -279,7 +279,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Double Pack Set Vol. 9 release from the OP14 expansion.",
 				imageFile: "Expansions/OP14/double-pack-set-vol-9",
 				imageAlt: "One Piece Card Game Double Pack Set Vol. 9 sealed product",
-				price: "$35.14",
+				price: "$32.45",
 				affiliateUrl: "https://partner.tcgplayer.com/qWqDDg",
 			},
 		],
@@ -298,7 +298,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed 3rd Anniversary Tournament Pack from the Carrying on His Will expansion.",
 				imageFile: "Expansions/OP13/3rd-anniversary-tournament-pack",
 				imageAlt: "One Piece Card Game 3rd Anniversary Tournament Pack sealed product",
-				price: "$6.71",
+				price: "$6.27",
 				affiliateUrl: "https://partner.tcgplayer.com/m4BRbZ",
 			},
 			{
@@ -307,7 +307,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed 3rd Anniversary Tournament 3 Brothers Pack from the OP13 expansion.",
 				imageFile: "Expansions/OP13/3rd-anniversary-tournament-3-brothers-pack",
 				imageAlt: "One Piece Card Game 3rd Anniversary Tournament 3 Brothers Pack sealed product",
-				price: "$26.24",
+				price: "$23.88",
 				affiliateUrl: "https://partner.tcgplayer.com/9V3Gj4",
 			},
 			{
@@ -316,7 +316,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed OP13 booster box from the Carrying on His Will expansion.",
 				imageFile: "Expansions/OP13/booster-box",
 				imageAlt: "OP13 Carrying on His Will sealed booster box",
-				price: "$439.74",
+				price: "$393.33",
 				affiliateUrl: "https://partner.tcgplayer.com/bkebKg",
 			},
 			{
@@ -325,7 +325,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed sleeved booster pack from the Carrying on His Will expansion.",
 				imageFile: "Expansions/OP13/sleeved-booster-pack",
 				imageAlt: "OP13 Carrying on His Will sleeved booster pack",
-				price: "$20.40",
+				price: "$21.06",
 				affiliateUrl: "https://partner.tcgplayer.com/xJPEvx",
 			},
 			{
@@ -334,7 +334,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster pack from the Carrying on His Will expansion.",
 				imageFile: "Expansions/OP13/booster-pack",
 				imageAlt: "OP13 Carrying on His Will sealed booster pack",
-				price: "$10.89",
+				price: "$11.58",
 				affiliateUrl: "https://partner.tcgplayer.com/ZVDbjz",
 			},
 		],
@@ -353,7 +353,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster box from ONE PIECE Heroines Edition, featuring powerful female characters from across the series.",
 				imageFile: "Expansions/EB03/booster-one-piece-heroines-edition-box",
 				imageAlt: "EB03 ONE PIECE Heroines Edition sealed booster box",
-				price: "$323.46",
+				price: "$263.43",
 				affiliateUrl: "https://partner.tcgplayer.com/rExEoD",
 			},
 			{
@@ -362,7 +362,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster pack from ONE PIECE Heroines Edition, an Extra Booster centered on the heroines of One Piece.",
 				imageFile: "Expansions/EB03/booster-one-piece-heroines-edition-pack",
 				imageAlt: "EB03 ONE PIECE Heroines Edition sealed booster pack",
-				price: "$11.79",
+				price: "$10.39",
 				affiliateUrl: "https://partner.tcgplayer.com/VOWO3M",
 			},
 			{
@@ -371,7 +371,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed promotion card pack from the EB03 Heroines Edition release.",
 				imageFile: "Expansions/EB03/promotion-cards-heroines-battle-pack",
 				imageAlt: "EB03 Heroines Battle Pack sealed promotion card pack",
-				price: "$9.89",
+				price: "$8.97",
 				affiliateUrl: "https://partner.tcgplayer.com/vDrD6L",
 			},
 			{
@@ -380,7 +380,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Dash Pack from the ONE PIECE Heroines Edition release.",
 				imageFile: "Expansions/EB03/dash-pack",
 				imageAlt: "EB03 Heroines Edition sealed Dash Pack",
-				price: "$7.02",
+				price: "$7.38",
 				affiliateUrl: "https://partner.tcgplayer.com/3k3k3k",
 			},
 		],
@@ -399,7 +399,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster box from The Best Vol. 2 One Piece Card Game release.",
 				imageFile: "Expansions/PRB02/booster-box",
 				imageAlt: "PRB02 The Best Vol. 2 sealed booster box",
-				price: "$377.69",
+				price: "$314.08",
 				affiliateUrl: "https://partner.tcgplayer.com/rExEY3",
 			},
 			{
@@ -408,7 +408,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster pack from The Best Vol. 2 One Piece Card Game release.",
 				imageFile: "Expansions/PRB02/booster-pack",
 				imageAlt: "PRB02 The Best Vol. 2 sealed booster pack",
-				price: "$13.16",
+				price: "$11.81",
 				affiliateUrl: "https://partner.tcgplayer.com/3k3k4d",
 			},
 			{
@@ -417,7 +417,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed sleeved booster pack from The Best Vol. 2 One Piece Card Game release.",
 				imageFile: "Expansions/PRB02/sleeved-booster-pack",
 				imageAlt: "PRB02 The Best Vol. 2 sleeved booster pack",
-				price: "$27.02",
+				price: "$29.81",
 				affiliateUrl: "https://partner.tcgplayer.com/KBAB7x",
 			},
 		],
@@ -436,7 +436,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed OP12 booster box from the Legacy of the Master expansion.",
 				imageFile: "Expansions/OP12/booster-box",
 				imageAlt: "OP12 Legacy of the Master sealed booster box",
-				price: "$288.57",
+				price: "$258.05",
 				affiliateUrl: "https://partner.tcgplayer.com/aNkKZj",
 			},
 			{
@@ -445,7 +445,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed booster pack from the Legacy of the Master expansion.",
 				imageFile: "Expansions/OP12/booster-pack",
 				imageAlt: "OP12 Legacy of the Master sealed booster pack",
-				price: "$8.56",
+				price: "$8.11",
 				affiliateUrl: "https://partner.tcgplayer.com/3k37aA",
 			},
 			{
@@ -454,7 +454,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed sleeved booster pack from the Legacy of the Master expansion.",
 				imageFile: "Expansions/OP12/sleeved-booster-pack",
 				imageAlt: "OP12 Legacy of the Master sleeved booster pack",
-				price: "$16.29",
+				price: "$19.19",
 				affiliateUrl: "https://partner.tcgplayer.com/R0XRD7",
 			},
 			{
@@ -463,7 +463,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Double Pack Set Vol. 8 release from the OP12 expansion.",
 				imageFile: "Expansions/OP12/double-pack-set-vol-8",
 				imageAlt: "One Piece Card Game Double Pack Set Vol. 8 sealed product",
-				price: "$38.28",
+				price: "$41.53",
 				affiliateUrl: "https://partner.tcgplayer.com/QYgKdz",
 			},
 			{
@@ -472,7 +472,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Special DON!! Card Pack - DP-08 release from the OP12 expansion.",
 				imageFile: "Expansions/OP12/special-don-card-pack-dp-08",
 				imageAlt: "One Piece Card Game Special DON!! Card Pack DP-08 sealed product",
-				price: "$4.08",
+				price: "$4.53",
 				affiliateUrl: "https://partner.tcgplayer.com/OYJ1ZG",
 			},
 			{
@@ -481,7 +481,7 @@ export const boosterSets: BoosterSet[] = [
 				description: "A sealed Release Event Pack from the OP12 expansion.",
 				imageFile: "Expansions/OP12/release-event-pack",
 				imageAlt: "One Piece Card Game OP12 Release Event Pack sealed product",
-				price: "$5.24",
+				price: "$5.52",
 				affiliateUrl: "https://partner.tcgplayer.com/L0GDyO",
 			},
 		],
@@ -533,7 +533,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Baroque Works and Crocodile.",
 				imageFile: "Starter Decks/ST38",
 				imageAlt: "ST38 Baroque Works One Piece Card Game starter deck",
-				price: "$24.15",
+				price: "$21.55",
 				affiliateUrl: "https://partner.tcgplayer.com/ZVOPvk",
 			},
 			{
@@ -542,7 +542,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring the Straw Hat Pirates and the Kingdom of Alabasta.",
 				imageFile: "Starter Decks/ST37",
 				imageAlt: "ST37 The Desert Princess and the Pirates One Piece Card Game starter deck",
-				price: "$24.95",
+				price: "$19.81",
 				affiliateUrl: "https://partner.tcgplayer.com/OYg6LN",
 			},
 			{
@@ -551,7 +551,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A sealed pre-release edition of the One Piece Card Game ST01 starter deck featuring the Straw Hat Crew.",
 				imageFile: "Starter Decks/st01 pre rea",
 				imageAlt: "ST01 Pre-Release Straw Hat Crew One Piece Card Game product",
-				price: "$2,100.68",
+				price: "$2,733.32",
 				affiliateUrl: "https://partner.tcgplayer.com/QY3eKz",
 			},
 			{
@@ -560,7 +560,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A sealed pre-release edition of the One Piece Card Game ST02 starter deck featuring the Worst Generation.",
 				imageFile: "Starter Decks/st02 pre rea",
 				imageAlt: "ST02 Pre-Release Worst Generation One Piece Card Game product",
-				price: "$333.25",
+				price: "$383.33",
 				affiliateUrl: "https://partner.tcgplayer.com/n4Jb4a",
 			},
 			{
@@ -569,7 +569,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A sealed pre-release edition of the One Piece Card Game ST04 starter deck featuring the Animal Kingdom Pirates.",
 				imageFile: "Starter Decks/st04 pre rea ",
 				imageAlt: "ST04 Pre-Release Animal Kingdom Pirates One Piece Card Game product",
-				price: "$319.20",
+				price: "$341.12",
 				affiliateUrl: "https://partner.tcgplayer.com/7Xkxa3",
 			},
 			{
@@ -578,7 +578,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A sealed pre-release edition of the One Piece Card Game ST03 starter deck featuring the Seven Warlords of the Sea.",
 				imageFile: "Starter Decks/st03 pre rea",
 				imageAlt: "ST03 Pre-Release The Seven Warlords of the Sea One Piece Card Game product",
-				price: "$342.60",
+				price: "N/A",
 				affiliateUrl: "https://partner.tcgplayer.com/gRkN15",
 			},
 			{
@@ -587,7 +587,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck built around the Straw Hat Crew.",
 				imageFile: "Starter Decks/st01",
 				imageAlt: "ST01 Straw Hat Crew One Piece Card Game starter deck",
-				price: "$54.89",
+				price: "$52.05",
 				affiliateUrl: "https://partner.tcgplayer.com/xJDrNy",
 			},
 			{
@@ -596,7 +596,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck built around the Worst Generation.",
 				imageFile: "Starter Decks/st02",
 				imageAlt: "ST02 Worst Generation One Piece Card Game starter deck",
-				price: "$22.76",
+				price: "$15.45",
 				affiliateUrl: "https://partner.tcgplayer.com/X43GL3",
 			},
 			{
@@ -605,7 +605,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck built around the Seven Warlords of the Sea.",
 				imageFile: "Starter Decks/st03",
 				imageAlt: "ST03 The Seven Warlords of the Sea One Piece Card Game starter deck",
-				price: "$19.50",
+				price: "$21.42",
 				affiliateUrl: "https://partner.tcgplayer.com/R03Z1v",
 			},
 			{
@@ -614,7 +614,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck built around the Animal Kingdom Pirates.",
 				imageFile: "Starter Decks/st04",
 				imageAlt: "ST04 Animal Kingdom Pirates One Piece Card Game starter deck",
-				price: "$26.90",
+				price: "$25.16",
 				affiliateUrl: "https://partner.tcgplayer.com/PzNRzj",
 			},
 			{
@@ -623,7 +623,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring characters from One Piece Film.",
 				imageFile: "Starter Decks/st05",
 				imageAlt: "ST05 One Piece Film Edition One Piece Card Game starter deck",
-				price: "$24.70",
+				price: "$24.76",
 				affiliateUrl: "https://partner.tcgplayer.com/QY3Aj9",
 			},
 			{
@@ -632,7 +632,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck built around Absolute Justice.",
 				imageFile: "Starter Decks/st06",
 				imageAlt: "ST06 Absolute Justice One Piece Card Game starter deck",
-				price: "$21.31",
+				price: "$22.62",
 				affiliateUrl: "https://partner.tcgplayer.com/5kPygo",
 			},
 			{
@@ -641,7 +641,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck built around the Big Mom Pirates.",
 				imageFile: "Starter Decks/ST07",
 				imageAlt: "ST07 Big Mom Pirates One Piece Card Game starter deck",
-				price: "$37.80",
+				price: "$37.89",
 				affiliateUrl: "https://partner.tcgplayer.com/dyjkoy",
 			},
 			{
@@ -650,7 +650,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Monkey D. Luffy.",
 				imageFile: "Starter Decks/ST08",
 				imageAlt: "ST08 Monkey D. Luffy One Piece Card Game starter deck",
-				price: "$19.58",
+				price: "$14.58",
 				affiliateUrl: "https://partner.tcgplayer.com/vDqQzN",
 			},
 			{
@@ -659,7 +659,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Yamato.",
 				imageFile: "Starter Decks/ST09",
 				imageAlt: "ST09 Yamato One Piece Card Game starter deck",
-				price: "$18.36",
+				price: "$13.87",
 				affiliateUrl: "https://partner.tcgplayer.com/xJDQ0O",
 			},
 			{
@@ -668,7 +668,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game ultra deck featuring Luffy, Law, and Kid.",
 				imageFile: "Starter Decks/st10",
 				imageAlt: "ST10 The Three Captains One Piece Card Game ultra deck",
-				price: "$98.11",
+				price: "$85.46",
 				affiliateUrl: "https://partner.tcgplayer.com/VODJAM",
 			},
 			{
@@ -677,7 +677,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Uta.",
 				imageFile: "Starter Decks/st11",
 				imageAlt: "ST11 Uta One Piece Card Game starter deck",
-				price: "$19.85",
+				price: "$18.25",
 				affiliateUrl: "https://partner.tcgplayer.com/MKdP2n",
 			},
 			{
@@ -686,7 +686,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Zoro and Sanji.",
 				imageFile: "Starter Decks/st12",
 				imageAlt: "ST12 Zoro and Sanji One Piece Card Game starter deck",
-				price: "$46.69",
+				price: "$44.03",
 				affiliateUrl: "https://partner.tcgplayer.com/DWdYnb",
 			},
 			{
@@ -695,7 +695,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game ultra deck featuring the three brothers Luffy, Ace, and Sabo.",
 				imageFile: "Starter Decks/st13",
 				imageAlt: "ST13 The Three Brothers One Piece Card Game ultra deck",
-				price: "$70.78",
+				price: "$70.16",
 				affiliateUrl: "https://partner.tcgplayer.com/6kM0dm",
 			},
 			{
@@ -704,7 +704,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Monkey D. Luffy.",
 				imageFile: "Starter Decks/st14",
 				imageAlt: "ST14 Monkey D. Luffy One Piece Card Game starter deck",
-				price: "$23.13",
+				price: "$17.95",
 				affiliateUrl: "https://partner.tcgplayer.com/7X0EMY",
 			},
 			{
@@ -713,7 +713,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Edward.Newgate.",
 				imageFile: "Starter Decks/st15",
 				imageAlt: "ST15 Edward Newgate One Piece Card Game starter deck",
-				price: "$58.96",
+				price: "$47.95",
 				affiliateUrl: "https://partner.tcgplayer.com/OYdkmZ",
 			},
 			{
@@ -722,7 +722,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Uta.",
 				imageFile: "Starter Decks/st16",
 				imageAlt: "ST16 Uta One Piece Card Game starter deck",
-				price: "$54.63",
+				price: "$51.80",
 				affiliateUrl: "https://partner.tcgplayer.com/aNGbWN",
 			},
 			{
@@ -731,7 +731,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Donquixote Doflamingo.",
 				imageFile: "Starter Decks/st17",
 				imageAlt: "ST17 Donquixote Doflamingo One Piece Card Game starter deck",
-				price: "$81.07",
+				price: "$88.63",
 				affiliateUrl: "https://partner.tcgplayer.com/m4yLXy",
 			},
 			{
@@ -740,7 +740,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Monkey D. Luffy.",
 				imageFile: "Starter Decks/st18",
 				imageAlt: "ST18 Monkey D. Luffy One Piece Card Game starter deck",
-				price: "$161.20",
+				price: "$160.43",
 				affiliateUrl: "https://partner.tcgplayer.com/E0dLz9",
 			},
 			{
@@ -749,7 +749,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Smoker.",
 				imageFile: "Starter Decks/st19",
 				imageAlt: "ST19 Smoker One Piece Card Game starter deck",
-				price: "$55.51",
+				price: "$54.84",
 				affiliateUrl: "https://partner.tcgplayer.com/E0dL99",
 			},
 			{
@@ -758,7 +758,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Charlotte Katakuri.",
 				imageFile: "Starter Decks/st20",
 				imageAlt: "ST20 Charlotte Katakuri One Piece Card Game starter deck",
-				price: "$53.08",
+				price: "$44.21",
 				affiliateUrl: "https://partner.tcgplayer.com/PzdeaM",
 			},
 			{
@@ -767,7 +767,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Monkey D. Luffy and Gear 5.",
 				imageFile: "Starter Decks/st21",
 				imageAlt: "ST21 Monkey D. Luffy Gear 5 One Piece Card Game starter deck",
-				price: "$72.69",
+				price: "$53.66",
 				affiliateUrl: "https://partner.tcgplayer.com/xJ6eJO",
 			},
 			{
@@ -776,7 +776,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Eustass Captain Kid.",
 				imageFile: "Starter Decks/st36",
 				imageAlt: "ST36 Eustass Captain Kid One Piece Card Game starter deck",
-				price: "$15.04",
+				price: "$10.61",
 				affiliateUrl: "https://partner.tcgplayer.com/m4yMRZ",
 			},
 			{
@@ -785,7 +785,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Sabo and a red-black strategy.",
 				imageFile: "Starter Decks/st35",
 				imageAlt: "ST35 Sabo One Piece Card Game starter deck",
-				price: "$16.33",
+				price: "$11.32",
 				affiliateUrl: "https://partner.tcgplayer.com/DWdxY2",
 			},
 			{
@@ -794,7 +794,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Ace and Newgate.",
 				imageFile: "Starter Decks/ST22",
 				imageAlt: "ST22 Ace and Newgate One Piece Card Game starter deck",
-				price: "$22.36",
+				price: "$17.32",
 				affiliateUrl: "https://partner.tcgplayer.com/k42xKn",
 			},
 			{
@@ -803,7 +803,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Shanks.",
 				imageFile: "Starter Decks/ST23",
 				imageAlt: "ST23 Shanks One Piece Card Game starter deck",
-				price: "$50.90",
+				price: "$44.06",
 				affiliateUrl: "https://partner.tcgplayer.com/QYdk9M",
 			},
 			{
@@ -812,7 +812,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Jewelry Bonney.",
 				imageFile: "Starter Decks/ST24",
 				imageAlt: "ST24 Jewelry Bonney One Piece Card Game starter deck",
-				price: "$38.98",
+				price: "$25.15",
 				affiliateUrl: "https://partner.tcgplayer.com/enZm0X",
 			},
 			{
@@ -821,7 +821,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Buggy.",
 				imageFile: "Starter Decks/ST25",
 				imageAlt: "ST25 Buggy One Piece Card Game starter deck",
-				price: "$36.02",
+				price: "$46.69",
 				affiliateUrl: "https://partner.tcgplayer.com/DWd46a",
 			},
 			{
@@ -830,7 +830,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Monkey D. Luffy.",
 				imageFile: "Starter Decks/ST26",
 				imageAlt: "ST26 Monkey D. Luffy One Piece Card Game starter deck",
-				price: "$44.73",
+				price: "$40.97",
 				affiliateUrl: "https://partner.tcgplayer.com/k42xE3",
 			},
 			{
@@ -839,7 +839,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Marshall D. Teach.",
 				imageFile: "Starter Decks/ST27",
 				imageAlt: "ST27 Marshall D. Teach One Piece Card Game starter deck",
-				price: "$35.58",
+				price: "$27.92",
 				affiliateUrl: "https://partner.tcgplayer.com/xJ61aR",
 			},
 			{
@@ -848,7 +848,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Yamato.",
 				imageFile: "Starter Decks/ST28",
 				imageAlt: "ST28 Yamato One Piece Card Game starter deck",
-				price: "$40.34",
+				price: "$36.15",
 				affiliateUrl: "https://partner.tcgplayer.com/vD6Aky",
 			},
 			{
@@ -857,7 +857,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring the Egghead theme.",
 				imageFile: "Starter Decks/st29",
 				imageAlt: "ST29 Egghead One Piece Card Game starter deck",
-				price: "$38.05",
+				price: "$33.43",
 				affiliateUrl: "https://partner.tcgplayer.com/GbdL32",
 			},
 			{
@@ -866,7 +866,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck featuring Monkey D. Luffy and Portgas D. Ace.",
 				imageFile: "Starter Decks/st30",
 				imageAlt: "ST30 Luffy and Ace One Piece Card Game starter deck",
-				price: "$27.27",
+				price: "$29.52",
 				affiliateUrl: "https://partner.tcgplayer.com/7X0g4g",
 			},
 			{
@@ -875,7 +875,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck. Check the retailer listing for the current product details and availability.",
 				imageFile: "Starter Decks/ST 31",
 				imageAlt: "ST31 One Piece Card Game starter deck",
-				price: "$28.69",
+				price: "$19.54",
 				affiliateUrl: "https://partner.tcgplayer.com/gRXdO2",
 			},
 			{
@@ -884,7 +884,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play green One Piece Card Game starter deck led by Roronoa Zoro.",
 				imageFile: "Starter Decks/st32",
 				imageAlt: "ST32 Roronoa Zoro One Piece Card Game starter deck",
-				price: "$30.86",
+				price: "$15.15",
 				affiliateUrl: "https://partner.tcgplayer.com/zzmdbM",
 			},
 			{
@@ -893,7 +893,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck for players and collectors.",
 				imageFile: "Starter Decks/st33",
 				imageAlt: "ST33 One Piece Card Game starter deck",
-				price: "$18.12",
+				price: "$12.63",
 				affiliateUrl: "https://partner.tcgplayer.com/jR6dGb",
 			},
 			{
@@ -902,7 +902,7 @@ export const productCategories: ProductCategory[] = [
 				description: "A ready-to-play One Piece Card Game starter deck for players and collectors.",
 				imageFile: "Starter Decks/st34",
 				imageAlt: "ST34 One Piece Card Game starter deck",
-				price: "$23.65",
+				price: "$16.96",
 				affiliateUrl: "https://partner.tcgplayer.com/E0dD1Q",
 			},
 		],
