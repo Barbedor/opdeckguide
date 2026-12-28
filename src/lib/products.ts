@@ -486,9 +486,18 @@ export const boosterSets: BoosterSet[] = [
 			},
 		],
 	},
+	{
+		slug: "eb05",
+		code: "EB05",
+		name: "ONE PIECE Heroines Edition vol.2",
+		description: "Explore sealed products from EB05, the second Heroines Edition Extra Booster celebrating the women of One Piece.",
+		imageFile: "Expansions/EB05/Visuel EB05",
+		imageAlt: "EB05 ONE PIECE Heroines Edition vol.2",
+		products: [],
+	},
 ];
 
-const boosterSetDisplayOrder = ["op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12"];
+const boosterSetDisplayOrder = ["eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12"];
 boosterSets.sort((a, b) => boosterSetDisplayOrder.indexOf(a.slug) - boosterSetDisplayOrder.indexOf(b.slug));
 
 const sealedProductOrder = (product: SealedProduct) => {
@@ -518,6 +527,24 @@ export const productCategories: ProductCategory[] = [
 		description: "Ready-to-play One Piece Card Game decks for new players, collectors, and fans looking for a themed deck straight out of the box.",
 		imageFile: "Starter Decks/starter-decks",
 		products: [
+			{
+				code: "ST38",
+				name: "Baroque Works Starter Deck",
+				description: "A ready-to-play One Piece Card Game starter deck featuring Baroque Works and Crocodile.",
+				imageFile: "Starter Decks/ST38",
+				imageAlt: "ST38 Baroque Works One Piece Card Game starter deck",
+				price: "$24.15",
+				affiliateUrl: "https://partner.tcgplayer.com/ZVOPvk",
+			},
+			{
+				code: "ST37",
+				name: "The Desert Princess and the Pirates Starter Deck",
+				description: "A ready-to-play One Piece Card Game starter deck featuring the Straw Hat Pirates and the Kingdom of Alabasta.",
+				imageFile: "Starter Decks/ST37",
+				imageAlt: "ST37 The Desert Princess and the Pirates One Piece Card Game starter deck",
+				price: "$24.95",
+				affiliateUrl: "https://partner.tcgplayer.com/OYg6LN",
+			},
 			{
 				code: "ST01 Pre-Release",
 				name: "Straw Hat Crew ST01 Pre-Release",
@@ -885,7 +912,7 @@ export const productCategories: ProductCategory[] = [
 		label: "Expansions",
 		title: "One Piece Card Game Expansions",
 		description: "Explore One Piece Card Game expansions and find the sealed products released for each set.",
-		imageFile: "",
+		imageFile: "Expansions/OP15/booster-box",
 		products: [],
 	},
 ];

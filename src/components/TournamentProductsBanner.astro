@@ -1,0 +1,63 @@
+---
+import { boosterSets, getProductImageUrl } from "../lib/products";
+
+interface Props {
+	cards: { code: string }[];
+}
+
+const { cards } = Astro.props;
+const codes = new Set(cards.map((card) => card.code.split("-")[0]));
+const relatedSets = boosterSets.filter((set) => codes.has(set.code));
+const featuredSets = [...relatedSets, ...boosterSets.filter((set) => !codes.has(set.code))].slice(0, 3);
+const featuredProducts = featuredSets.map((set) => ({
+	code: set.code,
+	image: getProductImageUrl(set.products.find((product) => product.name.includes("Booster Box"))?.imageFile ?? set.imageFile),
+}));
+---
+
+<section class="products-banner-section" aria-labelledby="products-banner-title">
+	<div class="container">
+		<div class="products-banner">
+			<div class="products-banner-copy">
+				<span class="products-banner-label">Sealed Products</span>
+				<h2 id="products-banner-title">Explore One Piece Card Game products</h2>
+				<p>Continue exploring the game with sealed boosters, starter decks and other products in the OPDeckGuide catalog.</p>
+				<a class="products-banner-link" href="/products/">Browse products <span aria-hidden="true">→</span></a>
+			</div>
+			<div class="products-banner-art" aria-hidden="true">
+				{featuredProducts.map((product) => <img src={product.image} alt="" loading="lazy" decoding="async" />)}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.products-banner-section { padding: 1.5rem 0 2.5rem; }
+	.products-banner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr);
+		align-items: center;
+		gap: 1rem;
+		overflow: hidden;
+		padding: clamp(1.25rem, 3vw, 2.25rem);
+		border: 1px solid rgba(255, 159, 26, .35);
+		border-radius: 22px;
+		background: radial-gradient(ellipse at 90% 50%, rgba(255, 120, 35, .22), transparent 55%), linear-gradient(120deg, #171820, #0d1421 70%);
+	}
+	.products-banner-copy { position: relative; z-index: 1; }
+	.products-banner-label { display: inline-block; color: #ffad42; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+	.products-banner h2 { margin: .5rem 0; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.15; }
+	.products-banner p { max-width: 46rem; margin: .65rem 0 1.1rem; color: var(--text-200); line-height: 1.55; }
+	.products-banner-link { display: inline-flex; align-items: center; gap: .65rem; padding: .7rem 1.1rem; border-radius: 999px; background: linear-gradient(120deg, #ff6b3d, #ff9f1a); color: #160d09; font-weight: 700; text-decoration: none; }
+	.products-banner-link:hover, .products-banner-link:focus-visible { filter: brightness(1.12); }
+	.products-banner-art { display: flex; align-items: center; justify-content: center; min-width: 0; padding: .6rem; }
+	.products-banner-art img { width: 35%; max-width: 150px; height: 145px; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
+	.products-banner-art img + img { margin-left: -5%; }
+	.products-banner-art img:first-child { transform: rotate(-9deg) translateY(8px); }
+	.products-banner-art img:nth-child(2) { z-index: 1; transform: scale(1.12); }
+	.products-banner-art img:nth-child(3) { transform: rotate(9deg) translateY(8px); }
+	@media (max-width: 650px) {
+		.products-banner { grid-template-columns: 1fr; gap: .3rem; }
+		.products-banner-art img { height: 105px; max-width: 110px; }
+	}
+</style>
