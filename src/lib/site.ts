@@ -51,6 +51,7 @@ export const staticSitePaths = [
 	"/products/",
 	"/products/starter-decks/",
 	"/products/expansions/",
+	"/products/expansions/op18/",
 	"/products/expansions/eb05/",
 	"/products/expansions/op17/",
 	"/products/expansions/op16/",

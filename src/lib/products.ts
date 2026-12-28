@@ -29,6 +29,61 @@ export type BoosterSet = {
 
 export const boosterSets: BoosterSet[] = [
 	{
+		slug: "op18",
+		code: "OP18",
+		name: "The Dominance of God",
+		description: "Explore sealed products from The Dominance of God, the One Piece Card Game expansion featuring Water Seven and the Holy Knights.",
+		imageFile: "",
+		imageAlt: "OP18 The Dominance of God One Piece Card Game expansion",
+		products: [
+			{
+				code: "OP18",
+				name: "OP18 Booster Box",
+				description: "A sealed booster box from The Dominance of God expansion.",
+				imageFile: "Expansions/OP18/booster-box",
+				imageAlt: "OP18 The Dominance of God sealed booster box",
+				price: "$163.83",
+				affiliateUrl: "https://partner.tcgplayer.com/L0ba9O",
+			},
+			{
+				code: "OP18",
+				name: "OP18 Booster Pack",
+				description: "A sealed booster pack from The Dominance of God expansion.",
+				imageFile: "Expansions/OP18/Booster-pack",
+				imageAlt: "OP18 The Dominance of God sealed booster pack",
+				price: "$5.96",
+				affiliateUrl: "https://partner.tcgplayer.com/JkEbDN",
+			},
+			{
+				code: "OP18",
+				name: "OP18 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from The Dominance of God expansion.",
+				imageFile: "Expansions/OP18/sleeved-booster-pack",
+				imageAlt: "OP18 The Dominance of God sealed sleeved booster pack",
+				price: "$7.81",
+				affiliateUrl: "https://partner.tcgplayer.com/Pz3j5q",
+			},
+			{
+				code: "OP18",
+				name: "Double Pack Set Vol. 8",
+				description: "A sealed Double Pack Set Vol. 8 featuring two booster packs and an alternative DON!! card.",
+				imageFile: "Expansions/OP18/double-pack-set-vol-8",
+				imageAlt: "One Piece Card Game Double Pack Set Vol. 8 sealed product",
+				price: "$25.55",
+				affiliateUrl: "https://partner.tcgplayer.com/rE647B",
+			},
+			{
+				code: "OP18",
+				name: "4th Anniversary Tournament Pack",
+				description: "A sealed 4th Anniversary Tournament Pack from the OP18 release.",
+				imageFile: "Expansions/OP18/4th Anniversary Tournament Pack",
+				imageAlt: "One Piece Card Game 4th Anniversary Tournament Pack sealed product",
+				price: "$2.93",
+				affiliateUrl: "https://partner.tcgplayer.com/WOmX1n",
+			},
+		],
+	},
+	{
 		slug: "op17",
 		code: "OP17",
 		name: "The World's Strongest Warriors",
@@ -493,11 +548,39 @@ export const boosterSets: BoosterSet[] = [
 		description: "Explore sealed products from EB05, the second Heroines Edition Extra Booster celebrating the women of One Piece.",
 		imageFile: "Expansions/EB05/Visuel EB05",
 		imageAlt: "EB05 ONE PIECE Heroines Edition vol.2",
-		products: [],
+		products: [
+			{
+				code: "EB05",
+				name: "EB05 Booster Box",
+				description: "A sealed booster box from ONE PIECE Heroines Edition vol. 2.",
+				imageFile: "Expansions/EB05/booster-box",
+				imageAlt: "EB05 Heroines Edition vol. 2 sealed booster box",
+				price: "$189.16",
+				affiliateUrl: "https://partner.tcgplayer.com/OY2BDn",
+			},
+			{
+				code: "EB05",
+				name: "EB05 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from ONE PIECE Heroines Edition vol. 2.",
+				imageFile: "Expansions/EB05/sleeved-booster-pack",
+				imageAlt: "EB05 Heroines Edition vol. 2 sealed sleeved booster pack",
+				price: "$13.72",
+				affiliateUrl: "https://partner.tcgplayer.com/AgJ0O7",
+			},
+			{
+				code: "EB05",
+				name: "EB05 Booster Pack",
+				description: "A sealed booster pack from ONE PIECE Heroines Edition vol. 2.",
+				imageFile: "Expansions/EB05/Booster-pack",
+				imageAlt: "EB05 Heroines Edition vol. 2 sealed booster pack",
+				price: "$7.95",
+				affiliateUrl: "https://partner.tcgplayer.com/0GLQNJ",
+			},
+		],
 	},
 ];
 
-const boosterSetDisplayOrder = ["eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12"];
+const boosterSetDisplayOrder = ["op18", "eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12"];
 boosterSets.sort((a, b) => boosterSetDisplayOrder.indexOf(a.slug) - boosterSetDisplayOrder.indexOf(b.slug));
 
 const sealedProductOrder = (product: SealedProduct) => {
