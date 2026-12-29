@@ -1,4 +1,5 @@
 ---
+import TournamentProductsBanner from "../components/TournamentProductsBanner.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
@@ -35,6 +36,8 @@ const featuredDeckGuides = visibleDeckGuides.slice(0, 3);
 			</p>
 		</div>
 	</section>
+
+	<TournamentProductsBanner variant="home" />
 
 	<Section
 		title="Deck Guides"

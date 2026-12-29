@@ -29,6 +29,245 @@ export type BoosterSet = {
 
 export const boosterSets: BoosterSet[] = [
 	{
+		slug: "prb01",
+		code: "PRB01",
+		name: "The Best",
+		description: "Explore sealed products from The Best, the One Piece Card Game's first Premium Booster featuring popular cards from earlier releases with new artwork.",
+		imageFile: "Expansions/PRB01/Visuel PRB01",
+		imageAlt: "PRB01 The Best One Piece Card Game Premium Booster expansion",
+		products: [
+			{
+				code: "PRB01",
+				name: "PRB01 Booster Box",
+				description: "A sealed booster box from The Best Premium Booster.",
+				imageFile: "Expansions/PRB01/booster-box",
+				imageAlt: "PRB01 The Best sealed booster box",
+				price: "$909.05",
+				affiliateUrl: "https://partner.tcgplayer.com/JkELZE",
+			},
+			{
+				code: "PRB01",
+				name: "PRB01 Booster Pack",
+				description: "A sealed booster pack from The Best Premium Booster.",
+				imageFile: "Expansions/PRB01/Booster-pack",
+				imageAlt: "PRB01 The Best sealed booster pack",
+				price: "$28.16",
+				affiliateUrl: "https://partner.tcgplayer.com/R0vODb",
+			},
+			{
+				code: "PRB01",
+				name: "PRB01 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from The Best Premium Booster.",
+				imageFile: "Expansions/PRB01/sleeved-booster-pack",
+				imageAlt: "PRB01 The Best sealed sleeved booster pack",
+				price: "$63.09",
+				affiliateUrl: "https://partner.tcgplayer.com/DWXbMd",
+			},
+		],
+	},
+	{
+		slug: "op09",
+		code: "OP09",
+		name: "Emperors in the New World",
+		description: "Explore sealed products from Emperors in the New World, featuring the new Four Emperors and celebrating the One Piece Card Game's second anniversary.",
+		imageFile: "Expansions/OP09/Visuel OP09 enhanced",
+		imageAlt: "OP09 Emperors in the New World One Piece Card Game expansion",
+		products: [
+			{
+				code: "OP09",
+				name: "OP09 Booster Box",
+				description: "A sealed booster box from Emperors in the New World.",
+				imageFile: "Expansions/OP09/booster-box",
+				imageAlt: "OP09 Emperors in the New World sealed booster box",
+				price: "$572.41",
+				affiliateUrl: "https://partner.tcgplayer.com/9V5Mzj",
+			},
+			{
+				code: "OP09",
+				name: "OP09 Booster Pack",
+				description: "A sealed booster pack from Emperors in the New World.",
+				imageFile: "Expansions/OP09/Booster-pack",
+				imageAlt: "OP09 Emperors in the New World sealed booster pack",
+				price: "$16.35",
+				affiliateUrl: "https://partner.tcgplayer.com/oNEXLE",
+			},
+			{
+				code: "OP09",
+				name: "OP09 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from Emperors in the New World.",
+				imageFile: "Expansions/OP09/sleeved-booster-pack",
+				imageAlt: "OP09 Emperors in the New World sealed sleeved booster pack",
+				price: "$35.49",
+				affiliateUrl: "https://partner.tcgplayer.com/3kD9ok",
+			},
+			{
+				code: "OP09",
+				name: "Double Pack Set Volume 6",
+				description: "A sealed Double Pack Set Volume 6 featuring two OP09 booster packs and an alternative DON!! card.",
+				imageFile: "Expansions/OP09/Double Pack Set Volume 6",
+				imageAlt: "OP09 Double Pack Set Volume 6",
+				price: "$80.59",
+				affiliateUrl: "https://partner.tcgplayer.com/enVrgX",
+			},
+			{
+				code: "OP09",
+				name: "Special DON!! Card Pack DP-06",
+				description: "A sealed Special DON!! Card Pack from Double Pack Set Volume 6.",
+				imageFile: "Expansions/OP09/Special DON!! Card Pack DP-06",
+				imageAlt: "OP09 Special DON!! Card Pack DP-06",
+				price: "$4.26",
+				affiliateUrl: "https://partner.tcgplayer.com/2RxQya",
+			},
+			{
+				code: "OP09",
+				name: "Release Event Pack",
+				description: "A sealed Release Event Pack from Emperors in the New World.",
+				imageFile: "Expansions/OP09/release-event-pack",
+				imageAlt: "OP09 Emperors in the New World Release Event Pack",
+				price: "$13.67",
+				affiliateUrl: "https://partner.tcgplayer.com/MK6D22",
+			},
+		],
+	},
+	{
+		slug: "op10",
+		code: "OP10",
+		name: "Royal Blood",
+		description: "Explore sealed products from Royal Blood, featuring Punk Hazard, Dressrosa and the Supernovas.",
+		imageFile: "Expansions/OP10/Visuel OP10 mobile restored",
+		imageAlt: "OP10 Royal Blood One Piece Card Game expansion",
+		products: [
+			{
+				code: "OP10",
+				name: "OP10 Booster Box",
+				description: "A sealed booster box from Royal Blood.",
+				imageFile: "Expansions/OP10/booster-box",
+				imageAlt: "OP10 Royal Blood sealed booster box",
+				price: "$239.16",
+				affiliateUrl: "https://partner.tcgplayer.com/4aQJM1",
+			},
+			{
+				code: "OP10",
+				name: "OP10 Booster Pack",
+				description: "A sealed booster pack from Royal Blood.",
+				imageFile: "Expansions/OP10/Booster-pack",
+				imageAlt: "OP10 Royal Blood sealed booster pack",
+				price: "$10.01",
+				affiliateUrl: "https://partner.tcgplayer.com/xJ4yvO",
+			},
+			{
+				code: "OP10",
+				name: "OP10 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from Royal Blood.",
+				imageFile: "Expansions/OP10/sleeved-booster-pack",
+				imageAlt: "OP10 Royal Blood sealed sleeved booster pack",
+				price: "$13.41",
+				affiliateUrl: "https://partner.tcgplayer.com/QYmJxY",
+			},
+			{
+				code: "OP10",
+				name: "Release Event Pack",
+				description: "A sealed Release Event Pack from the OP10 expansion.",
+				imageFile: "Expansions/OP10/release-event-pack",
+				imageAlt: "OP10 Royal Blood Release Event Pack",
+				price: "$7.52",
+				affiliateUrl: "https://partner.tcgplayer.com/5k9ABD",
+			},
+		],
+	},
+	{
+		slug: "eb02",
+		code: "EB02",
+		name: "Anime 25th Collection",
+		description: "Explore sealed products from Anime 25th Collection, the Extra Booster celebrating 25 years of the One Piece anime.",
+		imageFile: "Expansions/EB02/Visuel EB02",
+		imageAlt: "EB02 Anime 25th Collection One Piece Card Game expansion",
+		products: [
+			{
+				code: "EB02",
+				name: "EB02 Booster Box",
+				description: "A sealed booster box from Anime 25th Collection, celebrating the One Piece anime's 25th anniversary.",
+				imageFile: "Expansions/EB02/booster-box",
+				imageAlt: "EB02 Anime 25th Collection sealed booster box",
+				price: "$642.90",
+				affiliateUrl: "https://partner.tcgplayer.com/6krAXq",
+			},
+			{
+				code: "EB02",
+				name: "EB02 Booster Pack",
+				description: "A sealed booster pack from the Anime 25th Collection Extra Booster.",
+				imageFile: "Expansions/EB02/Booster-pack",
+				imageAlt: "EB02 Anime 25th Collection sealed booster pack",
+				price: "$19.12",
+				affiliateUrl: "https://partner.tcgplayer.com/9V5Ax5",
+			},
+		],
+	},
+	{
+		slug: "op11",
+		code: "OP11",
+		name: "A Fist of Divine Speed",
+		description: "Explore sealed products from A Fist of Divine Speed, featuring Whole Cake Island, Fish-Man Island and SWORD.",
+		imageFile: "Expansions/OP11/visuel op11",
+		imageAlt: "OP11 A Fist of Divine Speed One Piece Card Game expansion",
+		products: [
+			{
+				code: "OP11",
+				name: "OP11 Booster Box",
+				description: "A sealed booster box from A Fist of Divine Speed.",
+				imageFile: "Expansions/OP11/booster-box",
+				imageAlt: "OP11 A Fist of Divine Speed sealed booster box",
+				price: "$498.05",
+				affiliateUrl: "https://partner.tcgplayer.com/gRZDo2",
+			},
+			{
+				code: "OP11",
+				name: "OP11 Booster Pack",
+				description: "A sealed booster pack from A Fist of Divine Speed.",
+				imageFile: "Expansions/OP11/Booster-pack",
+				imageAlt: "OP11 A Fist of Divine Speed sealed booster pack",
+				price: "$10.64",
+				affiliateUrl: "https://partner.tcgplayer.com/MK6552",
+			},
+			{
+				code: "OP11",
+				name: "OP11 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from A Fist of Divine Speed.",
+				imageFile: "Expansions/OP11/sleeved-booster-pack",
+				imageAlt: "OP11 A Fist of Divine Speed sealed sleeved booster pack",
+				price: "$38.73",
+				affiliateUrl: "https://partner.tcgplayer.com/OY2nnr",
+			},
+			{
+				code: "OP11",
+				name: "Double Pack Set Vol. 7",
+				description: "A sealed Double Pack Set Vol. 7 containing two OP11 booster packs and an alternative DON!! card.",
+				imageFile: "Expansions/OP11/double-pack-set-vol-7",
+				imageAlt: "One Piece Card Game Double Pack Set Vol. 7 sealed product",
+				price: "$92.69",
+				affiliateUrl: "https://partner.tcgplayer.com/Pz3KKN",
+			},
+			{
+				code: "OP11",
+				name: "Special DON!! Card Pack - DP-07",
+				description: "A sealed Special DON!! Card Pack for Double Pack Set Vol. 7.",
+				imageFile: "Expansions/OP11/special-don-card-pack-dp-07",
+				imageAlt: "One Piece Card Game Special DON!! Card Pack DP-07",
+				price: "$4.21",
+				affiliateUrl: "https://partner.tcgplayer.com/JkEJLr",
+			},
+			{
+				code: "OP11",
+				name: "Release Event Pack",
+				description: "A sealed Release Event Pack from the OP11 expansion.",
+				imageFile: "Expansions/OP11/release-event-pack",
+				imageAlt: "OP11 One Piece Card Game Release Event Pack",
+				price: "$6.26",
+				affiliateUrl: "https://partner.tcgplayer.com/6krAPV",
+			},
+		],
+	},
+	{
 		slug: "op18",
 		code: "OP18",
 		name: "The Dominance of God",
@@ -65,10 +304,10 @@ export const boosterSets: BoosterSet[] = [
 			},
 			{
 				code: "OP18",
-				name: "Double Pack Set Vol. 8",
-				description: "A sealed Double Pack Set Vol. 8 featuring two booster packs and an alternative DON!! card.",
-				imageFile: "Expansions/OP18/double-pack-set-vol-8",
-				imageAlt: "One Piece Card Game Double Pack Set Vol. 8 sealed product",
+				name: "Double Pack Set Vol. 13",
+				description: "A sealed Double Pack Set Vol. 13 featuring two OP18 booster packs and an alternative DON!! card.",
+				imageFile: "Expansions/OP18/double-pack-set-vol-13",
+				imageAlt: "One Piece Card Game Double Pack Set Vol. 13 sealed product",
 				price: "$25.55",
 				affiliateUrl: "https://partner.tcgplayer.com/rE647B",
 			},
@@ -580,7 +819,7 @@ export const boosterSets: BoosterSet[] = [
 	},
 ];
 
-const boosterSetDisplayOrder = ["op18", "eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12"];
+const boosterSetDisplayOrder = ["op18", "eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12", "op11", "eb02", "op10", "op09", "prb01"];
 boosterSets.sort((a, b) => boosterSetDisplayOrder.indexOf(a.slug) - boosterSetDisplayOrder.indexOf(b.slug));
 
 const sealedProductOrder = (product: SealedProduct) => {
@@ -995,7 +1234,7 @@ export const productCategories: ProductCategory[] = [
 		label: "Expansions",
 		title: "One Piece Card Game Expansions",
 		description: "Explore One Piece Card Game expansions and find the sealed products released for each set.",
-		imageFile: "Expansions/OP15/booster-box",
+		imageFile: "Expansions/OP18/booster-box",
 		products: [],
 	},
 ];
@@ -1016,8 +1255,29 @@ for (const category of productCategories) {
 export const getProductCategory = (slug: string | undefined) =>
 	productCategories.find((category) => category.slug === slug?.toLowerCase());
 
+export const getFeaturedBoosterBoxes = (relatedCodes: Set<string> = new Set()) => {
+	const setsWithBoxes = boosterSets.filter((set) => set.products.some((product) => product.name.includes("Booster Box")));
+	const relatedSets = setsWithBoxes.filter((set) => relatedCodes.has(set.code));
+	return [...relatedSets, ...setsWithBoxes.filter((set) => !relatedCodes.has(set.code))].slice(0, 3).flatMap((set) => {
+		const box = set.products.find((product) => product.name.includes("Booster Box"));
+		return box ? [{ code: set.code, image: getProductImageUrl(box.imageFile) }] : [];
+	});
+};
+
 const imageExtensions = [".avif", ".webp", ".png", ".jpg", ".jpeg"];
 
+export const getExpansionVisualFiles = (set: { code: string; imageFile?: string }) => {
+	const desktop: Record<string, string> = {
+		OP10: "Expansions/OP10/Visuel OP10 desktop restored",
+		EB02: "Expansions/EB02/Visuel EB02 desktop restored",
+		EB05: "Expansions/EB05/Visuel EB05 desktop",
+		OP18: "Expansions/OP18/visuel desktop",
+	};
+	const mobile: Record<string, string> = {
+		OP10: "Expansions/OP10/Visuel OP10 mobile restored",
+	};
+	return { desktop: desktop[set.code] ?? set.imageFile, mobile: mobile[set.code] ?? set.imageFile };
+};
 export const getProductImageUrl = (imageFile: string) => {
 	const imagesDirectory = join(process.cwd(), "public", "assets", "Products");
 	const extension = imageExtensions.find((candidate) => existsSync(join(imagesDirectory, `${imageFile}${candidate}`)));

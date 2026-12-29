@@ -45,6 +45,7 @@ const manualCardOverrides = {
 		"eb06-053 gan.fall and pierre": { code: "EB06-053", name: "Gan.Fall and Pierre", color: "Yellow" },
 		"eb06-055 dracule mihawk": { code: "EB06-055", name: "Dracule Mihawk", color: "Yellow" },
 		"eb06-056 jiron": { code: "EB06-056", name: "Jiron", color: "Yellow" },
+		"eb06-057 perona": { code: "EB06-057", name: "Perona", color: "Yellow" },
 		"eb06-058 monkey.d.dragon": { code: "EB06-058", name: "Monkey D. Dragon", color: "Yellow" },
 		"eb06-062 grand line, here we come!!": { code: "EB06-062", name: "Grand Line, Here We Come!!", color: "Yellow" },
 	},

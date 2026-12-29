@@ -1,0 +1,26 @@
+---
+interface Props {
+	products: { code: string; image: string }[];
+	variant?: "banner" | "category";
+}
+
+const { products, variant = "banner" } = Astro.props;
+---
+
+<div class:list={["booster-box-art", `booster-box-art--${variant}`]} aria-hidden="true">
+	{products.map((product) => <img src={product.image} alt="" loading="lazy" decoding="async" />)}
+</div>
+
+<style>
+	.booster-box-art { display:flex; align-items:center; justify-content:center; min-width:0; padding:.6rem; }
+	.booster-box-art img { width:35%; min-width:0; max-width:150px; height:145px; object-fit:contain; filter:drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
+	.booster-box-art img + img { margin-left:-5%; }
+	.booster-box-art img:first-child { transform:rotate(-9deg) translateY(8px); }
+	.booster-box-art img:nth-child(2) { z-index:1; transform:scale(1.12); }
+	.booster-box-art img:nth-child(3) { transform:rotate(9deg) translateY(8px); }
+	.booster-box-art--category { height:220px; overflow:hidden; }
+	@media (max-width:650px) {
+		.booster-box-art img { height:105px; max-width:110px; }
+		.booster-box-art--category { height:130px; }
+	}
+</style>

@@ -1,4 +1,5 @@
 ---
+import TournamentProductsBanner from "../../components/TournamentProductsBanner.astro";
 import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
@@ -363,6 +364,7 @@ const matchups = [
 			<img src="" alt="" data-modal-image />
 		</div>
 	</div>
+<TournamentProductsBanner cards={decklist} variant="guide" />
 </MainLayout>
 
 <script>

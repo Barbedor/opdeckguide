@@ -1,4 +1,5 @@
 ---
+import TournamentProductsBanner from "../../components/TournamentProductsBanner.astro";
 import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
@@ -114,6 +115,7 @@ const renderText=(text)=>text.split(/(\*\*.*?\*\*)/g);
     <section id="tips" class="glow-block"><h2>Tips</h2><div class="content-list">{tips.map((item) => <article class={`tip-card ${item.cards.length >= 9 ? "single-row-tip" : ""}`}><h3>{item.title}</h3><div class="tip-card-images">{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy"/></button>)}</div><div class="tip-copy">{item.paragraphs.map((text) => <p>{text}</p>)}{item.bullets && <ul>{item.bullets.map((text) => <li>{text}</li>)}</ul>}{item.after?.map((text) => <p>{text}</p>)}</div></article>)}</div></section>
   </div>
   <div class="card-modal" data-modal aria-hidden="true"><div class="card-modal-inner" role="dialog" aria-modal="true" aria-label="Card preview"><button class="modal-close" type="button" data-close>Close</button><img src="" alt="" data-modal-image/></div></div>
+<TournamentProductsBanner cards={decklist} variant="guide" />
 </MainLayout>
 
 <script>

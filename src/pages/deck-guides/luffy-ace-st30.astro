@@ -1,4 +1,5 @@
 ---
+import TournamentProductsBanner from "../../components/TournamentProductsBanner.astro";
 import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
@@ -97,6 +98,7 @@ const tips = [
 		<section class="glow-block"><h2>Tips</h2><div class="tips-list">{tips.map((item) => <article class="tip-card"><div class:list={["card-set", { "tip-card-set-inline": item.cards.length === 3 }]}>{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy" /></button>)}</div><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div></section>
 	</div></section>
 	<div class="card-modal" data-modal aria-hidden="true"><div class="card-modal-inner" role="dialog" aria-modal="true" aria-label="Card preview"><button class="modal-close" type="button" data-close>Close</button><img src="" alt="" data-modal-image /></div></div>
+<TournamentProductsBanner cards={decklist} variant="guide" />
 </MainLayout>
 
 <script>

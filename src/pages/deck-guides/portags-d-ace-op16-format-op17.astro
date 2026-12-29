@@ -1,4 +1,5 @@
 ---
+import TournamentProductsBanner from "../../components/TournamentProductsBanner.astro";
 import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
@@ -115,6 +116,7 @@ const tips = [
 		<section class="glow-block"><header><h2>Tips</h2><p>Ace rewards a clean sequence: prepare your hand, pressure immediately with Rush, and turn your 8000-Power Characters into both offense and defense.</p></header><div class="tips-list">{tips.map((item) => <article class="tip-item"><div class={`card-set ${item.cards.length === 3 ? "card-set-three" : ""}`}>{item.cards.map((entry) => <button class="mini-card" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`} data-code={entry.code}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy" /></button>)}</div><p>{item.text}</p></article>)}</div></section>
 	</div></section>
 	<div class="card-modal" data-modal aria-hidden="true"><div><button type="button" data-close>Close</button><img src="" alt="" data-modal-image /></div></div>
+<TournamentProductsBanner cards={decklist} variant="guide" />
 </MainLayout>
 
 <script>

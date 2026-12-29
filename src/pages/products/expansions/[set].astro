@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
-import { boosterSets, getProductImageUrl } from "../../../lib/products";
+import { boosterSets, getExpansionVisualFiles, getProductImageUrl } from "../../../lib/products";
 import { siteUrl } from "../../../lib/site";
 
 export const getStaticPaths = () => boosterSets.map((set) => ({ params: { set: set.slug } }));
@@ -8,13 +8,28 @@ const set = boosterSets.find((entry) => entry.slug === Astro.params.set);
 if (!set) return Astro.redirect("/products/expansions/");
 const displayName = set.name.toLowerCase().startsWith(set.code.toLowerCase()) ? set.name : `${set.code} ${set.name}`;
 const title = `${displayName} Sealed Products`;
+const seoTitle = `Buy ${displayName} Boosters & Sealed Products`;
 const eb04SeoNote = set.code === "OP15"
 	? "In western releases, the EB04 Egghead Crisis set was split between OP14-EB04 and OP15-EB04: OP15-EB04 contains the red, black, and yellow cards, while OP14-EB04 contains the green, blue, and purple cards."
 	: set.code === "OP14"
 		? "In western releases, the EB04 Egghead Crisis set was split between OP14-EB04 and OP15-EB04. OP14-EB04 contains the green, blue, and purple cards, while OP15-EB04 contains the red, black, and yellow cards."
 		: "";
-const description = `Browse sealed One Piece Card Game products from the ${displayName}.${eb04SeoNote ? ` ${eb04SeoNote}` : ""}`;
+const availableFormats = [
+	["booster box", "booster boxes"], ["booster pack", "booster packs"], ["double pack", "double packs"],
+	["tournament pack", "tournament packs"], ["release event", "release event packs"], ["special don", "special DON!! packs"],
+	["dash pack", "dash packs"], ["promotion", "promo packs"],
+].filter(([match]) => set.products.some((product) => product.name.toLowerCase().includes(match)))
+	.map(([, label]) => label);
+const formatList = availableFormats.slice(0, 3).join(", ");
+const description = formatList
+	? `Shop ${set.code} ${set.name} One Piece Card Game ${formatList}${availableFormats.length > 3 ? " and more" : ""}. ${eb04SeoNote ? "Includes part of EB04 Egghead Crisis. " : ""}Compare prices and buy from retailers.`
+	: `Explore ${displayName} One Piece Card Game sealed products and check back for retailer links to buy.`;
 const expansionTheme = {
+	PRB01: "A curated selection of popular cards from earlier sets, with alternate artwork and DON!! cards, bringing together characters and strategies from across One Piece.",
+	OP09: "The new Four Emperors, including Shanks, Luffy, Buggy and Blackbeard, alongside Cross Guild and characters from One Piece Odyssey.",
+	OP10: "Punk Hazard and Dressrosa, featuring Smoker, Caesar Clown, the Donquixote family and the Supernovas.",
+	EB02: "The 25th anniversary of the One Piece anime, with artwork by TV anime artists and cards inspired by the series' theme songs.",
+	OP11: "Whole Cake Island, Fish-Man Island and the Navy's SWORD unit, featuring characters such as Charlotte Katakuri, Shirahoshi and Koby.",
 	OP18: "Water Seven and the Holy Knights of the World Government, including Saint Gunko and Saint Shamrock.",
 	OP17: "The great powers of the world and Elbaf, including Emperors and characters connected to recent story events.",
 	OP16: "Marineford and the Paramount War, with the Marines, Admirals, Whitebeard, and the Summit War at the center.",
@@ -28,6 +43,11 @@ const expansionTheme = {
 } as Record<string, string>;
 const themeDescription = expansionTheme[set.code] ?? "The characters, stories, and themes introduced by this One Piece Card Game expansion.";
 const expansionIntro: Record<string, string> = {
+	PRB01: "The Best is the first One Piece Card Game Premium Booster, bringing back popular cards from earlier sets with new artwork and collectible DON!! cards.",
+	OP09: "Emperors in the New World celebrates the One Piece Card Game's second anniversary and spotlights the new Four Emperors, including Shanks, Luffy, Buggy and Blackbeard.",
+	OP10: "Royal Blood introduces Punk Hazard and brings new support for Dressrosa, the Donquixote family and the Supernovas.",
+	EB02: "Anime 25th Collection celebrates 25 years of the One Piece anime with new illustrations by anime artists and cards inspired by its theme songs.",
+	OP11: "A Fist of Divine Speed highlights Whole Cake Island, Fish-Man Island and the Navy's SWORD unit, bringing new strategies to the One Piece Card Game.",
 	OP18: "The Dominance of God brings Water Seven and the Holy Knights of the World Government to the One Piece Card Game, featuring characters such as Saint Gunko and Saint Shamrock.",
 	OP17: "The World's Strongest Warriors brings together powerful figures from across One Piece, with a focus on Elbaf and the great powers of the world.",
 	OP16: "The Time of Battle revisits the war at Marineford, highlighting Whitebeard, the Marines, and the Admirals.",
@@ -46,9 +66,9 @@ const structuredData = [
 ];
 ---
 
-<MainLayout title={title} description={description} structuredData={structuredData}>
+<MainLayout title={seoTitle} description={description} structuredData={structuredData}>
 	<section class="hero"><div class="container"><a class="breadcrumb" href="/products/expansions/">← All expansions</a><span class="hero-badge">{set.code}</span><h1>{title}</h1><p>{heroIntro}</p></div></section>
-	{set.imageFile && <section class="set-visual-section" aria-label={`${set.code} expansion visual`}><div class="container"><picture>{set.code === "EB05" && <source media="(min-width: 651px)" srcset={getProductImageUrl("Expansions/EB05/Visuel EB05 desktop")} />}{set.code === "OP18" && <source media="(min-width: 651px)" srcset={getProductImageUrl("Expansions/OP18/visuel desktop")} />}<img class:list={["set-visual", `set-visual--${set.code.toLowerCase()}`]} src={getProductImageUrl(set.imageFile)} alt={set.imageAlt} /></picture></div></section>}
+	{set.imageFile && <section class="set-visual-section" aria-label={`${set.code} expansion visual`}><div class="container"><picture>{getExpansionVisualFiles(set).desktop && <source media="(min-width: 651px)" srcset={getProductImageUrl(getExpansionVisualFiles(set).desktop!)} />}{getExpansionVisualFiles(set).mobile && <source media="(max-width: 650px)" srcset={getProductImageUrl(getExpansionVisualFiles(set).mobile!)} />}<img class:list={["set-visual", `set-visual--${set.code.toLowerCase()}`]} src={getProductImageUrl(getExpansionVisualFiles(set).mobile ?? set.imageFile)} alt={set.imageAlt} /></picture></div></section>}
 	<section class="list-section" aria-labelledby="set-products-title"><div class="container"><div class="section-header"><div><h2 id="set-products-title">{set.code} sealed products</h2><p>Browse sealed products from this expansion and check current availability.</p></div></div>{set.products.length > 0 ? <div class="product-grid">{set.products.map((product) => <article class="product-card"><a class="product-card-body" href={product.affiliateUrl} target="_blank" rel="nofollow sponsored noopener">
 <div class:list={["product-image", product.name.toLowerCase().includes("booster box") && "product-image--box"]}><img src={getProductImageUrl(product.imageFile)} alt={product.imageAlt} loading="lazy" /></div>
 <div class="product-content"><h3>{product.name}</h3><p class="product-description">{product.description}</p><span class="product-link">{product.price}</span></div>
@@ -83,6 +103,8 @@ const structuredData = [
 	@media (min-width:651px) { .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 	.seo-block { padding-top:3.5rem; } .copy-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; } .copy-grid h2 { font-size:1.35rem; } .copy-grid p { color:var(--text-200); } .internal-links { grid-column:1 / -1; } .internal-links a { color:var(--accent); font-weight:600; } @media (max-width:650px) { .set-visual-section { padding:1rem 0 1.25rem; } .set-visual { aspect-ratio:3 / 1; max-height:120px; border-radius:12px; } .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; } .product-image { height:145px; padding:.65rem; } .product-image img { max-width:76%; max-height:103px; } .product-image--box img { max-width:88%; max-height:116px; } .product-content { padding:.7rem; } .product-content h3 { font-size:.9rem; line-height:1.2; } .product-description { font-size:.78rem; } .product-link { width:100%; padding:.5rem .65rem; font-size:.78rem; } .copy-grid { grid-template-columns:1fr; gap:1rem; } .internal-links { grid-column:auto; } }
 @media (min-width: 651px) {
+	.set-visual--op10 { object-position:center 52%; }
+	.set-visual--eb02 { object-position:center 55%; }
 	.set-visual--eb05 { height:auto; max-height:170px; aspect-ratio:3740 / 560; object-fit:fill; object-position:center; }
 	.set-visual--op18 { object-position:center 25%; }
 }

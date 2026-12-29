@@ -61,6 +61,11 @@ export const staticSitePaths = [
 	"/products/expansions/op13/",
 	"/products/expansions/prb02/",
 	"/products/expansions/op12/",
+	"/products/expansions/op11/",
+	"/products/expansions/op10/",
+	"/products/expansions/eb02/",
+	"/products/expansions/op09/",
+	"/products/expansions/prb01/",
 ];
 
 export const guidePaths = [...visibleDeckGuides, ...beginnerGuides].map((guide) => guide.href);

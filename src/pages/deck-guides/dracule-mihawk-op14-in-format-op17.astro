@@ -1,4 +1,5 @@
 ---
+import TournamentProductsBanner from "../../components/TournamentProductsBanner.astro";
 import BuyDeckButton from "../../components/BuyDeckButton.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getCardThumbnail } from "../../lib/assets";
@@ -107,6 +108,7 @@ const matchupGroups = [
 		<section class="guide-block"><header><h2>Tips</h2><p>Mihawk rewards disciplined sequencing: draw early, develop the right 5-cost target, then use recovered DON!! to control the final turns.</p></header><div class="tips-list">{tips.map((item) => <article class="tip-item"><div class={`card-set ${item.cards.length === 3 ? "tips-card-set-three" : ""}`}>{item.cards.map((entry) => <button class="card-button" type="button" data-card-preview data-full={entry.img} data-name={`${entry.code} ${entry.name}`}><img src={getCardThumbnail(entry.img)} alt={`${entry.code} ${entry.name}`} loading="lazy" /></button>)}</div><p>{item.text}</p></article>)}</div></section>
 	</div></section>
 	<div class="card-modal" data-modal aria-hidden="true"><div><button type="button" data-close>Close</button><img src="" alt="" data-modal-image /></div></div>
+<TournamentProductsBanner cards={decklist} variant="guide" />
 </MainLayout>
 
 <script>
