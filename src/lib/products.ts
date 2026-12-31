@@ -66,6 +66,70 @@ export const boosterSets: BoosterSet[] = [
 		],
 	},
 	{
+		slug: "op08",
+		code: "OP08",
+		name: "Two Legends",
+		description: "Explore sealed products from Two Legends, featuring Silvers Rayleigh and new Leaders for the Whitebeard, Animal Kingdom and Big Mom Pirates.",
+		imageFile: "Expansions/OP08/Visuel OP08",
+		imageAlt: "OP08 Two Legends One Piece Card Game expansion",
+		products: [
+			{
+				code: "OP08",
+				name: "OP08 Booster Box",
+				description: "A sealed booster box from Two Legends.",
+				imageFile: "Expansions/OP08/booster-box",
+				imageAlt: "OP08 Two Legends sealed booster box",
+				price: "$226.30",
+				affiliateUrl: "https://partner.tcgplayer.com/yZdjA3",
+			},
+			{
+				code: "OP08",
+				name: "OP08 Booster Pack",
+				description: "A sealed booster pack from Two Legends.",
+				imageFile: "Expansions/OP08/Booster-pack",
+				imageAlt: "OP08 Two Legends sealed booster pack",
+				price: "$8.06",
+				affiliateUrl: "https://partner.tcgplayer.com/qWbm9Y",
+			},
+			{
+				code: "OP08",
+				name: "OP08 Sleeved Booster Pack",
+				description: "A sealed sleeved booster pack from Two Legends.",
+				imageFile: "Expansions/OP08/sleeved-booster-pack",
+				imageAlt: "OP08 Two Legends sealed sleeved booster pack",
+				price: "$17.60",
+				affiliateUrl: "https://partner.tcgplayer.com/X4DGaX",
+			},
+			{
+				code: "OP08",
+				name: "Double Pack Set Volume 5",
+				description: "A sealed Double Pack Set Volume 5 with two booster packs and an alternative DON!! card.",
+				imageFile: "Expansions/OP08/Double Pack Set Volume 5",
+				imageAlt: "OP08 Double Pack Set Volume 5",
+				price: "$48.63",
+				affiliateUrl: "https://partner.tcgplayer.com/YVQbAP",
+			},
+			{
+				code: "OP08",
+				name: "Special DON!! Card Pack DP-05",
+				description: "A sealed Special DON!! Card Pack from Double Pack Set Volume 5.",
+				imageFile: "Expansions/OP08/Special DON!! Card Pack DP-05",
+				imageAlt: "One Piece Card Game Special DON!! Card Pack DP-05",
+				price: "$5.79",
+				affiliateUrl: "https://partner.tcgplayer.com/9V5n65",
+			},
+			{
+				code: "OP08",
+				name: "Release Event Pack",
+				description: "A sealed Release Event Pack from Two Legends.",
+				imageFile: "Expansions/OP08/release-event-pack",
+				imageAlt: "OP08 Two Legends Release Event Pack",
+				price: "$6.18",
+				affiliateUrl: "https://partner.tcgplayer.com/k4B9KL",
+			},
+		],
+	},
+	{
 		slug: "op09",
 		code: "OP09",
 		name: "Emperors in the New World",
@@ -819,7 +883,7 @@ export const boosterSets: BoosterSet[] = [
 	},
 ];
 
-const boosterSetDisplayOrder = ["op18", "eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12", "op11", "eb02", "op10", "op09", "prb01"];
+const boosterSetDisplayOrder = ["op18", "eb05", "op17", "op16", "op15", "eb03", "op14", "op13", "prb02", "op12", "op11", "eb02", "op10", "op09", "prb01", "op08"];
 boosterSets.sort((a, b) => boosterSetDisplayOrder.indexOf(a.slug) - boosterSetDisplayOrder.indexOf(b.slug));
 
 const sealedProductOrder = (product: SealedProduct) => {

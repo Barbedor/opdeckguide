@@ -32,6 +32,7 @@ const eventTypeMeta = {
 	CS: { short: "CS", color: "#ffd700", soft: "rgba(255, 215, 0, 0.18)", kingCs: true },
 	"Thailand Final": { short: "TH", color: "#2d2a4a", soft: "rgba(45, 42, 74, 0.2)", thailand: true },
 	"Hong Kong Final": { short: "HK", color: "#de2910", soft: "rgba(222, 41, 16, 0.2)", hongKong: true },
+	"China Final": { short: "CN", color: "#de2910", soft: "rgba(222, 41, 16, 0.2)", flag: "china" },
 	"Philippines Final": { short: "PH", color: "#0038a8", soft: "rgba(0, 56, 168, 0.2)", flag: "philippines" },
 	"Malaysia Final": { short: "MA", color: "#cc0001", soft: "rgba(204, 0, 1, 0.2)", flag: "malaysia" },
 	"Flame-Flame Phase1": { short: "FF", color: "#ffe08a", soft: "rgba(255, 72, 24, 0.32)", flame: true },
@@ -545,7 +546,7 @@ const getFormatHref = (slug) =>
 			const kingCsClass = option.dataset.eventKingCs === "true" ? " king-cs-pill" : "";
 			const thailandClass = option.dataset.eventThailand === "true" ? " thailand-pill" : "";
 			const hongKongClass = option.dataset.eventHongKong === "true" ? " hong-kong-pill" : "";
-			const flagClass = ["philippines", "malaysia", "taiwan"].includes(option.dataset.eventFlag) ? ` ${option.dataset.eventFlag}-pill` : "";
+			const flagClass = ["philippines", "malaysia", "taiwan", "china"].includes(option.dataset.eventFlag) ? ` ${option.dataset.eventFlag}-pill` : "";
 			const name = option.querySelector(".event-option-name")?.textContent ?? option.dataset.eventOptionValue ?? "";
 			eventFilterLabel.innerHTML = `<span class="event-pill${flameClass}${pirateClass}${championshipClass}${storeCsClass}${kingCsClass}${thailandClass}${hongKongClass}${flagClass}" style="--pill:${color}; --pill-soft:${soft};">${short}</span><span>${name}</span>`;
 		};
@@ -857,6 +858,20 @@ const getFormatHref = (slug) =>
 
 	.taiwan-pill {
 		background: linear-gradient(90deg, #000095 0 35%, transparent 35%), #fe0000;
+	}
+
+	.china-pill {
+		border-color: #ffde00;
+		background: #de2910;
+		color: #fff;
+		text-shadow: 0 1px 2px #680800;
+	}
+
+	.china-pill::before {
+		content: "★";
+		color: #ffde00;
+		font-size: 0.65em;
+		margin-right: 0.2em;
 	}
 
 	.store-cs-pill {

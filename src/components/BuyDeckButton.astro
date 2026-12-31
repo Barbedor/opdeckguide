@@ -8,7 +8,7 @@ interface Props {
 const buyDeck = getBuyDeckLink(Astro.props.cards);
 ---
 
-<div class="guide-buy-deck" data-guide-buy-deck>
+<div class:list={["guide-buy-deck", { "buy-deck-unavailable": !buyDeck }]} data-guide-buy-deck>
 {buyDeck ? (
 	<a class="btn buy-deck-button" href={buyDeck.url} target="_blank" rel="nofollow sponsored noopener">
 		<img src="/assets/TCGplayer_Logo.svg" alt="" width="24" height="24" />
@@ -72,5 +72,25 @@ const buyDeck = getBuyDeckLink(Astro.props.cards);
 		height: 24px;
 		object-fit: contain;
 		transform: translateX(-6px) scale(1.6);
+	}
+	@media (max-width: 760px) {
+		.guide-buy-deck.buy-deck-unavailable { display: none; }
+		:global(.guide-buy-deck-heading) {
+			display: grid !important;
+			grid-template-columns: minmax(0, 1fr);
+			gap: .75rem;
+		}
+		:global(.guide-buy-deck-heading) > .guide-buy-deck {
+			margin: 0;
+			width: 100%;
+		}
+		.buy-deck-button {
+			width: 100%;
+			justify-content: center;
+			gap: .6rem;
+			min-height: 44px;
+			border-radius: 12px;
+		}
+		.buy-deck-button img { transform: none; }
 	}
 </style>

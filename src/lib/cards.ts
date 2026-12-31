@@ -10,6 +10,7 @@ const manualCardOverrides = {
 		"eb06-002 sanji": { code: "EB06-002", name: "Sanji", color: "Red" },
 		"eb06-003 shanks": { code: "EB06-003", name: "Shanks", color: "Red" },
 		"eb06-004 higuma": { code: "EB06-004", name: "Higuma", color: "Red" },
+		"eb06-005 portgas.d.ace": { code: "EB06-005", name: "Portgas.D.Ace", color: "Red" },
 		"eb06-007 yasopp": { code: "EB06-007", name: "Yasopp", color: "Red" },
 		"eb06-008 luck.roux": { code: "EB06-008", name: "Lucky.Roux", color: "Red", smallUrl: "/Cards/EB06/EB06-008 Lucky.Roux_small.webp" },
 		"eb06-009 roronoa zoro": { code: "EB06-009", name: "Roronoa Zoro", color: "Red" },

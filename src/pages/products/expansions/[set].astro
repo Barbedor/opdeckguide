@@ -25,6 +25,7 @@ const description = formatList
 	? `Shop ${set.code} ${set.name} One Piece Card Game ${formatList}${availableFormats.length > 3 ? " and more" : ""}. ${eb04SeoNote ? "Includes part of EB04 Egghead Crisis. " : ""}Compare prices and buy from retailers.`
 	: `Explore ${displayName} One Piece Card Game sealed products and check back for retailer links to buy.`;
 const expansionTheme = {
+	OP08: "Silvers Rayleigh and the Whitebeard, Animal Kingdom and Big Mom Pirates, with new Leader cards for these crews.",
 	PRB01: "A curated selection of popular cards from earlier sets, with alternate artwork and DON!! cards, bringing together characters and strategies from across One Piece.",
 	OP09: "The new Four Emperors, including Shanks, Luffy, Buggy and Blackbeard, alongside Cross Guild and characters from One Piece Odyssey.",
 	OP10: "Punk Hazard and Dressrosa, featuring Smoker, Caesar Clown, the Donquixote family and the Supernovas.",
@@ -43,6 +44,7 @@ const expansionTheme = {
 } as Record<string, string>;
 const themeDescription = expansionTheme[set.code] ?? "The characters, stories, and themes introduced by this One Piece Card Game expansion.";
 const expansionIntro: Record<string, string> = {
+	OP08: "Two Legends brings Silvers Rayleigh to the One Piece Card Game and introduces new Leaders from the Whitebeard, Animal Kingdom and Big Mom Pirates.",
 	PRB01: "The Best is the first One Piece Card Game Premium Booster, bringing back popular cards from earlier sets with new artwork and collectible DON!! cards.",
 	OP09: "Emperors in the New World celebrates the One Piece Card Game's second anniversary and spotlights the new Four Emperors, including Shanks, Luffy, Buggy and Blackbeard.",
 	OP10: "Royal Blood introduces Punk Hazard and brings new support for Dressrosa, the Donquixote family and the Supernovas.",

@@ -68,6 +68,7 @@ import { eb05EastDec08Dec09DeckTemplates, eb05EastDec08Dec09EntrySeeds } from ".
 import { eb05EastDec11Dec13DeckTemplates, eb05EastDec11Dec13EntrySeeds } from "./eb05EastDec11Dec13";
 import { eb05EastDec20DeckTemplates, eb05EastDec20EntrySeeds } from "./eb05EastDec20";
 import { eb05EastDec22Dec26DeckTemplates, eb05EastDec22Dec26EntrySeeds } from "./eb05EastDec22Dec26";
+import { eb05EastDec27Dec28DeckTemplates, eb05EastDec27Dec28EntrySeeds } from "./eb05EastDec27Dec28";
 import { eb05EastDec04Dec05MoreDeckTemplates, eb05EastDec04Dec05MoreEntrySeeds } from "./eb05EastDec04Dec05More";
 import { eb05EastNov21DeckTemplates, eb05EastNov21EntrySeeds, eb05EastNov21Leaders } from "./eb05EastNov21";
 import { eb05EastNov22DeckTemplates, eb05EastNov22EntrySeeds, eb05EastNov22Leaders } from "./eb05EastNov22";
@@ -960,6 +961,7 @@ const deckTemplates = {
  ...eb05EastDec11Dec13DeckTemplates,
 	...eb05EastDec20DeckTemplates,
 	...eb05EastDec22Dec26DeckTemplates,
+	...eb05EastDec27Dec28DeckTemplates,
  ...eb05EastDec04Dec05MoreDeckTemplates,
  ...eb05EastNov21DeckTemplates,
  ...eb05EastNov22DeckTemplates,
@@ -15802,6 +15804,7 @@ const entrySeeds = [
  ...eb05EastDec11Dec13EntrySeeds,
 	...eb05EastDec20EntrySeeds,
 	...eb05EastDec22Dec26EntrySeeds,
+	...eb05EastDec27Dec28EntrySeeds,
  ...eb05EastDec04Dec05MoreEntrySeeds,
  ...eb05EastNov21EntrySeeds,
  ...eb05EastNov22EntrySeeds,
@@ -29978,6 +29981,8 @@ const formatDate = (value) => {
 };
 
 const legacyEventTypeMap = {
+	"CN Final": "China Final",
+	"EGB CS": "Extra Grand Battle",
 	"HK Final": "Hong Kong Final",
 	"TH Final": "Thailand Final",
 	"PH Final": "Philippines Final",
