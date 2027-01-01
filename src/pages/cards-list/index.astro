@@ -10,9 +10,14 @@ const description =
 
 const metadataAvailable = hasMetadata();
 const featuredExtensionOrder = new Map([
-	["EB06", 0],
+	["PEB-01", 0],
+	["EB06", 1],
+]);
+const featuredStarterOrder = new Map([
+	["ST38", 0],
 	["ST37", 1],
-	["ST38", 2],
+	["ST36", 2],
+	["ST35", 3],
 ]);
 const extensionSummaries = getExtensionSummaries().sort((a, b) => {
 	const aFeatured = featuredExtensionOrder.get(a.extension);
@@ -22,11 +27,21 @@ const extensionSummaries = getExtensionSummaries().sort((a, b) => {
 		if (bFeatured === undefined) return -1;
 		return aFeatured - bFeatured;
 	}
+	if (a.extension.startsWith("ST") && b.extension.startsWith("ST")) {
+		const aStarter = featuredStarterOrder.get(a.extension);
+		const bStarter = featuredStarterOrder.get(b.extension);
+		if (aStarter !== undefined || bStarter !== undefined) {
+			if (aStarter === undefined) return 1;
+			if (bStarter === undefined) return -1;
+			return aStarter - bStarter;
+		}
+	}
 	return 0;
 });
 const groupForExtension = (value) => {
 	const upper = value.toUpperCase();
 	if (featuredExtensionOrder.has(upper)) return "Extensions Being Revealed";
+	if (upper.startsWith("PEB")) return "PEB";
 	if (upper.startsWith("OP")) return "Released Extensions";
 	if (upper.startsWith("EB")) return "EB";
 	if (upper.startsWith("PRB")) return "PRB";
@@ -50,6 +65,7 @@ const extensionLabel = (value) => {
 	if (value === "P") return "Promo";
 	if (value.toUpperCase() === "EB06") return "EB-06 East Blue";
 	if (value.toUpperCase() === "EB05") return "EB05 Heroines Edition vol.2";
+	if (value.toUpperCase() === "PEB-01") return "PEB-01 The Drawing of Your Dreams";
 	if (value.toUpperCase() === "OP18") return "OP18 The Dominance of God";
 	return value;
 };

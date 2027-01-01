@@ -11,12 +11,17 @@ import { getOptimizedAssetUrl } from "../../lib/assets";
 
 export const getStaticPaths = () => {
 	const extensions = getExtensions();
-	return extensions.map((extension) => ({
+	const paths = extensions.map((extension) => ({
 		params: { extension },
 	}));
+	if (extensions.some((extension) => extension.toUpperCase() === "PEB-01")) {
+		paths.push({ params: { extension: "PEB01" } });
+	}
+	return paths;
 };
 
-const { extension } = Astro.params;
+const { extension: routeExtension } = Astro.params;
+const extension = routeExtension.toUpperCase() === "PEB01" ? "PEB-01" : routeExtension;
 const cards = getCardsForExtension(extension);
 const initialBatch = 96;
 const initialCards = cards.slice(0, initialBatch);
@@ -53,6 +58,24 @@ const extensionPageConfigs = {
 			"EB05 Heroines Edition Vol. 2 is a One Piece Card Game Extra Booster focused on the series' heroines, bringing together cards featuring its female characters.",
 		faqSecondaryTitle: "Which characters are featured in EB05 Heroines Edition Vol. 2?",
 		faqSecondaryAnswer: "The set celebrates heroines from One Piece, including Nico Robin and other prominent female characters.",
+	},
+	"PEB-01": {
+		badgeLabel: "PEB-01",
+		displayLabel: "PEB-01 The Drawing of Your Dreams",
+		title: "PEB-01 The Drawing of Your Dreams Card List & Reveals | One Piece Card Game",
+		description:
+			"Explore the PEB-01 The Drawing of Your Dreams card list and reveals for the One Piece Card Game Premium Extra Booster, featuring dream-inspired illustrations.",
+		intro:
+			"PEB-01 The Drawing of Your Dreams begins the Premium Extra Booster series with cards inspired by memorable One Piece illustrations. English release: April 23, 2027. Card details will be added as they are revealed.",
+		faqIntro: "Quick answers about the PEB-01 The Drawing of Your Dreams card list.",
+		faqCards:
+			"Six reprint cards are currently listed: EB04-007 Roronoa Zoro, OP16-032 Boa Hancock, OP16-056 Mr.3 (Galdino), OP15-078 Mamaragan, OP16-119 Marshall D Teach and OP14-120 Crocodile.",
+		faqSecondaryTitle: "What is PEB-01 The Drawing of Your Dreams?",
+		faqSecondaryAnswer:
+			"PEB-01 is the first Premium Extra Booster for the One Piece Card Game, built around memorable illustrations from the series.",
+		faqTertiaryTitle: "When will the PEB-01 card list be available?",
+		faqTertiaryAnswer:
+			"This page is being updated as PEB-01 cards are revealed. Six reprint entries are available so far, with more cards to be added as their details are confirmed.",
 	},
 	OP18: {
 		badgeLabel: "OP18",
@@ -221,6 +244,7 @@ const isOp17RayleighSpecial = (card) =>
 const isOp17RogerSpecial = (card) =>
 	card.code === "P-107" && extension.toUpperCase() === "OP17" && /\/Cards\/OP17\/SP Gol\.D\.Roger P-107\./i.test(card.fullUrl);
 const shouldShowAffiliateLink = (card) => {
+	if (extension.toUpperCase() === "PEB-01") return false;
 	if (card.code === "OP16-098") return isOp17YamatoSpecial(card);
 	if (isOp17GoldLuffySpecial(card) || isOp17ZoroSpecial(card) || isOp17GarpSpecial(card) || isOp17RayleighSpecial(card) || isOp17RogerSpecial(card)) return true;
 	if (extension.toUpperCase() === "OP18" && card.code === "OP17-119" && card.edition === "ALT") return false;
@@ -352,6 +376,13 @@ const leakCardDetails = {
 			],
 			[keyword("blocker", "Blocker")],
 		],
+	},
+	"EB06-014": {
+		rarity: "Common",
+		stats: "Green Character / Cost 1 / Wisdom / Power 0",
+		traits: "East Blue",
+		counter: "+2000",
+		effectLines: [[keyword("on-play", "On Play"), " Look at 4 cards from the top of your deck; reveal up to 1 {East Blue} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order."]],
 	},
 	"EB06-0XX-ADIO": {
 		displayCode: "EB06-0XX",
@@ -575,6 +606,13 @@ const leakCardDetails = {
 			[keyword("on-play", "On Play"), " You may trash 1 {Navy} type card from your hand: Draw 2 cards and add up to 1 DON!! card from your DON!! deck and set it as active."],
 		],
 	},
+	"EB06-038": {
+		rarity: "Rare",
+		stats: "Purple Character / Cost 4 / Slash / Power 5000",
+		traits: "East Blue / Navy",
+		counter: "+2000",
+		effectLines: [[keyword("on-play", "On Play"), " Add up to 1 DON!! card as rested from your DON!! deck. Then, if your Leader does not have the {Navy} type, trash 1 card from your hand."]],
+	},
 	"EB06-044": {
 		rarity: "Common",
 		stats: "Black Character / Cost 3 / Strike / Power 4000",
@@ -644,6 +682,58 @@ const leakCardDetails = {
 		effectLines: [
 			[keyword("rush", "Rush"), " (This card can attack on the turn in which it is played.)"],
 			[keyword("on-play", "On Play"), ' If your Leader is [Monkey.D.Luffy] or has the {Revolutionary Army} type, give up to 3 rested DON!! to your Leader, then trash up to 1 card from the top of your opponent\'s Life cards.'],
+		],
+	},
+	"EB04-007": {
+		rarity: "Super Rare",
+		stats: "Red Character / Cost 7 / Slash / Power 9000",
+		traits: "Egghead / Straw Hat Crew",
+		effectLines: [
+			[keyword("on-play", "On Play"), " Your Leader gains +2000 power until the end of your opponent's next End Phase."],
+			[keyword("activate-main", "Activate: Main"), " ", keyword("once-per-turn", "Once Per Turn"), " If your opponent has a Character with 8000 power or more, this Character gains [Rush: Character] during this turn."],
+		],
+	},
+	"OP16-032": {
+		rarity: "Super Rare",
+		stats: "Green Character / Cost 7 / Special / Power 9000",
+		traits: "Impel Down / The Seven Warlords of the Sea / Kuja Pirates",
+		effectLines: [
+			[keyword("unblockable", "Unblockable"), " (This card cannot be blocked.)"],
+			[keyword("on-play", "On Play"), " Up to 1 of your opponent's Characters other than [Monkey.D.Luffy] cannot be rested until the end of your opponent's next End Phase."],
+		],
+	},
+	"OP16-056": {
+		rarity: "Super Rare",
+		stats: "Blue Character / Cost 4 / Slash / Power 5000",
+		traits: "Impel Down / Former Baroque Works",
+		counter: "+1000",
+		effectLines: [[keyword("activate-main", "Activate: Main"), " You may trash this Character: Draw 2 cards, and up to 1 of your opponent's Characters with a cost of 9 or less cannot attack until the end of your opponent's next End Phase."]],
+	},
+	"OP15-078": {
+		rarity: "Super Rare",
+		stats: "Purple Event / Cost 0",
+		traits: "Sky Island",
+		effectLines: [
+			[keyword("main", "Main"), " DON!! -2: Draw 1 card. Then, rest up to 1 of your opponent's Characters with 5000 power or less."],
+			[keyword("counter", "Counter"), " Up to 1 of your Leader or Character cards gains +1000 power during this battle. Then, if you have 6 or less DON!! cards on your field, draw 1 card."],
+		],
+	},
+	"OP16-119": {
+		rarity: "Secret Rare",
+		stats: "Yellow Character / Cost 8 / Special / Power 10000",
+		traits: "The Seven Warlords of the Sea / Blackbeard Pirates",
+		effectLines: [
+			[keyword("on-play", "On Play"), " Look at 3 cards from the top of your deck; add up to 1 card to the top of your Life cards. Then, place the rest at the bottom of your deck in any order."],
+			[keyword("trigger", "Trigger"), " Negate the effect of up to 1 of your opponent's Characters during this turn. Then, K.O. up to 1 of your opponent's Characters with a cost of 5 or less."],
+		],
+	},
+	"OP14-120": {
+		rarity: "Secret Rare",
+		stats: "Black Character / Cost 8 / Special / Power 10000",
+		traits: "The Seven Warlords of the Sea / Baroque Works",
+		effectLines: [
+			[keyword("on-play", "On Play"), " Up to 1 of your opponent's Characters with a cost of 9 or less cannot attack until the end of your opponent's next End Phase. Then, if your opponent has a Character with a cost of 0 or with a cost of 8 or more, draw 1 card."],
+			[keyword("on-ko", "On K.O."), " You may trash 1 card from your hand: Play this Character card from your trash."],
 		],
 	},
 	"ST37-007": {
@@ -4109,7 +4199,7 @@ const leakCards = isLeakPage || isEb05GridPage
 			.map((card) => {
 				const isOp18Sp = extension.toUpperCase() === "OP18" && card.edition === "SP";
 				const isOp18EnglishTR = extension.toUpperCase() === "OP18" && card.edition === "ENGLISH TR";
-				const details = isOp18Sp && card.code === "OP17-040"
+				const baseDetails = isOp18Sp && card.code === "OP17-040"
 					? leakCardDetails["OP17-040-SP"]
 					: card.code === "ST37-014" && card.name === "Eyelashes"
 						? leakCardDetails["ST37-014-EYELASHES"]
@@ -4120,6 +4210,10 @@ const leakCards = isLeakPage || isEb05GridPage
 							card.name === "I've Won, Soon The Poison Will Start To Take Effect"
 							? leakCardDetails["ST38-01X-POISON"]
 							: leakCardDetails[card.code];
+				// Reprints keep their original rarity, even when another set uses an SP of the same card.
+				const details = extension.toUpperCase() === "PEB-01" && baseDetails
+					? { ...baseDetails, rarity: card.code === "EB04-007" ? "Super Rare" : baseDetails.rarity, headerBadge: null }
+					: baseDetails;
 				const rarity = details?.rarity ?? "";
 				const isEb05ShirahoshiManga =
 					extension.toUpperCase() === "EB05" && card.code === "EB05-014" && card.edition === "MANGA";
@@ -4337,7 +4431,7 @@ const description = isLeakPage
 							specialPrintLabels.includes((card.headerBadge ?? "").toUpperCase()) ||
 							specialPrintLabels.includes((card.rarity ?? "").toUpperCase()) ||
 							/\/(?:SP|ALT|MANGA|ENGLISH TR)\s/i.test(card.fullUrl ?? "");
-						const affiliateCard = isSpecialPrint ? null : cardsListAffiliateCards[card.code];
+						const affiliateCard = extension.toUpperCase() === "PEB-01" || isSpecialPrint ? null : cardsListAffiliateCards[card.code];
 						return (
 						<article class="leak-card" id={getLeakDisplaySortCode(card)}>
 							<div class="card-thumb-shell leak-card-thumb-shell">
@@ -4491,7 +4585,35 @@ const description = isLeakPage
 		</div>
 	</section>
 
-	{(isLeakPage || isReleasedFullList) && <section class="faq-section">
+	{extension.toUpperCase() === "PEB-01" ? <section class="faq-section">
+		<div class="container">
+			<div class="section-header faq-header">
+				<div>
+					<h2>PEB-01 The Drawing of Your Dreams FAQ</h2>
+				</div>
+			</div>
+			<div class="faq-grid peb-faq-grid">
+				<article class="faq-card">
+					<h3>What is PEB-01 The Drawing of Your Dreams?</h3>
+					<p>Bandai officially announced PEB-01 on November 6, 2026. It is the first expansion in the One Piece Card Game's Premium Extra Booster line.</p>
+					<p>The set combines elements of Extra Booster (EB) and Premium Booster (PRB), featuring new playable cards, reprints and exclusive illustrations.</p>
+				</article>
+				<article class="faq-card">
+					<h3>What is included in PEB-01?</h3>
+					<p>As of January 1, 2027, the set is listed as 88 cards plus 30 DON!! types. It includes 13 powerful reprints. All cards have a holographic finish.</p>
+					<p>English boosters contain 16 cards and have an official US price of $7.99. The cards become legal in Standard tournaments on April 30, 2027.</p>
+				</article>
+				<article class="faq-card">
+					<h3>What is the rarity breakdown?</h3>
+					<p>According to the distributor Asmodee, the set includes 4 Leaders, 24 Commons, 21 Rares, 18 Super Rares, 4 Secret Rares and 12 Special Cards. The distribution also lists 30 DON!! types.</p>
+				</article>
+				<article class="faq-card">
+					<h3>How many boosters are in a display?</h3>
+					<p>Distributors list 12 boosters per display, or 192 cards in total. Bandai has yet to confirm this packaging.</p>
+				</article>
+			</div>
+		</div>
+	</section> : (isLeakPage || isReleasedFullList) && <section class="faq-section">
 		<div class="container">
 			<div class="section-header faq-header">
 				<div>
@@ -4667,6 +4789,7 @@ const description = isLeakPage
 					/^\/Cards\/OP17\/SP /i.test(card.fullUrl) ||
 					/\/Cards\/OP17\/Gold Luffy\./i.test(card.fullUrl)));
 			const shouldShowAffiliateLink =
+				extension.toUpperCase() !== "PEB-01" &&
 				affiliateCard &&
 				(card.code !== "OP16-098" || isOp17YamatoSpecial(card)) &&
 				!hasUnsupportedAffiliateEdition &&
@@ -5103,6 +5226,10 @@ const description = isLeakPage
 		gap: 1rem;
 	}
 
+	.peb-faq-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
 	.faq-card {
 		padding: 1.1rem 1.15rem;
 		border: 1px solid var(--border);
@@ -5119,6 +5246,10 @@ const description = isLeakPage
 		margin: 0;
 		color: var(--text-300);
 		font-size: 0.96rem;
+	}
+
+	.faq-card p + p {
+		margin-top: 0.75rem;
 	}
 
 	.faq-card a {

@@ -5,6 +5,14 @@ const cardsRoot = path.join(process.cwd(), "public", "Cards");
 const hiddenExtensions = new Set(["back_cards", "don"]);
 const variantPriority = ["base", "ALT BAKI", "ALT", "SUPER ALT", "MANGA", "PIRATE CREW SUPER ALT MANGA", "ALT GOLD", "TREASURE RARE"];
 const manualCardOverrides = {
+	"PEB-01": {
+		"eb04-007 roronoa zoro": { code: "EB04-007", name: "Roronoa Zoro", color: "Red" },
+		"op16-032 boa hancock": { code: "OP16-032", name: "Boa Hancock", color: "Green" },
+		"op16-056 mr.3 (galdino)": { code: "OP16-056", name: "Mr.3(Galdino)", color: "Blue" },
+		"op15-078 mamaragan": { code: "OP15-078", name: "Mamaragan", color: "Purple" },
+		"op16-119 marshall d teach": { code: "OP16-119", name: "Marshall.D.Teach", color: "Yellow" },
+		"op14-120 crocodile": { code: "OP14-120", name: "Crocodile", color: "Black" },
+	},
 	EB06: {
 		"eb06-001 monkey.d.luffy": { code: "EB06-001", name: "Monkey.D.Luffy", color: "Red / Black" },
 		"eb06-002 sanji": { code: "EB06-002", name: "Sanji", color: "Red" },
@@ -17,6 +25,7 @@ const manualCardOverrides = {
 		"eb06-011 you're putting your life on the line by pointing that at me": { code: "EB06-011", name: "You're Putting Your Life on the Line by Pointing That at Me", color: "Red" },
 		"eb06-013 alvida": { code: "EB06-013", name: "Alvida", color: "Green" },
 		"eb06-013 adio and divine breath": { code: "EB06-0XX-ADIO", name: "Adio & Divine Breath", color: "Green" },
+		"eb06-014 gaimon": { code: "EB06-014", name: "Gaimon", color: "Green" },
 		"eb06-016 kuro": { code: "EB06-016", name: "Kuro", color: "Green" },
 		"eb06-017 makino": { code: "EB06-017", name: "Makino", color: "Green" },
 		"eb06-018 lim": { code: "EB06-018", name: "Lim", color: "Green" },
@@ -35,6 +44,7 @@ const manualCardOverrides = {
 		"eb06-035 silvers rayleigh": { code: "EB06-035", name: "Silvers Rayleigh", color: "Purple" },
 		"eb06-036 scopper gaban": { code: "EB06-036", name: "Scopper Gaban", color: "Purple" },
 		"eb06-037 smoker": { code: "EB06-037", name: "Smoker", color: "Purple" },
+		"eb06-038 tashigi": { code: "EB06-038", name: "Tashigi", color: "Purple" },
 		"eb06-042 usopp's pirate crew": { code: "EB06-042", name: "Usopp's Pirate Crew", color: "Black" },
 		"eb06-043 gecko moria": { code: "EB06-043", name: "Gecko Moria", color: "Black" },
 		"eb06-044 koby": { code: "EB06-044", name: "Koby", color: "Black" },
@@ -2205,7 +2215,7 @@ export const getExtensions = () => {
 		extensions.push("EB06");
 	}
 	return extensions.sort((a, b) => {
-		const featuredOrder = { EB06: 0, ST37: 1, ST38: 2 };
+		const featuredOrder = { "PEB-01": 0, EB06: 1 };
 		const aFeatured = featuredOrder[a.toUpperCase()];
 		const bFeatured = featuredOrder[b.toUpperCase()];
 		if (aFeatured !== undefined || bFeatured !== undefined) {
@@ -2220,6 +2230,16 @@ export const getExtensions = () => {
 		const aRank = aGroup === -1 ? prefixOrder.length : aGroup;
 		const bRank = bGroup === -1 ? prefixOrder.length : bGroup;
 		if (aRank !== bRank) return aRank - bRank;
+		if (aInfo.prefix === "ST" && bInfo.prefix === "ST") {
+			const featuredStarterOrder = { ST38: 0, ST37: 1, ST36: 2, ST35: 3 };
+			const aStarter = featuredStarterOrder[a.toUpperCase()];
+			const bStarter = featuredStarterOrder[b.toUpperCase()];
+			if (aStarter !== undefined || bStarter !== undefined) {
+				if (aStarter === undefined) return 1;
+				if (bStarter === undefined) return -1;
+				return aStarter - bStarter;
+			}
+		}
 		if (aInfo.num !== bInfo.num) return bInfo.num - aInfo.num;
 		return a.localeCompare(b, "en");
 	});
